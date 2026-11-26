@@ -328,3 +328,81 @@ body {
   background: transparent;
   border: none;
 }
+
+/* ==========================================================================
+   Luxury Architectural Constellation & Golden Wave Animations
+   ========================================================================== */
+@keyframes constellationNodePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes goldenWaveDrift {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.02);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+.animate-constellation-node {
+  animation: constellationNodePulse 4.5s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.animate-golden-wave {
+  animation: goldenWaveDrift 7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-sparkle-twinkle {
+  animation: sparkleTwinkle 3.8s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* ==========================================================================
+   Animated Running Golden Border Stream (Clockwise around Property Image)
+   ========================================================================== */
+@keyframes runningBorderRotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-running-border-beam {
+  animation: runningBorderRotation 6s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-constellation-node,
+  .animate-golden-wave,
+  .animate-sparkle-twinkle,
+  .animate-running-border-beam {
+    animation: none !important;
+  }
+}

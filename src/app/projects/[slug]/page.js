@@ -82,6 +82,7 @@ import {
 import LocationMapSection from "@/components/project/LocationMapSection";
 import PriceInsightsChart from "@/components/project/PriceInsightsChart";
 import ConfigurationsSection from "@/components/project/ConfigurationsSection";
+import ProjectHeroBackground from "@/components/project/ProjectHeroBackground";
 
 // ─────────────────────────────────────────────
 // Helpers
@@ -1395,64 +1396,10 @@ function ProjectDetailContent() {
         </div>
       </div>
 
-      {/* 3. Hero Showcase (Cinematic Architectural Luxury Canvas) */}
-      <section className="relative bg-[#060B14] text-white overflow-hidden border-b border-[#D29324]/20 py-4 sm:py-5 lg:py-6">
-        {/* Architectural Atmospheric Background Composition */}
-        <div className="absolute inset-0 z-0 pointer-events-none">
-          {/* Deep Foundation Gradient: Midnight navy, obsidian and architectural slate */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#060B14] via-[#091220] to-[#0E1A2C]" />
-
-          {/* Directional Ambient Glow: Warm champagne-gold behind project info */}
-          <div
-            className="absolute top-1/2 left-[12%] -translate-y-1/2 w-[550px] h-[400px] rounded-full blur-3xl opacity-25"
-            style={{
-              background: "radial-gradient(circle, rgba(210, 147, 36, 0.4) 0%, rgba(197, 168, 128, 0.12) 40%, transparent 70%)"
-            }}
-          />
-
-          {/* Directional Ambient Glow: Deep slate blue behind gallery */}
-          <div
-            className="absolute top-1/2 right-[8%] -translate-y-1/2 w-[600px] h-[420px] rounded-full blur-3xl opacity-35"
-            style={{
-              background: "radial-gradient(circle, rgba(20, 38, 64, 0.85) 0%, rgba(10, 19, 36, 0.25) 55%, transparent 75%)"
-            }}
-          />
-
-          {/* Inline Architectural Linework & Blueprint Grid */}
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none z-0"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <defs>
-              <pattern id="archBlueprintGrid" width="48" height="48" patternUnits="userSpaceOnUse">
-                <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" strokeWidth="0.75" />
-                <circle cx="0" cy="0" r="1" fill="#D29324" fillOpacity="0.25" />
-                <circle cx="48" cy="0" r="1" fill="#D29324" fillOpacity="0.25" />
-                <circle cx="0" cy="48" r="1" fill="#D29324" fillOpacity="0.25" />
-                <circle cx="48" cy="48" r="1" fill="#D29324" fillOpacity="0.25" />
-              </pattern>
-              <linearGradient id="goldBeam" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#D29324" stopOpacity="0.18" />
-                <stop offset="60%" stopColor="#C5A880" stopOpacity="0.06" />
-                <stop offset="100%" stopColor="#D29324" stopOpacity="0" />
-              </linearGradient>
-              <linearGradient id="curveFade" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#C5A880" stopOpacity="0" />
-                <stop offset="40%" stopColor="#C5A880" stopOpacity="0.12" />
-                <stop offset="100%" stopColor="#D29324" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#archBlueprintGrid)" />
-            {/* Architectural Elevation Perspective Rays */}
-            <line x1="100%" y1="100%" x2="25%" y2="0%" stroke="url(#goldBeam)" strokeWidth="1" strokeDasharray="4 6" />
-            <line x1="85%" y1="100%" x2="45%" y2="0%" stroke="url(#goldBeam)" strokeWidth="1" strokeDasharray="6 8" />
-            <line x1="100%" y1="75%" x2="60%" y2="0%" stroke="url(#goldBeam)" strokeWidth="0.75" />
-            {/* Elegant Sweeping Facade Curves */}
-            <path d="M -100 350 C 300 320, 600 120, 1100 180 C 1400 220, 1700 80, 2000 60" fill="none" stroke="url(#curveFade)" strokeWidth="1.5" />
-            <path d="M -50 420 C 350 380, 680 180, 1180 230 C 1480 260, 1750 140, 2050 110" fill="none" stroke="url(#curveFade)" strokeWidth="1" strokeDasharray="5 5" />
-          </svg>
-        </div>
+      {/* 3. Hero Showcase (Luxury Constellation & Golden Waves Canvas) */}
+      <section className="relative bg-[#04070F] text-white overflow-hidden border-b border-[#D29324]/20 py-4 sm:py-5 lg:py-6">
+        {/* Luxury Architectural Constellation & Golden Wave Background */}
+        <ProjectHeroBackground />
 
         {/* Hero Content Canvas */}
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -1590,9 +1537,59 @@ function ProjectDetailContent() {
             </div>
 
             {/* RIGHT COLUMN: Dedicated Single Image Gallery Frame (52-54% width on desktop) */}
-            <div className="lg:col-span-7 flex flex-col gap-2.5 z-10">
-              {/* Single Image Frame - Edge-to-Edge with Zero Nested Boxes or Inner Padding */}
-              <div className="relative w-full h-[270px] sm:h-[320px] lg:h-[350px] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#070D18] p-0">
+            <div className="lg:col-span-7 flex flex-col gap-2.5 z-10 relative">
+              {/* Subtle Golden Ambient Lighting Aura wrapping the property image */}
+              <div className="absolute -inset-1.5 rounded-2xl bg-[#D29324]/15 blur-lg -z-10 pointer-events-none" />
+
+              {/* Diffused Running Golden Aura around outer edge of frame */}
+              <div
+                className="absolute -inset-1 rounded-2xl pointer-events-none z-0 overflow-hidden blur-[3px] opacity-70"
+                style={{
+                  padding: "3px",
+                  WebkitMask:
+                    "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                  WebkitMaskComposite: "xor",
+                  mask:
+                    "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                  maskComposite: "exclude",
+                }}
+              >
+                <div
+                  className="absolute inset-[-150%] animate-running-border-beam"
+                  style={{
+                    background:
+                      "conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 290deg, rgba(210, 147, 36, 0.35) 310deg, #D29324 330deg, #FFEAB5 352deg, transparent 360deg)",
+                  }}
+                />
+              </div>
+
+              {/* Single Image Frame with Thin Golden Border and Running Energy Stream */}
+              <div className="relative w-full h-[270px] sm:h-[320px] lg:h-[350px] rounded-2xl overflow-hidden border border-[#D29324] shadow-[0_0_24px_rgba(210,147,36,0.28)] bg-[#070D18] p-0">
+                {/* Animated Running Golden Light Beam Segment (travels clockwise around border) */}
+                <div
+                  className="absolute inset-0 rounded-2xl pointer-events-none z-[15] overflow-hidden"
+                  style={{
+                    padding: "1.5px",
+                    WebkitMask:
+                      "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                    WebkitMaskComposite: "xor",
+                    mask:
+                      "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
+                    maskComposite: "exclude",
+                  }}
+                >
+                  <div
+                    className="absolute inset-[-150%] animate-running-border-beam"
+                    style={{
+                      background:
+                        "conic-gradient(from 0deg at 50% 50%, transparent 0deg, transparent 285deg, rgba(210, 147, 36, 0.25) 305deg, #D29324 325deg, #F5B842 342deg, #FFEAB5 352deg, #FFFFFF 357deg, transparent 360deg)",
+                    }}
+                  />
+                </div>
+
+                {/* Subtle Ambient Golden Edge Accent */}
+                <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#D29324]/60 to-transparent z-20 pointer-events-none" />
+                <div className="absolute bottom-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#D29324]/60 to-transparent z-20 pointer-events-none" />
                 {isCurrentPortrait ? (
                   /* Adaptive Centered Presentation for Portrait Images */
                   <div className="relative w-full h-full flex items-center justify-center">
@@ -1630,7 +1627,7 @@ function ProjectDetailContent() {
                     <button
                       type="button"
                       onClick={handlePrevImage}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer z-20 shadow-xl hover:scale-110 active:scale-95"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 border border-[#D29324]/40 hover:border-[#D29324] text-white flex items-center justify-center transition-all cursor-pointer z-20 shadow-xl hover:scale-110 active:scale-95"
                       aria-label="Previous property photo"
                     >
                       <ChevronLeft className="w-4 h-4" />
@@ -1638,7 +1635,7 @@ function ProjectDetailContent() {
                     <button
                       type="button"
                       onClick={handleNextImage}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer z-20 shadow-xl hover:scale-110 active:scale-95"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 border border-[#D29324]/40 hover:border-[#D29324] text-white flex items-center justify-center transition-all cursor-pointer z-20 shadow-xl hover:scale-110 active:scale-95"
                       aria-label="Next property photo"
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -1659,7 +1656,7 @@ function ProjectDetailContent() {
                       className={`relative w-12 sm:w-16 h-8 sm:h-10 rounded-lg overflow-hidden border transition-all shrink-0 cursor-pointer ${
                         activeImageIndex === i
                           ? "border-[#D29324] ring-2 ring-[#D29324]/60 scale-105 shadow-md"
-                          : "border-white/25 opacity-70 hover:opacity-100"
+                          : "border-[#D29324]/30 hover:border-[#D29324]/70 opacity-70 hover:opacity-100"
                       }`}
                     >
                       <img src={img} alt="" className="w-full h-full object-cover" />
@@ -1671,7 +1668,7 @@ function ProjectDetailContent() {
                 <button
                   type="button"
                   onClick={() => setLightboxOpen(true)}
-                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-[#0E1A2C]/80 hover:bg-[#0E1A2C] backdrop-blur-md border border-white/25 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-sm"
+                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-[#0E1A2C]/80 hover:bg-[#0E1A2C] backdrop-blur-md border border-[#D29324]/40 hover:border-[#D29324] text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-sm"
                 >
                   <Maximize2 className="w-3.5 h-3.5 text-[#D29324]" />
                   <span className="hidden sm:inline">Photos</span>
