@@ -63,6 +63,7 @@ import {
   ShoppingBag,
   Navigation,
   Eye,
+  Scan,
 } from "lucide-react";
 
 import Header from "@/components/layout/Header";
@@ -91,6 +92,87 @@ function formatINR(value) {
     currency: "INR",
     maximumFractionDigits: 0,
   }).format(value);
+}
+
+// Clean formatting for starting price without duplicate currency markers
+function formatStartingPrice(price) {
+  if (!price) return "Price on Request";
+  const str = String(price).trim();
+  const cleaned = str.replace(/^(INR|₹)\s*/i, "").trim();
+  return `INR ${cleaned}`;
+}
+
+// Clean formatting for average rate without duplicate units or currency markers
+function formatAvgRate(raw) {
+  if (!raw) return "INR 14.98 K / sq.ft.";
+  const str = String(raw).trim();
+  let cleaned = str.replace(/\/+\s*sq\.?\s*ft\.?/gi, "").trim();
+  cleaned = cleaned.replace(/^(INR|₹)\s*/i, "").trim();
+  return `INR ${cleaned} / sq.ft.`;
+}
+
+// Clean dynamic authority extraction
+function getReraAuthority(project) {
+  if (!project) return "RERA";
+  if (project.rera_authority) return project.rera_authority;
+  if (project.rera_informations?.[0]?.authority) return project.rera_informations[0].authority;
+
+  const city = String(project.city || project.cityName || "").toLowerCase();
+  if (city.includes("mumbai") || city.includes("pune") || city.includes("nagpur") || city.includes("thane") || city.includes("navi mumbai")) {
+    return "MAHA RERA";
+  }
+  if (city.includes("gurugram") || city.includes("gurgaon") || city.includes("faridabad") || city.includes("haryana")) {
+    return "HARERA";
+  }
+  if (city.includes("bangalore") || city.includes("bengaluru") || city.includes("karnataka")) {
+    return "KAR RERA";
+  }
+  if (city.includes("hyderabad") || city.includes("telangana")) {
+    return "TS RERA";
+  }
+  if (city.includes("chennai") || city.includes("coimbatore") || city.includes("tamil")) {
+    return "TNRERA";
+  }
+  if (city.includes("noida") || city.includes("lucknow") || city.includes("uttar") || city.includes("ghaziabad")) {
+    return "UP RERA";
+  }
+  if (city.includes("kolkata") || city.includes("west bengal")) {
+    return "WB RERA";
+  }
+  if (city.includes("ahmedabad") || city.includes("gujarat")) {
+    return "GUJRERA";
+  }
+  if (city.includes("dubai") || city.includes("uae")) {
+    return "DLD RERA";
+  }
+  if (city.includes("kochi") || city.includes("kerala") || city.includes("trivandrum") || city.includes("thrissur") || city.includes("calicut")) {
+    return "K-RERA";
+  }
+  if (city.includes("goa")) {
+    return "GOA RERA";
+  }
+  return "RERA VERIFIED";
+}
+
+// Clean extraction of all distinct RERA numbers
+function getReraNumbers(project) {
+  if (!project) return [];
+  const list = [];
+  if (Array.isArray(project.rera_informations) && project.rera_informations.length > 0) {
+    for (const info of project.rera_informations) {
+      const num = info.registration_number || info.rera_number || info.number;
+      if (num && !list.includes(String(num).trim())) {
+        list.push(String(num).trim());
+      }
+    }
+  }
+  if (project.rera) {
+    const parts = String(project.rera).split(/[,;/]+/).map((s) => s.trim()).filter(Boolean);
+    for (const p of parts) {
+      if (!list.includes(p)) list.push(p);
+    }
+  }
+  return list.length > 0 ? list : ["PM1330002500429"];
 }
 
 function getAmenityIcon(iconName) {
@@ -203,8 +285,8 @@ function GalleryLightbox({ images, startIndex, onClose }) {
             key={i}
             onClick={() => setCurrentIndex(i)}
             className={`shrink-0 w-16 h-12 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${currentIndex === i
-                ? "border-[#D29324] opacity-100 scale-105 shadow-md"
-                : "border-transparent opacity-50 hover:opacity-80"
+              ? "border-[#D29324] opacity-100 scale-105 shadow-md"
+              : "border-transparent opacity-50 hover:opacity-80"
               }`}
           >
             <img
@@ -398,8 +480,8 @@ function EnquiryModal({ isOpen, onClose, project, mode = "enquire" }) {
                 <input
                   type="tel"
                   className={`flex-1 px-3.5 py-2.5 rounded-r-xl border text-sm outline-none transition-all ${errors.phone
-                      ? "border-red-400 bg-red-50 focus:border-red-500"
-                      : "border-[#E8E3DA] bg-white focus:border-[#D29324]"
+                    ? "border-red-400 bg-red-50 focus:border-red-500"
+                    : "border-[#E8E3DA] bg-white focus:border-[#D29324]"
                     }`}
                   placeholder="98765 43210"
                   value={form.phone}
@@ -507,7 +589,7 @@ function EnquiryModal({ isOpen, onClose, project, mode = "enquire" }) {
 }
 
 // ─────────────────────────────────────────────
-// 1. Sticky "Interested? Enquire Now" Card
+// 1. Sticky "Get Project Details" Enquiry Card (Reference Image 1)
 // ─────────────────────────────────────────────
 function StickyEnquiryCard({ project, onScheduleVisit }) {
   const [name, setName] = useState("");
@@ -543,10 +625,10 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
   };
 
   return (
-    <div className="rounded-2xl border border-[#E8E3DA] bg-white p-5 shadow-lg space-y-4">
-      {/* Card Header: Developer Logo & Project Name */}
-      <div className="flex items-center gap-3 pb-3 border-b border-[#E8E3DA]">
-        <div className="w-12 h-12 rounded-xl bg-[#FAF8F4] border border-[#E8E3DA] p-1 flex items-center justify-center shrink-0 overflow-hidden">
+    <div className="rounded-3xl border border-[#E8E3DA] bg-white p-5 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] space-y-4">
+      {/* Card Header: Developer Logo, Project Name, Developer Name & Gold Verified Badge */}
+      <div className="flex items-center gap-3.5 pb-3.5 border-b border-[#E8E3DA]">
+        <div className="w-12 h-12 rounded-2xl bg-[#FAF8F4] border border-[#E8E3DA] p-1.5 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
           {project.developerInfo?.logo ? (
             <img
               src={project.developerInfo.logo}
@@ -559,44 +641,54 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
         </div>
         <div className="min-w-0 flex-1">
           <h4 className="text-sm font-extrabold text-[#252525] truncate leading-tight">
-            {project.title} - {project.builder}
+            {project.title}
           </h4>
-          <span className="text-[11px] text-[#6B7280] font-medium block">
-            Developer
-          </span>
+          <div className="flex items-center gap-1.5 mt-0.5">
+            <span className="text-xs text-[#6B7280] font-medium truncate">
+              {project.builder}
+            </span>
+            <CheckCircle2 className="w-3.5 h-3.5 text-[#D29324] fill-[#D29324]/20 shrink-0" />
+          </div>
         </div>
       </div>
 
-      <div className="text-xs font-bold text-[#252525]">
-        Interested? Enquire Now
+      {/* Form Title & Subtitle matching Reference Image 1 */}
+      <div>
+        <h3 className="text-base font-black text-[#252525] tracking-tight">
+          Get Project Details
+        </h3>
+        <p className="text-[11px] text-[#6B7280] mt-0.5">
+          Fill in your details and our expert will get in touch with you.
+        </p>
       </div>
 
       {submitted ? (
-        <div className="p-4 bg-emerald-50 rounded-xl border border-emerald-200 text-center space-y-2">
+        <div className="p-4 bg-emerald-50 rounded-2xl border border-emerald-200 text-center space-y-2">
           <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
           <div className="text-xs font-bold text-emerald-800">
             Thank you, {name}!
           </div>
           <p className="text-[11px] text-emerald-700 leading-snug">
-            Your enquiry has been received. Our team will contact you at +91 {phone} with full pricing details.
+            Your enquiry has been received. Our expert will contact you at +91 {phone} with complete pricing and availability details.
           </p>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-3">
-          {/* Name */}
+        <form onSubmit={handleSubmit} className="space-y-3.5">
+          {/* Name Input with User Icon */}
           <div>
             <div className="relative">
+              <User className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
-                placeholder="Name"
+                placeholder="Your Name"
                 value={name}
                 onChange={(e) => {
                   setName(e.target.value);
                   if (errors.name) setErrors({ ...errors, name: "" });
                 }}
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none transition-all ${errors.name
-                    ? "border-red-400 bg-red-50 focus:border-red-500"
-                    : "border-[#E8E3DA] bg-white focus:border-[#D29324]"
+                className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs outline-none transition-all ${errors.name
+                  ? "border-red-400 bg-red-50 focus:border-red-500"
+                  : "border-[#E8E3DA] bg-white focus:border-[#D29324] focus:ring-2 focus:ring-[#D29324]/20"
                   }`}
               />
             </div>
@@ -605,15 +697,17 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
             )}
           </div>
 
-          {/* Phone */}
+          {/* Phone Input with +91 and Phone Icon */}
           <div>
             <div className="flex">
-              <span className="inline-flex items-center px-2.5 rounded-l-xl border border-r-0 border-[#E8E3DA] bg-[#FAF8F4] text-[#6B7280] text-xs font-semibold">
-                +91
-              </span>
+              <div className="inline-flex items-center gap-1 px-3 rounded-l-xl border border-r-0 border-[#E8E3DA] bg-[#FAF8F4] text-[#252525] text-xs font-bold shrink-0">
+                <Phone className="w-3.5 h-3.5 text-[#D29324]" />
+                <span>+91</span>
+                <ChevronDown className="w-3 h-3 text-gray-400 ml-0.5" />
+              </div>
               <input
                 type="tel"
-                placeholder="Phone"
+                placeholder="Phone Number"
                 value={phone}
                 maxLength={10}
                 onChange={(e) => {
@@ -621,8 +715,8 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
                   if (errors.phone) setErrors({ ...errors, phone: "" });
                 }}
                 className={`flex-1 px-3 py-2.5 rounded-r-xl border text-xs outline-none transition-all ${errors.phone
-                    ? "border-red-400 bg-red-50 focus:border-red-500"
-                    : "border-[#E8E3DA] bg-white focus:border-[#D29324]"
+                  ? "border-red-400 bg-red-50 focus:border-red-500"
+                  : "border-[#E8E3DA] bg-white focus:border-[#D29324] focus:ring-2 focus:ring-[#D29324]/20"
                   }`}
               />
             </div>
@@ -631,27 +725,30 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
             )}
           </div>
 
-          {/* Email */}
+          {/* Email Input with Mail Icon */}
           <div>
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (errors.email) setErrors({ ...errors, email: "" });
-              }}
-              className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none transition-all ${errors.email
+            <div className="relative">
+              <Mail className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="email"
+                placeholder="Email Address"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (errors.email) setErrors({ ...errors, email: "" });
+                }}
+                className={`w-full pl-10 pr-3.5 py-2.5 rounded-xl border text-xs outline-none transition-all ${errors.email
                   ? "border-red-400 bg-red-50 focus:border-red-500"
-                  : "border-[#E8E3DA] bg-white focus:border-[#D29324]"
-                }`}
-            />
+                  : "border-[#E8E3DA] bg-white focus:border-[#D29324] focus:ring-2 focus:ring-[#D29324]/20"
+                  }`}
+              />
+            </div>
             {errors.email && (
               <p className="text-red-500 text-[10px] mt-1">{errors.email}</p>
             )}
           </div>
 
-          {/* Checkboxes */}
+          {/* Checkboxes matching Reference Image 1 */}
           <div className="space-y-2 pt-1 text-[11px] text-[#252525]">
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
@@ -660,7 +757,7 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
                 onChange={(e) => setAllowOtherSellers(e.target.checked)}
                 className="w-3.5 h-3.5 rounded text-[#D29324] accent-[#D29324] cursor-pointer"
               />
-              <span>Allow other sellers to Contact</span>
+              <span>Allow other sellers to contact</span>
             </label>
             <label className="flex items-center gap-2 cursor-pointer select-none">
               <input
@@ -669,33 +766,33 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
                 onChange={(e) => setGetWhatsappUpdates(e.target.checked)}
                 className="w-3.5 h-3.5 rounded text-[#D29324] accent-[#D29324] cursor-pointer"
               />
-              <span>Get WhatsApp Updates</span>
+              <span>Get WhatsApp updates</span>
             </label>
           </div>
 
-          {/* Primary CTA */}
+          {/* Primary CTA: "Enquire Now" */}
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-[#EA580C] hover:bg-[#c2410c] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
           >
             <PhoneCall className="w-3.5 h-3.5" />
-            {loading ? "Submitting..." : "Enquire Now"}
+            <span>{loading ? "Submitting..." : "Enquire Now"}</span>
           </button>
 
-          {/* Secondary CTA */}
+          {/* Secondary CTA: "Schedule a Visit" */}
           <button
             type="button"
             onClick={onScheduleVisit}
-            className="w-full py-2.5 rounded-xl border border-[#EA580C] text-[#EA580C] hover:bg-[#EA580C]/5 bg-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2.5 rounded-xl border-2 border-[#D29324] text-[#AE7419] hover:bg-[#FBF1DF] bg-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
           >
-            <Calendar className="w-3.5 h-3.5" />
-            Schedule a Visit
+            <Calendar className="w-3.5 h-3.5 text-[#D29324]" />
+            <span>Schedule a Visit</span>
           </button>
 
           {/* Disclaimer text */}
           <p className="text-[10px] text-[#6B7280] leading-tight pt-1">
-            I authorize PROPERTYPISTOL / AuraLiving and its representatives to Call, SMS, RCS, Email or WhatsApp me about its products and offers. This consent overrides any registration for DNC/NDNC.
+            I authorize AuraLiving and its representatives to Call, SMS, RCS, Email or WhatsApp me about its products and offers. This consent overrides any registration for DNC/NDNC.
           </p>
         </form>
       )}
@@ -952,6 +1049,27 @@ function ProjectDetailContent() {
   // Gallery state
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [imageAspectRatios, setImageAspectRatios] = useState({});
+
+  const handleImageLoad = useCallback((index, e) => {
+    const { naturalWidth, naturalHeight } = e.target;
+    if (naturalWidth && naturalHeight) {
+      setImageAspectRatios((prev) => ({
+        ...prev,
+        [index]: naturalWidth / naturalHeight,
+      }));
+    }
+  }, []);
+
+  // Gallery Navigation Handlers
+  const handlePrevImage = () => {
+    if (!images || images.length <= 1) return;
+    setActiveImageIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1));
+  };
+  const handleNextImage = () => {
+    if (!images || images.length <= 1) return;
+    setActiveImageIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0));
+  };
 
   // Read more overview toggle
   const [isOverviewExpanded, setIsOverviewExpanded] = useState(false);
@@ -966,6 +1084,11 @@ function ProjectDetailContent() {
   const [enquiryMode, setEnquiryMode] = useState(null); // null = closed
   const [isCityModalOpen, setIsCityModalOpen] = useState(false);
   const [isAiModalOpen, setIsAiModalOpen] = useState(false);
+  const [isReraModalOpen, setIsReraModalOpen] = useState(false);
+
+  // Dynamic RERA authority and all distinct registration numbers
+  const reraAuthority = useMemo(() => getReraAuthority(project), [project]);
+  const reraNumbers = useMemo(() => getReraNumbers(project), [project]);
 
   // Toast
   const [toast, setToast] = useState("");
@@ -999,7 +1122,7 @@ function ProjectDetailContent() {
   const navSections = useMemo(
     () => [
       { id: "overview", label: "Overview" },
-      { id: "configurations", label: "Configurations" },
+      { id: "configurations", label: "Plans & Pricing" },
       ...(isMumbaiProject
         ? [{ id: "price-insights", label: "Price Insights" }]
         : []),
@@ -1106,6 +1229,9 @@ function ProjectDetailContent() {
       "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
     ];
 
+  const currentAspectRatio = imageAspectRatios[activeImageIndex] ?? 1.5;
+  const isCurrentPortrait = currentAspectRatio < 1.15;
+
   const amenities = project.amenities || [];
   const visibleAmenities = showAllAmenities ? amenities : amenities.slice(0, 8);
 
@@ -1156,6 +1282,57 @@ function ProjectDetailContent() {
         onSelectProject={() => { }}
       />
 
+      {/* RERA Modal for Multi-Phase Registrations */}
+      {isReraModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-[#E8E3DA] space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E8E3DA] pb-3">
+              <div>
+                <span className="text-[10px] font-bold text-[#D29324] uppercase tracking-wider block">
+                  Verified Registrations
+                </span>
+                <h3 className="text-lg font-black text-[#252525] flex items-center gap-1.5">
+                  <ShieldCheck className="w-5 h-5 text-[#D29324]" />
+                  {reraAuthority} Numbers
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsReraModalOpen(false)}
+                className="p-1 rounded-lg hover:bg-gray-100 text-gray-500 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <p className="text-xs text-gray-600 leading-relaxed">
+              <strong>{project.title}</strong> has {reraNumbers.length} registered project phase numbers under {reraAuthority}.
+            </p>
+
+            <div className="max-h-60 overflow-y-auto space-y-2 pr-1">
+              {reraNumbers.map((num, idx) => (
+                <div key={idx} className="p-3 bg-[#FAF8F4] rounded-xl border border-[#E8E3DA] flex items-center justify-between text-xs">
+                  <div className="font-mono font-bold text-[#252525]">{num}</div>
+                  <span className="text-[10px] font-semibold text-[#AE7419] bg-[#FFE2A7]/40 px-2 py-0.5 rounded-full">
+                    Phase {idx + 1}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setIsReraModalOpen(false)}
+                className="px-4 py-2 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* 1. Header */}
       <Header
         selectedCity={project.city || "mumbai"}
@@ -1163,55 +1340,54 @@ function ProjectDetailContent() {
         onOpenAiModal={() => setIsAiModalOpen(true)}
       />
 
-      {/* 2. Breadcrumbs Bar */}
-      <div className="bg-white border-b border-[#E8E3DA]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
-          <ol className="flex items-center gap-1.5 text-[11px] text-[#6B7280] overflow-x-auto no-scrollbar whitespace-nowrap">
+      {/* 2. Compact Breadcrumb Bar with Favourite & Share Buttons */}
+      <div className="bg-[#FAF8F4] border-b border-[#E8E3DA]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
+          {/* Breadcrumb Hierarchy */}
+          <ol className="flex items-center gap-1.5 text-xs text-[#6B7280] overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 flex-1">
             <li>
-              <Link href="/" className="hover:text-[#AE7419] transition-colors">
-                Home
+              <Link href="/" className="hover:text-[#AE7419] transition-colors flex items-center gap-1 shrink-0 font-medium">
+                <Home className="w-3.5 h-3.5 text-gray-400" />
+                <span>Home</span>
               </Link>
             </li>
-            <li>/</li>
-            <li>
-              <Link href={`/${project.city || "mumbai"}`} className="hover:text-[#AE7419] transition-colors">
+            <li className="text-gray-400 shrink-0">/</li>
+            <li className="shrink-0">
+              <Link href={`/${project.city || "mumbai"}`} className="hover:text-[#AE7419] transition-colors whitespace-nowrap font-medium">
                 {project.cityName || "Mumbai"}
               </Link>
             </li>
-            <li>/</li>
-            <li>
-              <Link href={`/${project.city || "mumbai"}/buy/real-estate`} className="hover:text-[#AE7419] transition-colors">
-                Flats for sale in {project.cityName || "Mumbai"}
-              </Link>
-            </li>
-            <li>/</li>
-            <li>
-              <Link href={`/${project.city || "mumbai"}/buy/real-estate`} className="hover:text-[#AE7419] transition-colors">
+            <li className="text-gray-400 shrink-0">/</li>
+            <li className="shrink-0">
+              <Link href={`/${project.city || "mumbai"}/buy/real-estate`} className="hover:text-[#AE7419] transition-colors whitespace-nowrap font-medium">
                 New Projects in {project.location ? project.location.split(",")[0].trim() : (project.cityName || "Mumbai")}
               </Link>
             </li>
-            <li>/</li>
-            <li className="font-bold text-[#252525] truncate max-w-xs">
+            <li className="text-gray-400 shrink-0">/</li>
+            <li className="font-bold text-[#252525] truncate">
               {project.title}
             </li>
           </ol>
 
-          <div className="flex items-center gap-1.5 shrink-0">
+          {/* Right Action Controls: Favourite & Share */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
+              type="button"
               onClick={handleToggleSave}
               title={isSaved ? "Saved" : "Save project"}
-              className={`p-2 rounded-xl border cursor-pointer transition-all ${
+              className={`p-1.5 sm:p-2 rounded-xl border cursor-pointer transition-all ${
                 isSaved
-                  ? "bg-rose-50 border-rose-300 text-rose-500"
-                  : "bg-white border-[#E8E3DA] text-[#6B7280] hover:border-[#D29324]"
+                  ? "bg-rose-50 border-rose-300 text-rose-500 shadow-xs"
+                  : "bg-white border-[#E8E3DA] text-[#6B7280] hover:border-[#D29324] hover:text-[#AE7419]"
               }`}
             >
               <Heart className={`w-3.5 h-3.5 ${isSaved ? "fill-current" : ""}`} />
             </button>
             <button
+              type="button"
               onClick={handleShare}
               title="Share"
-              className="p-2 rounded-xl border border-[#E8E3DA] bg-white text-[#6B7280] hover:border-[#D29324] hover:text-[#AE7419] transition-all cursor-pointer"
+              className="p-1.5 sm:p-2 rounded-xl border border-[#E8E3DA] bg-white text-[#6B7280] hover:border-[#D29324] hover:text-[#AE7419] transition-all cursor-pointer"
             >
               <Share2 className="w-3.5 h-3.5" />
             </button>
@@ -1219,210 +1395,287 @@ function ProjectDetailContent() {
         </div>
       </div>
 
-      {/* 3. Hero Showcase: Image Gallery on LEFT, Project Information & Actions on RIGHT */}
-      <section className="bg-white border-b border-[#E8E3DA]">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            {/* LEFT (7 cols): Hero Gallery */}
-            <div className="lg:col-span-7 flex flex-col gap-3">
-              {/* Main Large Image */}
-              <div
-                onClick={() => {
-                  setLightboxOpen(true);
-                }}
-                className="relative rounded-2xl overflow-hidden bg-gray-100 border border-[#E8E3DA] group cursor-pointer shadow-sm h-[280px] sm:h-[360px] lg:h-[400px]"
-              >
-                <img
-                  src={images[activeImageIndex] || images[0]}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
+      {/* 3. Hero Showcase (Cinematic Architectural Luxury Canvas) */}
+      <section className="relative bg-[#060B14] text-white overflow-hidden border-b border-[#D29324]/20 py-4 sm:py-5 lg:py-6">
+        {/* Architectural Atmospheric Background Composition */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          {/* Deep Foundation Gradient: Midnight navy, obsidian and architectural slate */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#060B14] via-[#091220] to-[#0E1A2C]" />
 
-                {/* Top Bar with Badges and RERA info */}
-                <div className="absolute top-0 left-0 right-0 p-3 sm:p-4 z-10 flex items-start justify-between gap-2 pointer-events-none">
-                  <div className="flex flex-col gap-1.5 pointer-events-auto">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-[#EA580C] text-white text-[10px] font-bold tracking-wide shadow-sm">
-                      0% Zero Brokerage
-                    </span>
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-amber-600 text-white text-[10px] font-bold tracking-wide shadow-sm">
-                      ₹ Best Price Guarantee
-                    </span>
-                  </div>
+          {/* Directional Ambient Glow: Warm champagne-gold behind project info */}
+          <div
+            className="absolute top-1/2 left-[12%] -translate-y-1/2 w-[550px] h-[400px] rounded-full blur-3xl opacity-25"
+            style={{
+              background: "radial-gradient(circle, rgba(210, 147, 36, 0.4) 0%, rgba(197, 168, 128, 0.12) 40%, transparent 70%)"
+            }}
+          />
 
-                  {/* MahaRERA QR Badge */}
-                  <div className="bg-black/65 backdrop-blur-md p-1.5 sm:p-2 rounded-xl border border-white/20 text-white flex items-center gap-2 pointer-events-auto shadow-md max-w-[210px]">
-                    <div className="w-8 h-8 sm:w-9 sm:h-9 bg-white p-1 rounded shrink-0 overflow-hidden">
-                      {project.rera_informations?.[0]?.qr_url ? (
-                        <img
-                          src={project.rera_informations[0].qr_url}
-                          alt="MahaRERA QR"
-                          className="w-full h-full object-contain"
-                        />
-                      ) : (
-                        <div className="w-full h-full bg-black/90 flex items-center justify-center text-[7px] font-mono text-white">
-                          QR
-                        </div>
-                      )}
-                    </div>
-                    <div className="text-[9px] leading-tight min-w-0">
-                      <div className="font-bold truncate">MAHA RERA</div>
-                      <div className="font-mono text-gray-200 truncate text-[8px] sm:text-[9px]">
-                        {project.rera || "PM1330002500429"}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+          {/* Directional Ambient Glow: Deep slate blue behind gallery */}
+          <div
+            className="absolute top-1/2 right-[8%] -translate-y-1/2 w-[600px] h-[420px] rounded-full blur-3xl opacity-35"
+            style={{
+              background: "radial-gradient(circle, rgba(20, 38, 64, 0.85) 0%, rgba(10, 19, 36, 0.25) 55%, transparent 75%)"
+            }}
+          />
 
-                {/* Bottom Dark Gradient */}
-                <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 via-black/35 to-transparent pointer-events-none" />
+          {/* Inline Architectural Linework & Blueprint Grid */}
+          <svg
+            className="absolute inset-0 w-full h-full pointer-events-none z-0"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern id="archBlueprintGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+                <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.035)" strokeWidth="0.75" />
+                <circle cx="0" cy="0" r="1" fill="#D29324" fillOpacity="0.25" />
+                <circle cx="48" cy="0" r="1" fill="#D29324" fillOpacity="0.25" />
+                <circle cx="0" cy="48" r="1" fill="#D29324" fillOpacity="0.25" />
+                <circle cx="48" cy="48" r="1" fill="#D29324" fillOpacity="0.25" />
+              </pattern>
+              <linearGradient id="goldBeam" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#D29324" stopOpacity="0.18" />
+                <stop offset="60%" stopColor="#C5A880" stopOpacity="0.06" />
+                <stop offset="100%" stopColor="#D29324" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="curveFade" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#C5A880" stopOpacity="0" />
+                <stop offset="40%" stopColor="#C5A880" stopOpacity="0.12" />
+                <stop offset="100%" stopColor="#D29324" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#archBlueprintGrid)" />
+            {/* Architectural Elevation Perspective Rays */}
+            <line x1="100%" y1="100%" x2="25%" y2="0%" stroke="url(#goldBeam)" strokeWidth="1" strokeDasharray="4 6" />
+            <line x1="85%" y1="100%" x2="45%" y2="0%" stroke="url(#goldBeam)" strokeWidth="1" strokeDasharray="6 8" />
+            <line x1="100%" y1="75%" x2="60%" y2="0%" stroke="url(#goldBeam)" strokeWidth="0.75" />
+            {/* Elegant Sweeping Facade Curves */}
+            <path d="M -100 350 C 300 320, 600 120, 1100 180 C 1400 220, 1700 80, 2000 60" fill="none" stroke="url(#curveFade)" strokeWidth="1.5" />
+            <path d="M -50 420 C 350 380, 680 180, 1180 230 C 1480 260, 1750 140, 2050 110" fill="none" stroke="url(#curveFade)" strokeWidth="1" strokeDasharray="5 5" />
+          </svg>
+        </div>
 
-                {/* Bottom Details & Photo Counter Button */}
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-3 z-10 pointer-events-none">
-                  <div className="min-w-0 max-w-[65%]">
-                    <div className="text-white text-xs sm:text-sm font-extrabold truncate drop-shadow">
-                      {project.title}
-                    </div>
-                    <div className="text-white/85 text-[10px] sm:text-xs truncate drop-shadow">
-                      {project.location} · {project.builder}
-                    </div>
-                  </div>
-                  <div className="px-3 py-1.5 rounded-xl bg-black/70 hover:bg-black/90 backdrop-blur-md text-white text-xs font-bold flex items-center gap-1.5 pointer-events-auto shadow-md transition-all shrink-0 border border-white/20">
-                    <Maximize2 className="w-3.5 h-3.5 text-[#D29324]" />
-                    <span>Photos ({images.length})</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Gallery Thumbnails Strip */}
-              <div className="grid grid-cols-4 gap-2">
-                {images.slice(0, 4).map((img, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => setActiveImageIndex(i)}
-                    className={`relative h-16 sm:h-20 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                      activeImageIndex === i
-                        ? "border-[#EA580C] ring-2 ring-[#EA580C]/20 shadow-sm"
-                        : "border-transparent opacity-70 hover:opacity-100"
-                    }`}
-                  >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
-                    {i === 3 && images.length > 4 && (
-                      <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-white text-xs font-bold">
-                        +{images.length - 4} More
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
+        {/* Hero Content Canvas */}
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Top Row: Developer Badge on Left & Bounded RERA Badge on Right */}
+          <div className="flex items-center justify-between gap-3 mb-2.5 sm:mb-3">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 backdrop-blur-md border border-[#D29324] text-[#FFE2A7] text-[11px] font-bold tracking-wide shadow-xs">
+                <Building2 className="w-3 h-3 text-[#D29324]" />
+                <span>{project.builder}</span>
+              </span>
             </div>
 
-            {/* RIGHT (5 cols): Project Information & Action Panel */}
-            <div className="lg:col-span-5 flex flex-col justify-between p-5 sm:p-6 bg-[#FAF8F4] rounded-2xl border border-[#E8E3DA] shadow-sm">
-              <div className="space-y-4">
-                {/* Title & Builder */}
-                <div>
-                  <span className="text-[11px] font-bold text-[#AE7419] uppercase tracking-wider block">
-                    {project.builder}
-                  </span>
-                  <h1 className="text-2xl sm:text-3xl font-black text-[#252525] tracking-tight mt-0.5">
-                    {project.title}
-                  </h1>
-                  <p className="text-xs text-[#6B7280] mt-1 flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#D29324] shrink-0" />
-                    <span>{project.location || `${project.cityName || "Mumbai"}, India`}</span>
-                  </p>
-
-                  <div className="flex items-center gap-2 pt-2 text-[11px] text-[#252525] flex-wrap">
-                    <span className="px-2 py-0.5 rounded bg-white font-mono text-[#252525] border border-[#E8E3DA] text-[10px]">
-                      RERA: {project.rera || "PM1330002500429"}
-                    </span>
-                    <a
-                      href="https://maharera.maharashtra.gov.in/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#EA580C] text-[11px] hover:underline inline-flex items-center gap-0.5 font-medium"
-                    >
-                      <span>MahaRERA Portal</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </a>
-                  </div>
-                </div>
-
-                {/* Price Box */}
-                <div className="p-3.5 bg-white rounded-xl border border-[#E8E3DA] flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] text-[#6B7280] uppercase tracking-wider font-semibold block">
-                      Starting Price
-                    </span>
-                    <div className="text-2xl sm:text-3xl font-black text-[#252525]">
-                      INR {project.price}
+            {/* Bounded RERA Badge */}
+            <div className="max-w-[220px] sm:max-w-[270px] shrink-0">
+              <div className="bg-[#091220]/80 hover:bg-[#091220] backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20 text-white flex items-center gap-2.5 shadow-lg transition-colors">
+                <div className="w-8 h-8 bg-white p-0.5 rounded-lg shrink-0 overflow-hidden flex items-center justify-center">
+                  {project.rera_informations?.[0]?.qr_url ? (
+                    <img
+                      src={project.rera_informations[0].qr_url}
+                      alt={`${reraAuthority} QR`}
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-black/90 flex items-center justify-center text-[7px] font-mono font-bold text-white">
+                      QR
                     </div>
+                  )}
+                </div>
+                <div className="text-[10px] leading-tight min-w-0 flex-1">
+                  <div className="font-bold text-gray-200 uppercase tracking-wider text-[9px]">
+                    {reraAuthority}
                   </div>
-                  <div className="text-right">
-                    <span className="text-[10px] text-[#6B7280] block">Average Rate</span>
-                    <span className="text-xs font-bold text-[#D29324]">
-                      INR {project.avgPrice || "33.48 K"}/sq.ft
-                    </span>
+                  {reraNumbers.length <= 1 ? (
+                    <div className="font-mono text-[#FFE2A7] truncate font-semibold mt-0.5" title={reraNumbers[0]}>
+                      {reraNumbers[0]}
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-1.5 mt-0.5">
+                      <span className="font-mono text-[#FFE2A7] truncate font-semibold max-w-[110px]" title={reraNumbers[0]}>
+                        {reraNumbers[0]}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setIsReraModalOpen(true);
+                        }}
+                        className="px-1.5 py-0.5 rounded bg-[#D29324]/30 hover:bg-[#D29324]/60 border border-[#D29324]/60 text-[9px] text-[#FFE2A7] font-bold cursor-pointer whitespace-nowrap transition-colors"
+                        title="View all RERA registrations"
+                      >
+                        +{reraNumbers.length - 1} More
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Two Balanced Columns */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+            {/* LEFT COLUMN: Project Information (46-48% width on desktop) */}
+            <div className="lg:col-span-5 flex flex-col justify-center space-y-2.5 z-10">
+              {/* Project Title */}
+              <h1 className="text-xl sm:text-2xl lg:text-[28px] font-black text-white tracking-tight leading-snug drop-shadow-sm">
+                {project.title}
+              </h1>
+
+              {/* Location */}
+              <p className="flex items-center gap-1.5 text-xs text-gray-200 font-medium">
+                <MapPin className="w-3.5 h-3.5 text-[#D29324] shrink-0" />
+                <span className="truncate">{project.location || `${project.cityName || "Mumbai"}, India`}</span>
+              </p>
+
+              {/* Tagline / Brief Description */}
+              <p className="text-xs text-gray-300 leading-relaxed line-clamp-2 max-w-lg">
+                {project.overview
+                  ? (project.overview.length > 130 ? `${project.overview.slice(0, 130)}...` : project.overview)
+                  : `A thoughtfully planned township with modern homes, world-class amenities and excellent connectivity.`}
+              </p>
+
+              {/* Key Specs Row */}
+              <div className="flex items-center gap-3 sm:gap-4 pt-1 text-xs text-white/95 flex-wrap">
+                <div className="flex items-center gap-1.5">
+                  <div className="w-6 h-6 rounded-md bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-[#FFE2A7]">
+                    <Building className="w-3 h-3" />
+                  </div>
+                  <div>
+                    <span className="font-bold block text-[11px] leading-tight">{project.flatTypes || "1, 2, 3 BHK"}</span>
+                    <span className="text-[9px] text-gray-300">Configurations</span>
                   </div>
                 </div>
 
-                {/* Quick Specs Grid */}
-                <div className="grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="p-3 bg-white rounded-xl border border-[#E8E3DA]">
-                    <span className="text-[10px] text-[#6B7280] block font-medium">Configurations</span>
-                    <span className="font-extrabold text-[#252525] text-xs block truncate mt-0.5">
-                      {project.flatTypes || "2 BHK, 3 BHK"}
-                    </span>
+                <div className="flex items-center gap-1.5">
+                  <div className="w-6 h-6 rounded-md bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-[#FFE2A7]">
+                    <Calendar className="w-3 h-3" />
                   </div>
-                  <div className="p-3 bg-white rounded-xl border border-[#E8E3DA]">
-                    <span className="text-[10px] text-[#6B7280] block font-medium">Possession</span>
-                    <span className="font-extrabold text-[#252525] text-xs block truncate mt-0.5">
-                      {project.possession || "Dec 2026"}
-                    </span>
+                  <div>
+                    <span className="font-bold block text-[11px] leading-tight">{project.possession || "Dec 2026"}</span>
+                    <span className="text-[9px] text-gray-300">Possession</span>
                   </div>
-                  <div className="p-3 bg-white rounded-xl border border-[#E8E3DA]">
-                    <span className="text-[10px] text-[#6B7280] block font-medium">Carpet Area</span>
-                    <span className="font-extrabold text-[#252525] text-xs block truncate mt-0.5">
-                      {project.carpetArea || "800 - 1,408 Sq.ft"}
-                    </span>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  <div className="w-6 h-6 rounded-md bg-white/10 backdrop-blur-sm border border-white/15 flex items-center justify-center text-[#FFE2A7]">
+                    <Layers className="w-3 h-3" />
                   </div>
-                  <div className="p-3 bg-white rounded-xl border border-[#E8E3DA]">
-                    <span className="text-[10px] text-[#6B7280] block font-medium">Project Status</span>
-                    <span className="font-extrabold text-[#252525] text-xs block truncate mt-0.5">
-                      {project.status || "Under Construction"}
-                    </span>
+                  <div>
+                    <span className="font-bold block text-[11px] leading-tight">{project.status || "Under Construction"}</span>
+                    <span className="text-[9px] text-gray-300">Project Status</span>
                   </div>
                 </div>
               </div>
 
-              {/* Action CTAs */}
-              <div className="space-y-2 pt-4 border-t border-[#E8E3DA] mt-4">
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setEnquiryMode("brochure")}
-                    className="flex-1 py-2.5 rounded-xl border border-[#E8E3DA] bg-white hover:border-[#EA580C] text-xs font-bold text-[#252525] transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
-                  >
-                    <Download className="w-3.5 h-3.5 text-[#EA580C]" />
-                    <span>Brochure</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEnquiryMode("enquire")}
-                    className="flex-1 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#c2410c] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <PhoneCall className="w-3.5 h-3.5" />
-                    <span>Contact Seller</span>
-                  </button>
-                </div>
+              {/* Action Buttons */}
+              <div className="flex items-center gap-2.5 pt-1.5">
+                <button
+                  type="button"
+                  onClick={() => setEnquiryMode("enquire")}
+                  className="px-4 sm:px-5 py-2 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-md flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+                >
+                  <PhoneCall className="w-3.5 h-3.5" />
+                  <span>Enquire Now</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => setEnquiryMode("visit")}
-                  className="w-full py-2.5 rounded-xl border border-[#D29324] bg-amber-50 hover:bg-amber-100/60 text-[#AE7419] text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                  className="px-4 sm:px-5 py-2 rounded-xl border border-[#D29324] bg-black/40 hover:bg-[#D29324]/20 text-white text-xs font-bold transition-all backdrop-blur-md flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <Calendar className="w-3.5 h-3.5 text-[#D29324]" />
-                  <span>Schedule Guided Site Visit</span>
+                  <span>Schedule Site Visit</span>
+                </button>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: Dedicated Single Image Gallery Frame (52-54% width on desktop) */}
+            <div className="lg:col-span-7 flex flex-col gap-2.5 z-10">
+              {/* Single Image Frame - Edge-to-Edge with Zero Nested Boxes or Inner Padding */}
+              <div className="relative w-full h-[270px] sm:h-[320px] lg:h-[350px] rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-[#070D18] p-0">
+                {isCurrentPortrait ? (
+                  /* Adaptive Centered Presentation for Portrait Images */
+                  <div className="relative w-full h-full flex items-center justify-center">
+                    {/* Ambient subtle blur backdrop matching image tone */}
+                    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                      <img
+                        src={images[activeImageIndex] || images[0]}
+                        alt=""
+                        aria-hidden="true"
+                        className="w-full h-full object-cover object-center filter blur-2xl scale-110 opacity-30 transition-all duration-700"
+                      />
+                      <div className="absolute inset-0 bg-[#070D18]/70" />
+                    </div>
+                    {/* Sharp Foreground Portrait Image */}
+                    <img
+                      src={images[activeImageIndex] || images[0]}
+                      alt={project.title}
+                      onLoad={(e) => handleImageLoad(activeImageIndex, e)}
+                      className="relative z-10 max-h-full max-w-full w-auto h-full object-contain object-center transition-all duration-500"
+                    />
+                  </div>
+                ) : (
+                  /* 100% Full-Bleed Edge-to-Edge Display for Standard Landscape Images */
+                  <img
+                    src={images[activeImageIndex] || images[0]}
+                    alt={project.title}
+                    onLoad={(e) => handleImageLoad(activeImageIndex, e)}
+                    className="w-full h-full object-cover object-center transition-all duration-500"
+                  />
+                )}
+
+                {/* Gallery Navigation Arrows - Pinned securely to the inner edges */}
+                {images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handlePrevImage}
+                      className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer z-20 shadow-xl hover:scale-110 active:scale-95"
+                      aria-label="Previous property photo"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleNextImage}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer z-20 shadow-xl hover:scale-110 active:scale-95"
+                      aria-label="Next property photo"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Gallery Thumbnails Strip & Photos Button Row - Aligned with Image Frame */}
+              <div className="flex items-center justify-between gap-3 px-0.5">
+                {/* Thumbnails */}
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 max-w-[80%] sm:max-w-[85%]">
+                  {images.map((img, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => setActiveImageIndex(i)}
+                      className={`relative w-12 sm:w-16 h-8 sm:h-10 rounded-lg overflow-hidden border transition-all shrink-0 cursor-pointer ${
+                        activeImageIndex === i
+                          ? "border-[#D29324] ring-2 ring-[#D29324]/60 scale-105 shadow-md"
+                          : "border-white/25 opacity-70 hover:opacity-100"
+                      }`}
+                    >
+                      <img src={img} alt="" className="w-full h-full object-cover" />
+                    </button>
+                  ))}
+                </div>
+
+                {/* Photos Count & Enlarge CTA */}
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg bg-[#0E1A2C]/80 hover:bg-[#0E1A2C] backdrop-blur-md border border-white/25 text-white text-[11px] sm:text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 shadow-sm"
+                >
+                  <Maximize2 className="w-3.5 h-3.5 text-[#D29324]" />
+                  <span className="hidden sm:inline">Photos</span>
+                  <span>({images.length})</span>
                 </button>
               </div>
             </div>
@@ -1430,17 +1683,78 @@ function ProjectDetailContent() {
         </div>
       </section>
 
-      {/* 6. Sticky In-Page Navigation Bar */}
-      <div className="sticky top-[70px] z-30 bg-white border-y border-[#E8E3DA] shadow-sm">
+      {/* 3. Pricing Summary Panel (Completely Separate, Normal Flow, Zero Overlap!) */}
+      <div className="bg-[#FAF8F4] pt-3 pb-2 border-b border-[#E8E3DA]/60">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1 overflow-x-auto no-scrollbar py-0">
+          <div className="bg-white rounded-2xl border border-[#E8E3DA] p-3 sm:p-4 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 text-[#252525]">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 flex-1">
+              {/* Starting Price */}
+              <div className="border-r border-[#E8E3DA] pr-2">
+                <span className="text-[10px] text-gray-500 font-semibold uppercase tracking-wider block">
+                  Starting Price
+                </span>
+                <div className="text-base sm:text-lg font-black text-[#252525] truncate mt-0.5">
+                  {formatStartingPrice(project.price)}
+                </div>
+              </div>
+
+              {/* Average Rate (NO DUPLICATE UNITS) */}
+              <div className="border-r border-[#E8E3DA] pr-2">
+                <span className="text-[10px] text-gray-500 font-semibold uppercase tracking-wider block">
+                  Average Rate
+                </span>
+                <div className="text-xs sm:text-sm font-bold text-[#AE7419] truncate mt-0.5">
+                  {formatAvgRate(project.avgPrice)}
+                </div>
+              </div>
+
+              {/* Carpet Area */}
+              <div className="border-r border-[#E8E3DA] pr-2">
+                <div className="flex items-center gap-1 text-[10px] text-gray-500 font-semibold uppercase tracking-wider">
+                  <Scan className="w-3 h-3 text-[#D29324]" />
+                  <span>Carpet Area</span>
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-[#252525] truncate mt-0.5">
+                  {project.carpetArea || "366 - 1,500 sq.ft."}
+                </div>
+              </div>
+
+              {/* Configurations (NO TRUNCATION) */}
+              <div>
+                <div className="flex items-center gap-1 text-[10px] text-gray-500 font-semibold uppercase tracking-wider">
+                  <Layers className="w-3 h-3 text-[#D29324]" />
+                  <span>Configurations</span>
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-[#252525] leading-snug break-words mt-0.5">
+                  {project.flatTypes || "1, 2, 3 & 4 BHK"}
+                </div>
+              </div>
+            </div>
+
+            {/* Download Brochure CTA */}
+            <button
+              type="button"
+              onClick={() => setEnquiryMode("brochure")}
+              className="px-5 py-2.5 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer shrink-0 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <Download className="w-4 h-4" />
+              <span>Download Brochure</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* 4. Sticky In-Page Navigation Bar */}
+      <div className="sticky top-[70px] z-30 bg-white/95 backdrop-blur-md border-b border-[#E8E3DA] shadow-xs">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-2">
             {navSections.map((s) => (
               <button
                 key={s.id}
                 onClick={() => scrollToSection(s.id)}
-                className={`px-4 py-3 text-xs font-bold whitespace-nowrap transition-all border-b-2 cursor-pointer ${activeSection === s.id
-                    ? "text-[#EA580C] border-[#EA580C]"
-                    : "text-[#6B7280] border-transparent hover:text-[#252525]"
+                className={`px-3.5 py-1.5 text-xs font-bold rounded-2xl whitespace-nowrap transition-all cursor-pointer ${activeSection === s.id
+                  ? "bg-[#D29324] text-white shadow-xs"
+                  : "text-[#6B7280] hover:text-[#252525] hover:bg-[#FAF8F4]"
                   }`}
               >
                 {s.label}
@@ -1451,38 +1765,47 @@ function ProjectDetailContent() {
       </div>
 
       {/* ══════════════════════════════════════════════════════════ */}
-      {/* 7. UPPER CONTAINER — 2-Column Grid with Sticky Sidebar     */}
-      {/* (Stops precisely at the end of Amenities before Location) */}
+      {/* 6. UPPER CONTAINER — 2-Column Grid with Left Sticky Sidebar */}
+      {/* (CRITICAL: Enquiry Form on LEFT, Main Content on RIGHT)    */}
+      {/* (Stops precisely at the end of Amenities before Location)  */}
       {/* ══════════════════════════════════════════════════════════ */}
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Column (8 cols): Overview, Configs, Price Insight, Amenities */}
-          <div className="lg:col-span-8 space-y-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* LEFT COLUMN (4 cols): Sticky Enquiry Card (Sticks until Location Section) */}
+          <div className="lg:col-span-4 lg:self-start lg:sticky lg:top-[128px] space-y-4 z-20">
+            <StickyEnquiryCard
+              project={project}
+              onScheduleVisit={() => setEnquiryMode("visit")}
+            />
+          </div>
+
+          {/* RIGHT COLUMN (8 cols): Overview, Configurations, Price Insight, Amenities */}
+          <div className="lg:col-span-8 space-y-8">
             {/* Overview Section */}
             <section
               id="overview"
-              className="scroll-mt-32 p-6 sm:p-8 rounded-3xl bg-white border border-[#E8E3DA] shadow-sm space-y-4"
+              className="scroll-mt-32 p-6 sm:p-8 rounded-3xl bg-white border border-[#E8E3DA] shadow-xs space-y-4"
             >
               <h2 className="text-xl sm:text-2xl font-black text-[#252525]">
                 About {project.title}, {project.location ? project.location.split(",")[0].trim() : (project.cityName || "India")}
               </h2>
 
               {/* Status specs strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3 bg-[#FAF8F4] rounded-xl border border-[#E8E3DA] text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 bg-[#FAF8F4] rounded-2xl border border-[#E8E3DA] text-xs">
                 <div>
-                  <span className="text-[10px] text-[#6B7280] block">Project Status</span>
+                  <span className="text-[10px] text-[#6B7280] block font-medium">Project Status</span>
                   <span className="font-bold text-[#252525]">{project.status || "Launch"}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#6B7280] block">Project Type</span>
+                  <span className="text-[10px] text-[#6B7280] block font-medium">Project Type</span>
                   <span className="font-bold text-[#252525]">High Rise</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#6B7280] block">Total Floors</span>
+                  <span className="text-[10px] text-[#6B7280] block font-medium">Total Floors</span>
                   <span className="font-bold text-[#252525]">36</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-[#6B7280] block">Plot Area</span>
+                  <span className="text-[10px] text-[#6B7280] block font-medium">Plot Area</span>
                   <span className="font-bold text-[#252525]">87,120 Sq.ft</span>
                 </div>
               </div>
@@ -1495,21 +1818,21 @@ function ProjectDetailContent() {
                   <p>
                     {project.overview
                       ? (project.overview.length > 260
-                          ? `${project.overview.slice(0, 260)}...`
-                          : project.overview)
+                        ? `${project.overview.slice(0, 260)}...`
+                        : project.overview)
                       : `Welcome to ${project.title}, an ultra-premium residential landmark by ${project.builder} featuring thoughtfully designed apartments with contemporary architecture and lifestyle amenities.`}
                   </p>
                 )}
                 <button
                   onClick={() => setIsOverviewExpanded(!isOverviewExpanded)}
-                  className="text-[#EA580C] font-bold text-xs mt-1 hover:underline cursor-pointer"
+                  className="text-[#AE7419] font-bold text-xs mt-1.5 hover:underline cursor-pointer block"
                 >
                   {isOverviewExpanded ? "Read less" : "Read more"}
                 </button>
               </div>
             </section>
 
-            {/* Configurations Section (with 2D / 3D image selector) */}
+            {/* Configurations Section (Floor Plan in Middle & Details on Right) */}
             <ConfigurationsSection
               project={project}
               onOpenEnquiry={() => setEnquiryMode("enquire")}
@@ -1526,7 +1849,7 @@ function ProjectDetailContent() {
             {/* Price Details & Table */}
             <section
               id="price"
-              className="scroll-mt-32 p-6 sm:p-8 rounded-3xl bg-white border border-[#E8E3DA] shadow-sm space-y-4"
+              className="scroll-mt-32 p-6 sm:p-8 rounded-3xl bg-white border border-[#E8E3DA] shadow-xs space-y-4"
             >
               <div className="flex items-center justify-between">
                 <div>
@@ -1579,7 +1902,7 @@ function ProjectDetailContent() {
             {amenities.length > 0 && (
               <section
                 id="amenities"
-                className="scroll-mt-32 p-6 sm:p-8 rounded-3xl bg-[#FAF8F4] border border-[#E8E3DA] shadow-sm space-y-4"
+                className="scroll-mt-32 p-6 sm:p-8 rounded-3xl bg-[#FAF8F4] border border-[#E8E3DA] shadow-xs space-y-4"
               >
                 <div>
                   <h2 className="text-xl sm:text-2xl font-black text-[#252525]">
@@ -1621,14 +1944,6 @@ function ProjectDetailContent() {
                 )}
               </section>
             )}
-          </div>
-
-          {/* Right Column (4 cols): Sticky Enquiry Card (Sticks until Location Section) */}
-          <div className="lg:col-span-4 lg:self-start lg:sticky lg:top-[124px] space-y-4 z-20">
-            <StickyEnquiryCard
-              project={project}
-              onScheduleVisit={() => setEnquiryMode("visit")}
-            />
           </div>
         </div>
       </div>
@@ -1790,11 +2105,10 @@ function SimilarProjectsCarousel({ relatedProjects }) {
             onClick={() => handleScroll("left")}
             disabled={!canScrollLeft}
             aria-label="Previous projects"
-            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${
-              canScrollLeft
-                ? "border-[#E8E3DA] bg-white text-[#252525] hover:bg-[#FAF8F4] hover:border-[#D29324] shadow-xs cursor-pointer"
-                : "border-gray-200 bg-gray-50 text-gray-300 cursor-not-allowed"
-            }`}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${canScrollLeft
+              ? "border-[#E8E3DA] bg-white text-[#252525] hover:bg-[#FAF8F4] hover:border-[#D29324] shadow-xs cursor-pointer"
+              : "border-gray-200 bg-gray-50 text-gray-300 cursor-not-allowed"
+              }`}
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -1803,11 +2117,10 @@ function SimilarProjectsCarousel({ relatedProjects }) {
             onClick={() => handleScroll("right")}
             disabled={!canScrollRight}
             aria-label="Next projects"
-            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${
-              canScrollRight
-                ? "border-[#E8E3DA] bg-white text-[#252525] hover:bg-[#FAF8F4] hover:border-[#D29324] shadow-xs cursor-pointer"
-                : "border-gray-200 bg-gray-50 text-gray-300 cursor-not-allowed"
-            }`}
+            className={`w-9 h-9 rounded-full border flex items-center justify-center transition-all ${canScrollRight
+              ? "border-[#E8E3DA] bg-white text-[#252525] hover:bg-[#FAF8F4] hover:border-[#D29324] shadow-xs cursor-pointer"
+              : "border-gray-200 bg-gray-50 text-gray-300 cursor-not-allowed"
+              }`}
           >
             <ChevronRight className="w-4 h-4" />
           </button>
