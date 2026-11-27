@@ -237,10 +237,10 @@ function CityPageContent() {
     return (
       <div
         key={project.id}
-        className="w-[330px] sm:w-[440px] shrink-0 bg-white rounded-2xl border border-[#E8E3DA] overflow-hidden shadow-xs hover:shadow-lg transition-all duration-300 flex flex-row group"
+        className="w-[320px] sm:w-[410px] h-[168px] sm:h-[174px] shrink-0 bg-white rounded-xl border border-[#E8E3DA] overflow-hidden shadow-2xs hover:shadow-md hover:border-[#D29324] transition-all duration-200 flex flex-row group"
       >
         {/* Left: Card Image */}
-        <div className="w-[135px] sm:w-[175px] shrink-0 relative bg-gray-100 overflow-hidden">
+        <div className="w-[125px] sm:w-[155px] h-full shrink-0 relative bg-gray-100 overflow-hidden">
           <Link href={`/projects/${projectSlug}`} className="block w-full h-full">
             <img
               src={image}
@@ -248,63 +248,63 @@ function CityPageContent() {
               className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
             />
           </Link>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/10 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10 pointer-events-none" />
 
           {/* Badges */}
-          <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1 z-10 pointer-events-none">
+          <div className="absolute top-2 left-2 flex flex-wrap gap-1 z-10 pointer-events-none">
             {project.tag && (
-              <span className="px-2 py-0.5 rounded-md bg-[#D29324] text-white text-[9px] font-bold uppercase tracking-wider shadow-xs">
+              <span className="px-1.5 py-0.5 rounded bg-[#D29324] text-white text-[8.5px] font-bold uppercase tracking-wider shadow-xs">
                 {project.tag}
               </span>
             )}
           </div>
 
           {/* Wishlist Button */}
-          <div className="absolute top-2.5 right-2.5 z-20">
+          <div className="absolute top-2 right-2 z-20">
             <WishlistButton project={project} size="sm" variant="floating" />
           </div>
 
           {/* Price Tag Overlay */}
-          <Link href={`/projects/${projectSlug}`} className="absolute bottom-2.5 left-2.5 right-2.5 text-white">
-            <div className="text-sm sm:text-base font-black drop-shadow-sm leading-tight">
+          <Link href={`/projects/${projectSlug}`} className="absolute bottom-2 left-2 right-2 text-white">
+            <div className="text-xs sm:text-[14px] font-black drop-shadow-sm leading-tight">
               ₹{project.price}
             </div>
-            <div className="text-[10px] text-gray-200 truncate">
+            <div className="text-[9.5px] text-gray-200 truncate">
               {project.avgPrice}
             </div>
           </Link>
         </div>
 
         {/* Right: Card Body */}
-        <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2 min-w-0">
-          <div className="space-y-1">
-            <span className="text-[10px] font-bold text-[#AE7419] block uppercase tracking-wide truncate">
+        <div className="p-2.5 sm:p-3 flex-1 flex flex-col justify-between min-w-0 h-full">
+          <div className="space-y-0.5">
+            <span className="text-[9.5px] font-bold text-[#AE7419] block uppercase tracking-wide truncate">
               {project.builder}
             </span>
 
             <Link href={`/projects/${projectSlug}`}>
-              <h3 className="text-xs sm:text-sm font-extrabold text-[#252525] line-clamp-1 group-hover:text-[#D29324] transition-colors">
+              <h3 className="text-xs sm:text-[13px] font-extrabold text-[#252525] truncate group-hover:text-[#D29324] transition-colors leading-snug">
                 {project.name}
               </h3>
             </Link>
 
-            <div className="flex items-center gap-1 text-[11px] text-[#6B7280]">
+            <div className="flex items-center gap-1 text-[10.5px] text-[#6B7280]">
               <MapPin className="w-3 h-3 text-[#AE7419] shrink-0" />
               <span className="truncate">{project.location}</span>
             </div>
 
-            <div className="pt-1.5 border-t border-[#E8E3DA] flex items-center justify-between text-[11px]">
+            <div className="pt-1 border-t border-[#E8E3DA] flex items-center justify-between text-[10.5px]">
               <span className="font-semibold text-[#252525] truncate">{project.flatTypes}</span>
-              <span className="text-[10px] text-[#6B7280] shrink-0">{project.carpetArea}</span>
+              <span className="text-[9.5px] text-[#6B7280] shrink-0">{project.carpetArea}</span>
             </div>
           </div>
 
           {/* CTA Buttons */}
-          <div className="pt-2 border-t border-[#E8E3DA] flex items-center gap-1.5">
+          <div className="pt-1.5 border-t border-[#E8E3DA] flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setInquiryProject(project)}
-              className="flex-1 py-1.5 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-1 cursor-pointer"
+              className="flex-1 py-1 sm:py-1.5 rounded-lg bg-[#D29324] hover:bg-[#AE7419] text-white text-[11px] font-bold transition-all shadow-2xs flex items-center justify-center gap-1 cursor-pointer"
             >
               <PhoneCall className="w-3 h-3" />
               <span>Callback</span>
@@ -312,7 +312,7 @@ function CityPageContent() {
 
             <Link
               href={`/projects/${projectSlug}`}
-              className="px-2.5 py-1.5 rounded-xl border border-[#E8E3DA] hover:border-[#D29324] bg-white text-[#252525] hover:text-[#AE7419] text-xs font-bold transition-all flex items-center justify-center cursor-pointer shadow-2xs"
+              className="px-2 py-1 sm:py-1.5 rounded-lg border border-[#E8E3DA] hover:border-[#D29324] bg-white text-[#252525] hover:text-[#AE7419] text-[11px] font-bold transition-all flex items-center justify-center cursor-pointer shadow-2xs"
               title="View Project"
             >
               View
@@ -321,7 +321,7 @@ function CityPageContent() {
             <button
               type="button"
               onClick={() => showToast(`Brochure for ${project.name} sent to your email!`)}
-              className="p-1.5 rounded-xl border border-[#E8E3DA] text-[#6B7280] hover:text-[#AE7419] hover:bg-[#FAF8F4] transition-all cursor-pointer shadow-2xs"
+              className="p-1 sm:p-1.5 rounded-lg border border-[#E8E3DA] text-[#6B7280] hover:text-[#AE7419] hover:bg-[#FAF8F4] transition-all cursor-pointer shadow-2xs"
               title="Download Brochure"
             >
               <Download className="w-3 h-3" />
@@ -350,8 +350,19 @@ function CityPageContent() {
         onSearchQuery={(q) => setSearchQuery(q)}
       />
 
-      {/* 2. Breadcrumbs matching PropertyPistol */}
-      <div className="bg-[#FAF8F4] border-b border-[#E8E3DA] py-2.5">
+      {/* 2. Hero Banner & Search Area (Pre-selected to this City) */}
+      <HeroBanner
+        selectedCity={matchedCity ? matchedCity.id : cityId}
+        isCityPage={true}
+        onSelectCity={(newCityId) => router.push(`/${newCityId}`)}
+        onOpenCityModal={() => setIsCityModalOpen(true)}
+        onOpenAiModal={() => setIsAiModalOpen(true)}
+        onOpenCommuteModal={() => setIsCommuteModalOpen(true)}
+        onSearch={(query) => setSearchQuery(query)}
+      />
+
+      {/* 3. Breadcrumbs matching PropertyPistol */}
+      <div className="bg-[#FAF8F4] border-b border-[#E8E3DA] py-2 sm:py-2.5">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           <nav className="flex items-center gap-2 text-xs font-semibold text-[#6B7280]">
             <Link href="/" className="hover:text-[#D29324] transition-colors">
@@ -365,36 +376,25 @@ function CityPageContent() {
         </div>
       </div>
 
-      {/* 3. Hero Banner & Search Area (Pre-selected to this City) */}
-      <HeroBanner
-        selectedCity={matchedCity ? matchedCity.id : cityId}
-        isCityPage={true}
-        onSelectCity={(newCityId) => router.push(`/${newCityId}`)}
-        onOpenCityModal={() => setIsCityModalOpen(true)}
-        onOpenAiModal={() => setIsAiModalOpen(true)}
-        onOpenCommuteModal={() => setIsCommuteModalOpen(true)}
-        onSearch={(query) => setSearchQuery(query)}
-      />
-
-      {/* EXPLORE CATEGORIES IN [CITY] SECTION */}
-      <section className="py-12 bg-[#FAF8F4] border-b border-[#E8E3DA]">
+      {/* 4. EXPLORE CATEGORIES IN [CITY] SECTION */}
+      <section className="py-8 sm:py-9 bg-[#FAF8F4] border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-8">
+          <div className="flex items-end justify-between mb-5 sm:mb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-xs font-semibold mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-[11px] font-semibold mb-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Verified Classifications</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                 Explore Categories in {cityData.name}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Navigate directly to verified developments by handover status, RERA audit, or builder allocations.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-3.5">
             {[
               {
                 title: "New Projects",
@@ -437,29 +437,29 @@ function CityPageContent() {
                 <Link
                   key={idx}
                   href={`/${cityData.id}/buy/${cat.slug}`}
-                  className="bg-white rounded-2xl border border-[#E8E3DA] p-4.5 shadow-xs hover:border-[#D29324] hover:shadow-lg transition-all flex flex-col justify-between space-y-3 group cursor-pointer"
+                  className="bg-white rounded-xl border border-[#E8E3DA] p-3.5 sm:p-4 shadow-2xs hover:border-[#D29324] hover:shadow-md transition-all flex flex-col justify-between space-y-2.5 group cursor-pointer"
                 >
-                  <div className="space-y-2.5">
+                  <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="w-9 h-9 rounded-xl bg-[#FAF8F4] group-hover:bg-[#FBF1DF] text-[#D29324] flex items-center justify-center transition-colors shadow-2xs">
-                        <Icon className="w-4.5 h-4.5" />
+                      <div className="w-8 h-8 rounded-lg bg-[#FAF8F4] group-hover:bg-[#FBF1DF] text-[#D29324] flex items-center justify-center transition-colors shadow-2xs">
+                        <Icon className="w-4 h-4" />
                       </div>
-                      <span className="text-[9px] font-extrabold uppercase tracking-wider text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded">
+                      <span className="text-[9px] font-extrabold uppercase tracking-wider text-[#AE7419] bg-[#FBF1DF] px-1.5 py-0.5 rounded">
                         {cat.badge}
                       </span>
                     </div>
 
                     <div>
-                      <h3 className="text-sm font-black text-[#252525] group-hover:text-[#AE7419] transition-colors">
+                      <h3 className="text-xs sm:text-[13px] font-black text-[#252525] group-hover:text-[#AE7419] transition-colors">
                         {cat.title}
                       </h3>
-                      <p className="text-[11px] text-[#6B7280] leading-snug mt-1">
+                      <p className="text-[10.5px] sm:text-[11px] text-[#6B7280] leading-snug mt-0.5">
                         {cat.desc}
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#E8E3DA] flex items-center justify-between text-xs font-bold text-[#AE7419]">
+                  <div className="pt-2 border-t border-[#E8E3DA] flex items-center justify-between text-[11px] font-bold text-[#AE7419]">
                     <span>Explore &rarr;</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
@@ -471,19 +471,19 @@ function CityPageContent() {
       </section>
 
       {/* 4. SECTION 1: Trending Projects in [City] */}
-      <section className="py-14 bg-white border-b border-[#E8E3DA]">
+      <section className="py-8 sm:py-9 bg-white border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Section Header with "View All" */}
-          <div className="flex items-end justify-between mb-8">
+          <div className="flex items-end justify-between mb-5 sm:mb-6">
             <div>
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#D29324] uppercase tracking-wider mb-1">
+              <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#D29324] uppercase tracking-wider mb-1">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Zero Brokerage Portfolio</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                 Trending Projects in {cityData.name}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Handpicked verified developments in {cityData.name} with direct builder pricing.
               </p>
             </div>
@@ -501,7 +501,7 @@ function CityPageContent() {
                 <button
                   type="button"
                   onClick={() => scrollSlider(trendingSliderRef, -340)}
-                  className="w-9 h-9 rounded-full bg-[#FAF8F4] hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  className="w-8 h-8 rounded-full bg-[#FAF8F4] hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -509,7 +509,7 @@ function CityPageContent() {
                 <button
                   type="button"
                   onClick={() => scrollSlider(trendingSliderRef, 340)}
-                  className="w-9 h-9 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  className="w-8 h-8 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                   aria-label="Next"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -521,7 +521,7 @@ function CityPageContent() {
           {/* Horizontal Project Cards Carousel Track */}
           <div
             ref={trendingSliderRef}
-            className="flex items-stretch gap-5 overflow-x-auto scroll-smooth no-scrollbar pb-3 pt-1"
+            className="flex items-stretch gap-4 sm:gap-4.5 overflow-x-auto scroll-smooth no-scrollbar pb-2 pt-0.5"
           >
             {displayedTrending.map(renderPropertyCard)}
           </div>
@@ -529,18 +529,18 @@ function CityPageContent() {
       </section>
 
       {/* 5. SECTION 2: Exclusive Deals in [City] */}
-      <section className="py-14 bg-[#FAF8F4] border-b border-[#E8E3DA]">
+      <section className="py-8 sm:py-9 bg-[#FAF8F4] border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-8">
+          <div className="flex items-end justify-between mb-5 sm:mb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-xs font-semibold mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-[11px] font-semibold mb-1.5">
                 <Crown className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>AuraLiving Signature</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                 Exclusive Deals in {cityData.name}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Limited allotment inventory and luxury waterfront penthouses in {cityData.name}.
               </p>
             </div>
@@ -553,60 +553,60 @@ function CityPageContent() {
             </Link>
           </div>
 
-          {/* Exclusive Spotlight Showcase Card */}
-          <div className="bg-white rounded-3xl border border-[#E8E3DA] shadow-lg overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[380px] overflow-hidden group">
+          {/* Exclusive Spotlight Showcase Card - Fixed balanced ~320px height on desktop */}
+          <div className="bg-white rounded-2xl border border-[#E8E3DA] shadow-md overflow-hidden lg:h-[320px]">
+            <div className="grid grid-cols-1 lg:grid-cols-12 h-full items-stretch">
+              <div className="lg:col-span-7 relative h-[240px] sm:h-[280px] lg:h-full overflow-hidden group">
                 <img
                   src={cityProperties[0]?.images?.[1] || cityData.heroImage}
                   alt={cityData.name}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <span className="px-3.5 py-1.5 rounded-full bg-[#D29324] text-white text-xs font-bold tracking-wider uppercase shadow-md flex items-center gap-1.5">
+                <div className="absolute top-3.5 left-3.5">
+                  <span className="px-3 py-1 rounded-full bg-[#D29324] text-white text-[11px] font-bold tracking-wider uppercase shadow-md flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" />
                     <span>Exclusive Pre-Launch</span>
                   </span>
                 </div>
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <span className="text-xs text-[#FFE2A7] font-bold block mb-1">
+                <div className="absolute bottom-3.5 left-4 right-4 text-white">
+                  <span className="text-[11px] text-[#FFE2A7] font-bold block mb-0.5">
                     Direct Builder Allotment
                   </span>
-                  <h3 className="text-xl sm:text-2xl font-black">
+                  <h3 className="text-lg sm:text-xl font-black">
                     {cityProperties[0]?.name || `Signature Horizon ${cityData.name}`}
                   </h3>
-                  <p className="text-xs text-gray-200 mt-1">
+                  <p className="text-[11px] text-gray-200 mt-0.5">
                     {cityProperties[0]?.location || cityData.name} &bull; Zero Brokerage Guaranteed
                   </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-b from-white to-[#FAF8F4] space-y-4">
-                <div className="space-y-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#AE7419] bg-[#FBF1DF] px-2.5 py-0.5 rounded-md inline-block">
+              <div className="lg:col-span-5 p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-b from-white to-[#FAF8F4] h-full space-y-3">
+                <div className="space-y-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded inline-block">
                     Limited Tier Units
                   </span>
-                  <h4 className="text-xl font-extrabold text-[#252525]">
+                  <h4 className="text-base sm:text-lg font-extrabold text-[#252525] leading-tight">
                     VIP Access &amp; Spot Booking Benefits
                   </h4>
-                  <p className="text-xs text-[#6B7280] leading-relaxed">
+                  <p className="text-[11.5px] text-[#6B7280] leading-relaxed">
                     Enjoy privileged pre-launch rates, customized payment milestones, and dedicated relationship manager site tours across {cityData.name}.
                   </p>
 
-                  <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[#E8E3DA] text-xs">
+                  <div className="grid grid-cols-2 gap-3 pt-2.5 border-t border-[#E8E3DA] text-xs">
                     <div>
                       <span className="text-[10px] text-[#6B7280] block">Avg. Capital Gain</span>
-                      <span className="font-extrabold text-[#252525]">{cityData.appreciationRate}</span>
+                      <span className="text-sm sm:text-base font-extrabold text-[#252525]">{cityData.appreciationRate}</span>
                     </div>
                     <div>
                       <span className="text-[10px] text-[#6B7280] block">Gross Rental Yield</span>
-                      <span className="font-extrabold text-[#252525]">{cityData.rentalYield}</span>
+                      <span className="text-sm sm:text-base font-extrabold text-[#252525]">{cityData.rentalYield}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#E8E3DA]">
+                <div className="pt-3 border-t border-[#E8E3DA]">
                   <button
                     type="button"
                     onClick={() => {
@@ -616,7 +616,7 @@ function CityPageContent() {
                         city: cityData.name
                       });
                     }}
-                    className="w-full py-3 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-2.5 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Request VIP Allotment Callback</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -630,14 +630,14 @@ function CityPageContent() {
 
       {/* 6. SECTION 3: Featured Projects in [City] */}
       {displayedFeatured.length > 0 && (
-        <section className="py-14 bg-white border-b border-[#E8E3DA]">
+        <section className="py-8 sm:py-9 bg-white border-b border-[#E8E3DA]">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-end justify-between mb-8">
+            <div className="flex items-end justify-between mb-5 sm:mb-6">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                   Featured Projects in {cityData.name}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+                <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                   Top-rated gated residential communities with high livability scores.
                 </p>
               </div>
@@ -646,7 +646,7 @@ function CityPageContent() {
                 <button
                   type="button"
                   onClick={() => scrollSlider(featuredSliderRef, -340)}
-                  className="w-9 h-9 rounded-full bg-[#FAF8F4] hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  className="w-8 h-8 rounded-full bg-[#FAF8F4] hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -654,7 +654,7 @@ function CityPageContent() {
                 <button
                   type="button"
                   onClick={() => scrollSlider(featuredSliderRef, 340)}
-                  className="w-9 h-9 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  className="w-8 h-8 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                   aria-label="Next"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -664,7 +664,7 @@ function CityPageContent() {
 
             <div
               ref={featuredSliderRef}
-              className="flex items-stretch gap-5 overflow-x-auto scroll-smooth no-scrollbar pb-3 pt-1"
+              className="flex items-stretch gap-4 sm:gap-4.5 overflow-x-auto scroll-smooth no-scrollbar pb-2 pt-0.5"
             >
               {displayedFeatured.map(renderPropertyCard)}
             </div>
@@ -674,14 +674,14 @@ function CityPageContent() {
 
       {/* 7. SECTION 4: New Projects in [City] */}
       {displayedNewLaunches.length > 0 && (
-        <section className="py-14 bg-[#FAF8F4] border-b border-[#E8E3DA]">
+        <section className="py-8 sm:py-9 bg-[#FAF8F4] border-b border-[#E8E3DA]">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-end justify-between mb-8">
+            <div className="flex items-end justify-between mb-5 sm:mb-6">
               <div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                   New Projects in {cityData.name}
                 </h2>
-                <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+                <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                   Newly launched residential towers and upcoming handovers in {cityData.name}.
                 </p>
               </div>
@@ -690,7 +690,7 @@ function CityPageContent() {
                 <button
                   type="button"
                   onClick={() => scrollSlider(newProjectsSliderRef, -340)}
-                  className="w-9 h-9 rounded-full bg-white hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  className="w-8 h-8 rounded-full bg-white hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="w-4 h-4" />
@@ -698,7 +698,7 @@ function CityPageContent() {
                 <button
                   type="button"
                   onClick={() => scrollSlider(newProjectsSliderRef, 340)}
-                  className="w-9 h-9 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                  className="w-8 h-8 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                   aria-label="Next"
                 >
                   <ChevronRight className="w-4 h-4" />
@@ -708,7 +708,7 @@ function CityPageContent() {
 
             <div
               ref={newProjectsSliderRef}
-              className="flex items-stretch gap-5 overflow-x-auto scroll-smooth no-scrollbar pb-3 pt-1"
+              className="flex items-stretch gap-4 sm:gap-4.5 overflow-x-auto scroll-smooth no-scrollbar pb-2 pt-0.5"
             >
               {displayedNewLaunches.map(renderPropertyCard)}
             </div>
@@ -717,18 +717,18 @@ function CityPageContent() {
       )}
 
       {/* 8. SECTION 5: Top Localities in [City] matching PropertyPistol id="top-localities" */}
-      <section id="top-localities" className="py-14 bg-white border-b border-[#E8E3DA]">
+      <section id="top-localities" className="py-8 sm:py-9 bg-white border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-8">
+          <div className="flex items-end justify-between mb-5 sm:mb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-xs font-semibold mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-[11px] font-semibold mb-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Micro-Market Insights</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                 Top Localities
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Explore real estate pricing and active developments across prime neighborhoods in {cityData.name}.
               </p>
             </div>
@@ -737,7 +737,7 @@ function CityPageContent() {
               <button
                 type="button"
                 onClick={() => scrollSlider(localitiesSliderRef, -300)}
-                className="w-9 h-9 rounded-full bg-[#FAF8F4] hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                className="w-8 h-8 rounded-full bg-[#FAF8F4] hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                 aria-label="Previous"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -745,7 +745,7 @@ function CityPageContent() {
               <button
                 type="button"
                 onClick={() => scrollSlider(localitiesSliderRef, 300)}
-                className="w-9 h-9 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                className="w-8 h-8 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                 aria-label="Next"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -756,7 +756,7 @@ function CityPageContent() {
           {/* Horizontal Localities Track */}
           <div
             ref={localitiesSliderRef}
-            className="flex items-stretch gap-4 overflow-x-auto scroll-smooth no-scrollbar pb-3 pt-1"
+            className="flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto scroll-smooth no-scrollbar pb-2 pt-0.5"
           >
             {cityData.localities.map((loc, idx) => (
               <div
@@ -766,13 +766,13 @@ function CityPageContent() {
                   const el = document.getElementById("top-projects");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="w-[220px] sm:w-[250px] shrink-0 bg-[#FAF8F4] rounded-2xl p-5 border border-[#E8E3DA] hover:border-[#D29324] hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between space-y-3"
+                className="w-[190px] sm:w-[220px] shrink-0 bg-[#FAF8F4] rounded-xl p-3.5 sm:p-4 border border-[#E8E3DA] hover:border-[#D29324] hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between space-y-2.5"
               >
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded-md inline-block">
+                  <span className="text-[9.5px] font-bold text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded inline-block">
                     {loc.tag || "Prime Hub"}
                   </span>
-                  <h4 className="text-base font-extrabold text-[#252525] group-hover:text-[#AE7419] transition-colors truncate">
+                  <h4 className="text-sm sm:text-[15px] font-extrabold text-[#252525] group-hover:text-[#AE7419] transition-colors truncate">
                     {loc.name}
                   </h4>
                 </div>
@@ -797,25 +797,25 @@ function CityPageContent() {
       </section>
 
       {/* SECTION: Price Trends in [City] */}
-      <section className="py-14 bg-[#FAF8F4] border-b border-[#E8E3DA]">
+      <section className="py-8 sm:py-9 bg-[#FAF8F4] border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-xs font-semibold mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-[11px] font-semibold mb-1.5">
                 <TrendingUp className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Market Intelligence</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                 Price Trends in {cityData.name}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Historical capital value appreciation, average registry prices, and rental yields across {cityData.name}.
               </p>
             </div>
 
             <Link
               href={`/${cityData.id}/price-trends`}
-              className="px-4 py-2.5 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+              className="px-3.5 py-2 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
             >
               <span>Explore Detailed Price Trends</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -823,69 +823,69 @@ function CityPageContent() {
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div className="bg-white rounded-2xl p-4.5 border border-[#E8E3DA] shadow-xs">
-              <span className="text-[11px] font-semibold text-[#6B7280] block">Average Property Rate</span>
-              <span className="text-xl font-black text-[#252525] mt-1 block">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-4 sm:mb-5">
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-[#E8E3DA] shadow-2xs">
+              <span className="text-[10.5px] font-semibold text-[#6B7280] block">Average Property Rate</span>
+              <span className="text-lg sm:text-xl font-black text-[#252525] mt-0.5 block">
                 {priceTrendsData.historical?.[priceTrendsData.historical.length - 1]?.avgRate
                   ? `₹${priceTrendsData.historical[priceTrendsData.historical.length - 1].avgRate.toLocaleString("en-IN")}`
                   : "₹28,500"} <span className="text-xs font-normal text-gray-500">/ sq.ft</span>
               </span>
-              <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded mt-2 inline-block">
+              <span className="text-[9.5px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded mt-1.5 inline-block">
                 +8.5% YoY Growth
               </span>
             </div>
 
-            <div className="bg-white rounded-2xl p-4.5 border border-[#E8E3DA] shadow-xs">
-              <span className="text-[11px] font-semibold text-[#6B7280] block">Average Rental Yield</span>
-              <span className="text-xl font-black text-[#252525] mt-1 block">
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-[#E8E3DA] shadow-2xs">
+              <span className="text-[10.5px] font-semibold text-[#6B7280] block">Average Rental Yield</span>
+              <span className="text-lg sm:text-xl font-black text-[#252525] mt-0.5 block">
                 3.8% <span className="text-xs font-normal text-gray-500">Gross p.a.</span>
               </span>
-              <span className="text-[10px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded mt-2 inline-block">
+              <span className="text-[9.5px] font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded mt-1.5 inline-block">
                 Consistent Returns
               </span>
             </div>
 
-            <div className="bg-white rounded-2xl p-4.5 border border-[#E8E3DA] shadow-xs">
-              <span className="text-[11px] font-semibold text-[#6B7280] block">Fastest Growing Pocket</span>
-              <span className="text-xl font-black text-[#AE7419] mt-1 block truncate">
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-[#E8E3DA] shadow-2xs">
+              <span className="text-[10.5px] font-semibold text-[#6B7280] block">Fastest Growing Pocket</span>
+              <span className="text-lg sm:text-xl font-black text-[#AE7419] mt-0.5 block truncate">
                 {priceTrendsData.localitiesTrend?.[0]?.name || "Navi Mumbai Corridor"}
               </span>
-              <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded mt-2 inline-block">
+              <span className="text-[9.5px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded mt-1.5 inline-block">
                 +{priceTrendsData.localitiesTrend?.[0]?.annualGrowth || "11.2"}% YoY
               </span>
             </div>
 
-            <div className="bg-white rounded-2xl p-4.5 border border-[#E8E3DA] shadow-xs">
-              <span className="text-[11px] font-semibold text-[#6B7280] block">Verified Micro-Markets</span>
-              <span className="text-xl font-black text-[#252525] mt-1 block">
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-[#E8E3DA] shadow-2xs">
+              <span className="text-[10.5px] font-semibold text-[#6B7280] block">Verified Micro-Markets</span>
+              <span className="text-lg sm:text-xl font-black text-[#252525] mt-0.5 block">
                 {priceTrendsData.localitiesTrend?.length || cityData.localities?.length || 10}+ Hubs
               </span>
-              <span className="text-[10px] font-bold text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded mt-2 inline-block">
+              <span className="text-[9.5px] font-bold text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded mt-1.5 inline-block">
                 RERA Registered Data
               </span>
             </div>
           </div>
 
           {/* Micro-markets preview cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-3.5">
             {(priceTrendsData.localitiesTrend || []).slice(0, 6).map((item, idx) => (
               <Link
                 key={idx}
                 href={`/${cityData.id}/price-trends`}
-                className="bg-white rounded-2xl border border-[#E8E3DA] p-4 hover:border-[#D29324] hover:shadow-md transition-all group flex items-center justify-between"
+                className="bg-white rounded-xl border border-[#E8E3DA] p-3 sm:p-3.5 hover:border-[#D29324] hover:shadow-sm transition-all group flex items-center justify-between"
               >
                 <div>
-                  <h4 className="text-sm font-extrabold text-[#252525] group-hover:text-[#AE7419] transition-colors">
+                  <h4 className="text-xs sm:text-[13px] font-extrabold text-[#252525] group-hover:text-[#AE7419] transition-colors">
                     {item.name}
                   </h4>
-                  <span className="text-xs text-[#6B7280] block mt-0.5">{item.avgRate}</span>
+                  <span className="text-[11px] text-[#6B7280] block mt-0.5">{item.avgRate}</span>
                 </div>
                 <div className="text-right">
                   <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded block">
                     +{item.annualGrowth || "8.5"}%
                   </span>
-                  <span className="text-[10px] text-gray-400 block mt-1">YoY Appreciation</span>
+                  <span className="text-[9.5px] text-gray-400 block mt-0.5">YoY Appreciation</span>
                 </div>
               </Link>
             ))}
@@ -894,18 +894,18 @@ function CityPageContent() {
       </section>
 
       {/* SECTION: Search by Rail Network or Commute Time */}
-      <section className="py-14 bg-white border-b border-[#E8E3DA]">
+      <section className="py-8 sm:py-9 bg-white border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5 sm:mb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-xs font-semibold mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-[11px] font-semibold mb-1.5">
                 <Train className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Transit-Oriented Living</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                 Search by Rail Network or Commute Time in {cityData.name}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Explore verified developments near prime railway &amp; metro interchanges, or calculate door-to-door commute to work.
               </p>
             </div>
@@ -914,7 +914,7 @@ function CityPageContent() {
               <button
                 type="button"
                 onClick={() => setIsCommuteModalOpen(true)}
-                className="px-4 py-2.5 rounded-xl bg-[#FAF8F4] border border-[#E8E3DA] text-xs font-bold text-[#252525] hover:border-[#D29324] hover:text-[#AE7419] transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#FAF8F4] border border-[#E8E3DA] text-xs font-bold text-[#252525] hover:border-[#D29324] hover:text-[#AE7419] transition-all flex items-center gap-1.5 shadow-2xs cursor-pointer"
               >
                 <Car className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Filter by Commute Time</span>
@@ -922,7 +922,7 @@ function CityPageContent() {
 
               <Link
                 href={`/rail-network/${cityData.id}`}
-                className="px-4 py-2.5 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 cursor-pointer"
               >
                 <span>All Rail Stations</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -931,20 +931,20 @@ function CityPageContent() {
           </div>
 
           {/* Popular Stations Preview Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
             {(railData.stations || []).slice(0, 4).map((station) => (
               <div
                 key={station.id}
-                className="bg-[#FAF8F4] rounded-2xl border border-[#E8E3DA] p-4.5 hover:border-[#D29324] hover:shadow-md transition-all flex flex-col justify-between space-y-3 group"
+                className="bg-[#FAF8F4] rounded-xl border border-[#E8E3DA] p-3.5 sm:p-4 hover:border-[#D29324] hover:shadow-sm transition-all flex flex-col justify-between space-y-2.5 group"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs mb-1">
-                    <span className="text-[10px] font-bold text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded">
+                    <span className="text-[9.5px] font-bold text-[#AE7419] bg-[#FBF1DF] px-2 py-0.5 rounded">
                       {station.tag}
                     </span>
                     <Train className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#D29324]" />
                   </div>
-                  <h4 className="text-sm font-extrabold text-[#252525] group-hover:text-[#AE7419] transition-colors truncate">
+                  <h4 className="text-xs sm:text-[13px] font-extrabold text-[#252525] group-hover:text-[#AE7419] transition-colors truncate">
                     {station.name}
                   </h4>
                   <span className="text-[10px] text-[#6B7280] block mt-0.5 truncate">{station.line}</span>
@@ -969,18 +969,18 @@ function CityPageContent() {
       </section>
 
       {/* 9. SECTION 6: Featured Developers in [City] matching PropertyPistol id="featured-developers" */}
-      <section id="featured-developers" className="py-14 bg-[#FAF8F4] border-b border-[#E8E3DA]">
+      <section id="featured-developers" className="py-8 sm:py-9 bg-[#FAF8F4] border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-8">
+          <div className="flex items-end justify-between mb-5 sm:mb-6">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-xs font-semibold mb-2">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-[11px] font-semibold mb-1.5">
                 <Award className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Tier-1 Construction Quality</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                 Featured Developers in {cityData.name}
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-0.5">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Direct partnerships with India&apos;s leading RERA-registered developers in {cityData.name}.
               </p>
             </div>
@@ -989,7 +989,7 @@ function CityPageContent() {
               <button
                 type="button"
                 onClick={() => scrollSlider(developersSliderRef, -280)}
-                className="w-9 h-9 rounded-full bg-white hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                className="w-8 h-8 rounded-full bg-white hover:bg-[#FBF1DF] border border-[#E8E3DA] text-gray-700 hover:text-[#AE7419] flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                 aria-label="Previous"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -997,7 +997,7 @@ function CityPageContent() {
               <button
                 type="button"
                 onClick={() => scrollSlider(developersSliderRef, 280)}
-                className="w-9 h-9 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                className="w-8 h-8 rounded-full bg-[#D29324] hover:bg-[#AE7419] text-white flex items-center justify-center transition-all cursor-pointer shadow-2xs"
                 aria-label="Next"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -1007,21 +1007,21 @@ function CityPageContent() {
 
           <div
             ref={developersSliderRef}
-            className="flex items-stretch gap-4 overflow-x-auto scroll-smooth no-scrollbar pb-3 pt-1"
+            className="flex items-stretch gap-3.5 sm:gap-4 overflow-x-auto scroll-smooth no-scrollbar pb-2 pt-0.5"
           >
             {DEVELOPERS.map((dev) => (
               <div
                 key={dev.id}
                 onClick={() => setSearchQuery(dev.name)}
-                className="w-[200px] sm:w-[220px] shrink-0 bg-white rounded-2xl p-5 border border-[#E8E3DA] text-center shadow-xs hover:border-[#D29324] hover:shadow-md transition-all cursor-pointer group"
+                className="w-[175px] sm:w-[195px] shrink-0 bg-white rounded-xl p-3.5 sm:p-4 border border-[#E8E3DA] text-center shadow-2xs hover:border-[#D29324] hover:shadow-md transition-all cursor-pointer group"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#FAF8F4] text-[#D29324] flex items-center justify-center font-black mx-auto mb-3 text-sm group-hover:bg-[#FBF1DF] transition-colors">
+                <div className="w-10 h-10 rounded-xl bg-[#FAF8F4] text-[#D29324] flex items-center justify-center font-black mx-auto mb-2 text-xs group-hover:bg-[#FBF1DF] transition-colors">
                   {dev.name.slice(0, 2).toUpperCase()}
                 </div>
                 <h4 className="text-xs font-bold text-[#252525] group-hover:text-[#AE7419] transition-colors truncate">
                   {dev.name}
                 </h4>
-                <span className="text-[10px] text-[#6B7280] block mt-1">{dev.projects}</span>
+                <span className="text-[10px] text-[#6B7280] block mt-0.5">{dev.projects}</span>
                 <span className="text-[9px] text-gray-400 block mt-0.5">{dev.experience} Exp.</span>
               </div>
             ))}
@@ -1030,23 +1030,23 @@ function CityPageContent() {
       </section>
 
       {/* SECTION: Price Trends in [City] Preview */}
-      <section className="py-14 bg-white border-b border-[#E8E3DA]">
+      <section className="py-8 sm:py-9 bg-white border-b border-[#E8E3DA]">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-[#FAF8F4] rounded-3xl border border-[#E8E3DA] p-6 sm:p-10 shadow-xs">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] text-[#AE7419] text-xs font-bold uppercase tracking-wider">
+          <div className="bg-[#FAF8F4] rounded-2xl border border-[#E8E3DA] p-5 sm:p-7 shadow-2xs">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] text-[#AE7419] text-[11px] font-bold uppercase tracking-wider">
                   <TrendingUp className="w-3.5 h-3.5 text-[#D29324]" />
                   <span>Real Estate Analytics</span>
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#252525] tracking-tight">
                   Price Trends in {cityData.name} - 2026
                 </h2>
-                <p className="text-xs sm:text-sm text-[#6B7280] max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#6B7280] max-w-2xl leading-relaxed">
                   Average property rates have appreciated by <strong className="text-emerald-600">{priceTrendsData.yoyAppreciation}</strong> over the past year. Track micro-market capital values, rental yield benchmarks, and quarterly historical movements.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-4 pt-2 text-xs">
+                <div className="flex flex-wrap items-center gap-4 pt-1.5 text-xs">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#D29324]"></span>
                     <span className="text-[#6B7280]">Average Benchmark:</span>
@@ -1063,7 +1063,7 @@ function CityPageContent() {
               <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <Link
                   href={`/${cityData.id}/price-trends`}
-                  className="px-6 py-3 rounded-2xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white text-xs font-bold transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <BarChart3 className="w-4 h-4" />
                   <span>View Full Price Trends &amp; Charts</span>
@@ -1089,28 +1089,28 @@ function CityPageContent() {
 
       {/* 12. SECTION 9: Frequently Asked Questions about [City] */}
       {cityData.faqs && cityData.faqs.length > 0 && (
-        <section id="faq0" className="py-16 bg-[#FAF8F4] border-b border-[#E8E3DA]">
+        <section id="faq0" className="py-9 sm:py-11 bg-[#FAF8F4] border-b border-[#E8E3DA]">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-xs font-semibold mb-2">
+            <div className="text-center mb-6 sm:mb-7">
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#FBF1DF] border border-[#D29324]/40 text-[#AE7419] text-[11px] font-semibold mb-1.5">
                 <HelpCircle className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Local Market Knowledge</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#252525] tracking-tight">
+              <h2 className="text-xl sm:text-3xl font-extrabold text-[#252525] tracking-tight">
                 Frequently Asked Questions
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-1">
+              <p className="text-xs sm:text-[13px] text-[#6B7280] mt-0.5">
                 Everything you need to know about buying real estate, registration, and documentation in {cityData.name}.
               </p>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               {cityData.faqs.map((faq, idx) => {
                 const isOpen = activeFaqIndex === idx;
                 return (
                   <div
                     key={idx}
-                    className={`border rounded-2xl overflow-hidden transition-all ${
+                    className={`border rounded-xl overflow-hidden transition-all ${
                       isOpen
                         ? "border-[#D29324] bg-white shadow-xs"
                         : "border-[#E8E3DA] bg-white hover:border-gray-300"
@@ -1119,23 +1119,23 @@ function CityPageContent() {
                     <button
                       type="button"
                       onClick={() => setActiveFaqIndex(isOpen ? -1 : idx)}
-                      className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 cursor-pointer"
+                      className="w-full px-4.5 py-3 sm:py-3.5 text-left flex items-center justify-between gap-4 cursor-pointer"
                     >
                       <span className="text-xs sm:text-sm font-bold text-[#252525]">
                         {faq.q}
                       </span>
                       <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-transform ${
+                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform ${
                           isOpen
                             ? "bg-[#D29324] text-white rotate-180"
                             : "bg-[#FAF8F4] text-gray-500"
                         }`}
                       >
-                        <ChevronDown className="w-4 h-4" />
+                        <ChevronDown className="w-3.5 h-3.5" />
                       </div>
                     </button>
                     {isOpen && (
-                      <div className="px-5 pb-4 pt-1 text-xs text-[#6B7280] leading-relaxed border-t border-[#E8E3DA] bg-[#FAF8F4]/30">
+                      <div className="px-4.5 pb-3.5 pt-1 text-xs text-[#6B7280] leading-relaxed border-t border-[#E8E3DA] bg-[#FAF8F4]/30">
                         {faq.a}
                       </div>
                     )}
