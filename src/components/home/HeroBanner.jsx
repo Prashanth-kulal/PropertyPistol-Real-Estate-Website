@@ -149,12 +149,13 @@ export default function HeroBanner({
     } else if (item.type === "locality") {
       router.push(`/${item.city}`);
     } else if (item.type === "developer") {
-      router.push(item.destination || `/developers/${item.slug}`);
+      router.push(`/developers/${item.slug || item.id}`);
     } else if (item.type === "bhk") {
-      router.push(item.city ? `/${item.city}` : "/projects");
+      router.push(`/${item.city}`);
     }
   };
 
+  // Keyboard navigation for search suggestions
   const handleSearchKeyDown = (e) => {
     if (!showSuggestions || suggestions.length === 0) {
       if (e.key === "Enter") {
@@ -165,10 +166,14 @@ export default function HeroBanner({
 
     if (e.key === "ArrowDown") {
       e.preventDefault();
-      setHighlightedSuggestionIndex((prev) => (prev + 1) % suggestions.length);
+      setHighlightedSuggestionIndex((prev) =>
+        prev < suggestions.length - 1 ? prev + 1 : 0
+      );
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setHighlightedSuggestionIndex((prev) => (prev - 1 + suggestions.length) % suggestions.length);
+      setHighlightedSuggestionIndex((prev) =>
+        prev > 0 ? prev - 1 : suggestions.length - 1
+      );
     } else if (e.key === "Enter") {
       e.preventDefault();
       if (highlightedSuggestionIndex >= 0 && highlightedSuggestionIndex < suggestions.length) {
@@ -177,144 +182,156 @@ export default function HeroBanner({
         handleSearchSubmit(e);
       }
     } else if (e.key === "Escape") {
-      e.preventDefault();
       setShowSuggestions(false);
+      setHighlightedSuggestionIndex(-1);
     }
   };
 
   const handleSearchSubmit = (e) => {
-    e?.preventDefault();
+    if (e) e.preventDefault();
     setShowSuggestions(false);
+    setHighlightedSuggestionIndex(-1);
 
-    if (highlightedSuggestionIndex >= 0 && highlightedSuggestionIndex < suggestions.length) {
-      handleSelectSuggestion(suggestions[highlightedSuggestionIndex]);
-      return;
-    }
-
-    if (!searchInput || !searchInput.trim()) {
-      const cityKey = (selectedCity || "").toLowerCase().trim();
-      if (cityKey && cityKey !== "all" && !isCityPage) {
-        router.push(`/${cityKey}`);
-        return;
-      }
-      if (onSearch) onSearch("");
-      const el = document.getElementById("top-projects");
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-
-    const interpreted = interpretSearchQuery(searchInput, selectedCity);
-    if (interpreted && interpreted.destination) {
-      router.push(interpreted.destination);
+    const query = searchInput.trim();
+    if (!query) {
+      const targetCity = selectedCity && selectedCity !== "all" ? selectedCity : "mumbai";
+      router.push(`/${targetCity}`);
       return;
     }
 
     if (onSearch) {
-      onSearch(searchInput);
-    }
-
-    const cityKey = (selectedCity || "").toLowerCase().trim();
-    if (cityKey && cityKey !== "all" && !isCityPage) {
-      router.push(`/${cityKey}`);
+      onSearch(query);
       return;
     }
 
-    const el = document.getElementById("top-projects");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    const interpretation = interpretSearchQuery(query, selectedCity);
+    if (interpretation.destination) {
+      router.push(interpretation.destination);
+    } else {
+      const targetCity = selectedCity && selectedCity !== "all" ? selectedCity : "mumbai";
+      router.push(`/${targetCity}?q=${encodeURIComponent(query)}`);
+    }
   };
 
   const getSuggestionIcon = (type) => {
     switch (type) {
       case "city":
+        return <MapPin className="w-4 h-4 text-[#D29324] shrink-0" />;
       case "locality":
         return <MapPin className="w-4 h-4 text-[#D29324] shrink-0" />;
       case "developer":
-        return <Building2 className="w-4 h-4 text-[#167C80] shrink-0" />;
+        return <Building2 className="w-4 h-4 text-[#1FB2C4] shrink-0" />;
       case "bhk":
         return <Home className="w-4 h-4 text-[#D29324] shrink-0" />;
       case "project":
       default:
-        return <Building className="w-4 h-4 text-gray-500 shrink-0" />;
+        return <Building className="w-4 h-4 text-white/70 shrink-0" />;
     }
   };
 
   const getBadgeStyle = (badge) => {
     switch (badge) {
       case "CITY":
-        return "bg-amber-100 text-[#AE7419] border-amber-200";
+        return "bg-[#D29324]/20 text-[#FFE4A0] border-[#D29324]/40";
       case "LOCALITY":
-        return "bg-[#FBF1DF] text-[#AE7419] border-[#D29324]/30";
+        return "bg-[#D29324]/20 text-[#FFE4A0] border-[#D29324]/40";
       case "DEVELOPER":
-        return "bg-teal-50 text-[#167C80] border-[#167C80]/30";
+        return "bg-[#114B5F]/80 text-[#54E2F2] border-[#1FB2C4]/40";
       case "CONFIG":
-        return "bg-purple-50 text-purple-700 border-purple-200";
+        return "bg-purple-900/60 text-purple-200 border-purple-500/40";
       case "PROJECT":
       default:
-        return "bg-gray-100 text-gray-700 border-gray-200";
+        return "bg-white/10 text-white/80 border-white/20";
     }
   };
 
   return (
-    <section className="relative w-full overflow-hidden sm:overflow-visible bg-[#1C1B18] bg-[url('/images/hero-luxury-residence.jpg')] bg-cover bg-center bg-no-repeat pt-8 pb-10 sm:pt-14 sm:pb-16 min-h-[440px] sm:min-h-[490px] lg:min-h-[520px] flex flex-col justify-center transition-all duration-300">
-      {/* Refined gradient overlay ensuring the luxury property photo shines through with readable text contrast */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/40 to-black/75 pointer-events-none" />
+    <section
+      className="relative w-full overflow-hidden sm:overflow-visible bg-[#091120] bg-cover bg-center bg-no-repeat pt-8 pb-10 sm:pt-11 sm:pb-13 min-h-[440px] sm:min-h-[480px] lg:min-h-[500px] flex flex-col justify-center transition-all duration-300"
+      style={{
+        backgroundImage: "url('/images/Twilight%20Luxury%20Villa%20by%20the%20Sea.png')",
+      }}
+    >
+      {/* Scoped Keyframes for Continuous Smooth Magnifying Glass Pulse Animation */}
+      <style>{`
+        @keyframes searchIconPulse {
+          0%, 100% {
+            transform: scale(1);
+          }
+          50% {
+            transform: scale(1.2);
+          }
+        }
+        .animate-search-pulse {
+          animation: searchIconPulse 2s ease-in-out infinite;
+          transform-origin: center;
+          will-change: transform;
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-search-pulse {
+            animation: none !important;
+            transform: none !important;
+          }
+        }
+      `}</style>
 
-      {/* Subtle radial warmth vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#D29324]/20 via-transparent to-transparent pointer-events-none" />
+      {/* Subtle gentle gradient overlay: leaves the seaside villa & infinity pool crisp and clear while guaranteeing text contrast */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent via-40% to-black/55 pointer-events-none" />
 
-      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+      <div className="relative max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 flex flex-col justify-center">
         {/* Top Centered Headline & Subtitle */}
-        <div className="text-center max-w-4xl mx-auto space-y-3 mb-5 sm:mb-8">
-          {/* Main Headline */}
-          <h1 className="text-2xl xs:text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-white tracking-tight flex items-center justify-center flex-wrap gap-2 sm:gap-2.5 drop-shadow-md leading-tight animate-hero-fade-up">
-            <span>Find Your</span>
-            {/* Magnifying Glass Icon Badge */}
-            <span className="inline-flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full border-2 border-white/70 bg-white/15 backdrop-blur-md text-white shadow-sm transition-transform duration-300 hover:scale-110">
-              <Search className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FFE2A7]" />
+        <div className="text-center max-w-5xl mx-auto space-y-2.5 sm:space-y-3 mb-5 sm:mb-6 pt-1">
+          {/* Main Headline: Single Line on Desktop */}
+          <h1 className="text-xl sm:text-3xl lg:text-[37px] xl:text-[40px] font-extrabold text-white tracking-tight flex items-center justify-center flex-wrap lg:flex-nowrap gap-2 sm:gap-2.5 drop-shadow-lg leading-tight animate-hero-fade-up">
+            <span className="whitespace-nowrap">Find Your</span>
+            {/* Outlined Champagne-Gold Magnifying Glass Icon with Smooth Scale Pulse (No circle/border) */}
+            <span className="inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 mx-0.5 sm:mx-1 shrink-0 select-none align-middle pointer-events-none" aria-hidden="true">
+              <Search className="w-5 h-5 sm:w-6 sm:h-6 lg:w-[25px] lg:h-[25px] text-[#F5D99B] stroke-[2.2] animate-search-pulse" />
             </span>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFF5DC] via-[#FFE3A7] to-[#FBF1DF] font-black drop-shadow-sm">
+            <span className="text-[#E6B75B] font-black drop-shadow-sm whitespace-nowrap">
               Dream Home
             </span>
-            <span>on AuraLiving</span>
+            <span className="whitespace-nowrap">on AuraLiving</span>
           </h1>
 
-          {/* Supporting Statement with Highlighted Gold Accents */}
-          <p className="text-xs sm:text-sm md:text-base text-gray-100 font-normal tracking-wide drop-shadow-md max-w-2xl mx-auto leading-relaxed flex items-center justify-center flex-wrap gap-1.5 animate-hero-fade-up [animation-delay:150ms]">
-            <span>Over</span>
-            <span className="font-bold text-[#FFE2A7] px-2 py-0.5 rounded-lg bg-white/15 backdrop-blur-md border border-white/20 shadow-xs hover:border-[#D29324]/60 transition-colors">
-              40K+
-            </span>
-            <span>properties worth</span>
-            <span className="font-bold text-[#FFE2A7] px-2 py-0.5 rounded-lg bg-white/15 backdrop-blur-md border border-white/20 shadow-xs hover:border-[#D29324]/60 transition-colors">
-              3 Billion Dollars
-            </span>
-            <span>sold with</span>
-            <span className="font-bold text-[#FFE2A7] px-2 py-0.5 rounded-lg bg-[#D29324]/30 backdrop-blur-md border border-[#D29324]/50 shadow-xs hover:bg-[#D29324]/40 transition-colors">
-              0% brokerage!
-            </span>
-          </p>
+          {/* Supporting Statement: Translucent Glass Pill */}
+          <div className="flex items-center justify-center animate-hero-fade-up [animation-delay:150ms]">
+            <div className="inline-flex items-center justify-center flex-wrap gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-sm text-xs sm:text-[13px] text-white/95">
+              <span className="font-normal text-white/80">Over</span>
+              <span className="font-bold text-white px-2 py-0.5 rounded-md bg-white/15 border border-white/25">
+                40K+
+              </span>
+              <span className="font-normal text-white/80">properties worth</span>
+              <span className="font-bold text-[#FFE4A0] px-2 py-0.5 rounded-md bg-[#D29324]/30 border border-[#D29324]/50">
+                3 Billion Dollars
+              </span>
+              <span className="font-normal text-white/80">sold with</span>
+              <span className="font-bold text-white px-2 py-0.5 rounded-md bg-white/15 border border-white/25">
+                0% brokerage!
+              </span>
+            </div>
+          </div>
         </div>
 
-        {/* Floating White Search Card Container */}
-        <div className="w-full max-w-4xl lg:max-w-[940px] mx-auto bg-white rounded-2xl shadow-2xl border border-white/40 overflow-visible relative z-30 backdrop-blur-xs animate-hero-scale-up [animation-delay:260ms]">
+        {/* Floating Dark Glassmorphic Search Card Container */}
+        <div className="w-full max-w-4xl lg:max-w-[940px] mx-auto bg-[#0A1320]/80 backdrop-blur-xl rounded-2xl shadow-2xl border border-[#D29324]/35 overflow-visible relative z-30 transition-all animate-hero-scale-up [animation-delay:260ms]">
           {/* Top Row: Service & Feature Tabs */}
-          <div className="flex items-center justify-between px-4 sm:px-8 border-b border-gray-100 bg-[#FAF8F4]/80 rounded-t-2xl">
+          <div className="flex items-center justify-between px-4 sm:px-6 border-b border-white/10 bg-transparent rounded-t-2xl">
             {/* Left Tabs Group */}
-            <div className="flex items-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar scroll-smooth">
+            <div className="flex items-center gap-5 sm:gap-7 overflow-x-auto no-scrollbar scroll-smooth">
               {/* Ask AI Tab */}
               <Link
                 href="/ask-ai"
                 onClick={() => setActiveTab("ai")}
-                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${
-                  activeTab === "ai"
-                    ? "text-[#D29324] font-bold"
-                    : "text-gray-700 hover:text-[#D29324]"
-                }`}
+                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${activeTab === "ai"
+                  ? "text-[#E6B75B] font-bold"
+                  : "text-white/75 hover:text-white"
+                  }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#D29324] fill-[#D29324]/30" />
+                <Sparkles className="w-3.5 h-3.5 text-[#D29324]" />
                 <span>Ask AI</span>
                 {activeTab === "ai" && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#D29324] rounded-full shadow-xs" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D29324] rounded-full shadow-xs" />
                 )}
               </Link>
 
@@ -322,15 +339,14 @@ export default function HeroBanner({
               <Link
                 href="/home-loan"
                 onClick={() => setActiveTab("loan")}
-                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${
-                  activeTab === "loan"
-                    ? "text-[#D29324] font-bold"
-                    : "text-gray-700 hover:text-[#D29324]"
-                }`}
+                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${activeTab === "loan"
+                  ? "text-[#E6B75B] font-bold"
+                  : "text-white/75 hover:text-white"
+                  }`}
               >
                 <span>Home Loan</span>
                 {activeTab === "loan" && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#D29324] rounded-full shadow-xs" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D29324] rounded-full shadow-xs" />
                 )}
               </Link>
 
@@ -338,15 +354,14 @@ export default function HeroBanner({
               <Link
                 href="/propcheck"
                 onClick={() => setActiveTab("check")}
-                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${
-                  activeTab === "check"
-                    ? "text-[#D29324] font-bold"
-                    : "text-gray-700 hover:text-[#D29324]"
-                }`}
+                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${activeTab === "check"
+                  ? "text-[#E6B75B] font-bold"
+                  : "text-white/75 hover:text-white"
+                  }`}
               >
                 <span>PropCheck</span>
                 {activeTab === "check" && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#D29324] rounded-full shadow-xs" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D29324] rounded-full shadow-xs" />
                 )}
               </Link>
 
@@ -355,15 +370,14 @@ export default function HeroBanner({
                 <Link
                   href={`/${currentCityObj.id || "mumbai"}/price-trends`}
                   onClick={() => setActiveTab("price-trends")}
-                  className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${
-                    activeTab === "price-trends"
-                      ? "text-[#D29324] font-bold"
-                      : "text-gray-700 hover:text-[#D29324]"
-                  }`}
+                  className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${activeTab === "price-trends"
+                    ? "text-[#E6B75B] font-bold"
+                    : "text-white/75 hover:text-white"
+                    }`}
                 >
                   <span>Price Trends</span>
                   {activeTab === "price-trends" && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#D29324] rounded-full shadow-xs" />
+                    <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D29324] rounded-full shadow-xs" />
                   )}
                 </Link>
               )}
@@ -372,27 +386,26 @@ export default function HeroBanner({
               <Link
                 href="/rent-agreement"
                 onClick={() => setActiveTab("rent")}
-                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${
-                  activeTab === "rent"
-                    ? "text-[#D29324] font-bold"
-                    : "text-gray-700 hover:text-[#D29324]"
-                }`}
+                className={`relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors cursor-pointer whitespace-nowrap text-xs sm:text-[13px] font-semibold shrink-0 ${activeTab === "rent"
+                  ? "text-[#E6B75B] font-bold"
+                  : "text-white/75 hover:text-white"
+                  }`}
               >
                 <span>Rent Agreement</span>
                 {activeTab === "rent" && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2.5px] bg-[#D29324] rounded-full shadow-xs" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#D29324] rounded-full shadow-xs" />
                 )}
               </Link>
             </div>
 
             {/* Right Tab: Dubai Desk with Exclusive Badge */}
-            <div className="hidden sm:flex items-center pl-6 border-l border-gray-200">
+            <div className="hidden sm:flex items-center pl-6 border-l border-white/10">
               <Link
                 href="/dubai-desk"
-                className="relative flex items-center gap-1.5 py-3 sm:py-3.5 transition-colors whitespace-nowrap text-xs sm:text-[13px] font-semibold text-gray-800 hover:text-[#D29324] group"
+                className="relative flex items-center gap-2 py-3 sm:py-3.5 transition-colors whitespace-nowrap text-xs sm:text-[13px] font-semibold text-white/90 hover:text-white group"
               >
-                <span className="group-hover:text-[#D29324]">Dubai Desk</span>
-                <span className="px-1.5 py-[1px] rounded-full bg-[#167C80] text-white text-[9.5px] font-bold tracking-wider uppercase">
+                <span className="group-hover:text-[#E6B75B] transition-colors">Dubai Desk</span>
+                <span className="px-2 py-[2px] rounded-full bg-[#114B5F]/90 border border-[#1FB2C4]/50 text-[#54E2F2] text-[9.5px] font-bold tracking-wider uppercase shadow-xs">
                   Exclusive
                 </span>
               </Link>
@@ -402,7 +415,7 @@ export default function HeroBanner({
           {/* Bottom Row: Search Controls */}
           <form
             onSubmit={handleSearchSubmit}
-            className="p-2.5 sm:p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 relative bg-white rounded-b-2xl"
+            className="p-2 sm:p-2.5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 relative bg-transparent rounded-b-2xl"
           >
             {/* City Selector Dropdown */}
             <div className="shrink-0 relative" ref={cityDropdownRef}>
@@ -417,39 +430,37 @@ export default function HeroBanner({
                   setHighlightedIndex(-1);
                 }}
                 onKeyDown={handleKeyDown}
-                className={`w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2 px-3.5 py-2.5 sm:py-2 text-xs sm:text-[13.5px] font-semibold transition-all rounded-xl cursor-pointer ${
-                  isCityDropdownOpen
-                    ? "text-[#AE7419] bg-[#FBF1DF] border border-[#D29324]/40"
-                    : "text-gray-700 hover:text-gray-900 bg-gray-50/80 sm:bg-transparent border border-gray-200/80 sm:border-transparent hover:bg-[#FAF8F4]"
-                }`}
+                className={`w-full sm:w-auto flex items-center justify-between sm:justify-start gap-2 px-3.5 py-2.5 sm:py-2 text-xs sm:text-[13.5px] font-semibold transition-all rounded-xl cursor-pointer ${isCityDropdownOpen
+                  ? "text-[#FFE2A7] bg-white/10 border border-[#D29324]/50"
+                  : "text-white/90 hover:text-white bg-white/5 sm:bg-transparent border border-white/10 sm:border-transparent hover:bg-white/10"
+                  }`}
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <MapPin className="w-3.5 h-3.5 text-[#D29324] shrink-0" />
-                  <span className="font-bold truncate max-w-[140px] sm:max-w-none">
+                  <span className="font-bold truncate max-w-[140px] sm:max-w-none text-white">
                     {isCityPage
                       ? currentCityObj.name
                       : selectedCity && selectedCity !== "all"
-                      ? currentCityObj.name
-                      : "Select City"}
+                        ? currentCityObj.name
+                        : "Select City"}
                   </span>
                 </div>
                 <ChevronDown
-                  className={`w-3.5 h-3.5 text-gray-500 transition-transform duration-200 shrink-0 ${
-                    isCityDropdownOpen ? "rotate-180 text-[#D29324]" : ""
-                  }`}
+                  className={`w-3.5 h-3.5 text-white/60 transition-transform duration-200 shrink-0 ${isCityDropdownOpen ? "rotate-180 text-[#D29324]" : ""
+                    }`}
                 />
               </button>
 
-              {/* City Dropdown Menu Panel */}
+              {/* City Dropdown Menu Panel (Dark Glassmorphism Theme) */}
               {isCityDropdownOpen && (
                 <div
                   role="listbox"
                   aria-label="Select City"
-                  className="absolute top-full left-0 mt-2 w-[calc(100vw-3rem)] sm:w-80 max-w-[340px] bg-white rounded-2xl shadow-2xl border border-[#E8E3DA] p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 ring-1 ring-black/5"
+                  className="absolute top-full left-0 mt-2 w-[calc(100vw-3rem)] sm:w-80 max-w-[340px] bg-[#0c1626] rounded-2xl shadow-2xl border border-[#D29324]/40 p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 ring-1 ring-black/40"
                 >
                   {/* Quick Search inside Dropdown */}
                   <div className="relative mb-2.5">
-                    <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-gray-400" />
+                    <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-white/40" />
                     <input
                       ref={cityInputRef}
                       type="text"
@@ -460,15 +471,15 @@ export default function HeroBanner({
                       }}
                       onKeyDown={handleKeyDown}
                       placeholder="Search city or state..."
-                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#FAF8F4] border border-[#E8E3DA] rounded-xl text-gray-800 placeholder-gray-400 focus:outline-hidden focus:border-[#D29324] focus:bg-white font-medium transition-all"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#132035] border border-white/15 rounded-xl text-white placeholder-white/40 focus:outline-hidden focus:border-[#D29324] font-medium transition-all"
                       autoFocus
                     />
                   </div>
 
                   {/* Popular Metros Quick Chips */}
                   {!citySearchQuery && (
-                    <div className="mb-2.5 pb-2.5 border-b border-gray-100">
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1.5 px-1">
+                    <div className="mb-2.5 pb-2.5 border-b border-white/10">
+                      <span className="text-[10px] font-bold text-white/50 uppercase tracking-wider block mb-1.5 px-1">
                         Popular Metros
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -479,11 +490,10 @@ export default function HeroBanner({
                               key={c.id}
                               type="button"
                               onClick={() => handleCitySelect(c.id)}
-                              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                                isSelected
-                                  ? "bg-[#D29324] text-white shadow-xs"
-                                  : "bg-[#FAF8F4] text-gray-700 hover:bg-[#FBF1DF] hover:text-[#AE7419] border border-[#E8E3DA]"
-                              }`}
+                              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${isSelected
+                                ? "bg-[#D29324] text-white shadow-xs font-bold"
+                                : "bg-[#132035] text-white/80 hover:bg-[#1a2d4a] hover:text-[#FFE4A0] border border-white/10"
+                                }`}
                             >
                               {c.name}
                             </button>
@@ -495,7 +505,7 @@ export default function HeroBanner({
 
                   {/* Cities Scrollable List */}
                   <div className="max-h-56 overflow-y-auto no-scrollbar space-y-0.5">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-1 px-1">
+                    <span className="text-[10px] font-bold text-white/50 uppercase tracking-wider block mb-1 px-1">
                       {citySearchQuery ? "Search Results" : "All Operating Cities"}
                     </span>
                     {!citySearchQuery && (
@@ -504,23 +514,21 @@ export default function HeroBanner({
                         role="option"
                         aria-selected={!selectedCity || selectedCity === "all"}
                         onClick={() => handleCitySelect("all")}
-                        className={`w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer mb-1 border-b border-gray-100 ${
-                          !selectedCity || selectedCity === "all"
-                            ? "bg-[#FBF1DF] text-[#AE7419] font-bold"
-                            : "text-gray-700 hover:bg-[#FAF8F4]"
-                        }`}
+                        className={`w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer mb-1 border-b border-white/10 ${!selectedCity || selectedCity === "all"
+                          ? "bg-[#1a2d4a] text-[#FFE2A7] font-bold border border-[#D29324]/40"
+                          : "text-white/80 hover:bg-[#132035]"
+                          }`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <MapPin
-                            className={`w-3.5 h-3.5 shrink-0 ${
-                              !selectedCity || selectedCity === "all"
-                                ? "text-[#D29324]"
-                                : "text-gray-400"
-                            }`}
+                            className={`w-3.5 h-3.5 shrink-0 ${!selectedCity || selectedCity === "all"
+                              ? "text-[#D29324]"
+                              : "text-white/40"
+                              }`}
                           />
                           <div className="truncate">
-                            <span className="font-semibold text-gray-900">All Cities (Pan-India)</span>
-                            <span className="text-[10px] text-gray-400 ml-1.5">(National Search)</span>
+                            <span className="font-semibold text-white">All Cities (Pan-India)</span>
+                            <span className="text-[10px] text-white/40 ml-1.5">(National Search)</span>
                           </div>
                         </div>
                         {(!selectedCity || selectedCity === "all") && (
@@ -540,24 +548,22 @@ export default function HeroBanner({
                             aria-selected={isSelected}
                             onClick={() => handleCitySelect(city.id)}
                             onMouseEnter={() => setHighlightedIndex(idx)}
-                            className={`w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${
-                              isSelected
-                                ? "bg-[#FBF1DF] text-[#AE7419] font-bold"
-                                : isHighlighted
-                                ? "bg-[#FAF8F4] text-gray-900"
-                                : "text-gray-700 hover:bg-[#FAF8F4]"
-                            }`}
+                            className={`w-full text-left px-3 py-2 rounded-xl flex items-center justify-between text-xs transition-colors cursor-pointer ${isSelected
+                              ? "bg-[#1a2d4a] text-[#FFE2A7] font-bold border border-[#D29324]/40"
+                              : isHighlighted
+                                ? "bg-[#132035] text-white"
+                                : "text-white/80 hover:bg-[#132035]"
+                              }`}
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <MapPin
-                                className={`w-3.5 h-3.5 shrink-0 ${
-                                  isSelected ? "text-[#D29324]" : "text-gray-400"
-                                }`}
+                                className={`w-3.5 h-3.5 shrink-0 ${isSelected ? "text-[#D29324]" : "text-white/40"
+                                  }`}
                               />
                               <div className="truncate">
-                                <span className="font-semibold text-gray-900">{city.name}</span>
+                                <span className="font-semibold text-white">{city.name}</span>
                                 {city.state && (
-                                  <span className="text-[10px] text-gray-400 ml-1.5">
+                                  <span className="text-[10px] text-white/40 ml-1.5">
                                     ({city.state})
                                   </span>
                                 )}
@@ -565,7 +571,7 @@ export default function HeroBanner({
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0 ml-2">
                               {city.projectsCount && (
-                                <span className="text-[10px] text-gray-400 font-medium">
+                                <span className="text-[10px] text-white/40 font-medium">
                                   {city.projectsCount}+
                                 </span>
                               )}
@@ -575,15 +581,15 @@ export default function HeroBanner({
                         );
                       })
                     ) : (
-                      <div className="py-4 text-center text-xs text-gray-400">
+                      <div className="py-4 text-center text-xs text-white/50">
                         No cities match &ldquo;{citySearchQuery}&rdquo;
                       </div>
                     )}
                   </div>
 
                   {/* Footer link to open full City Selector Modal */}
-                  <div className="mt-2 pt-2 border-t border-gray-100 flex items-center justify-between px-1">
-                    <span className="text-[10px] text-gray-400 font-medium">
+                  <div className="mt-2 pt-2 border-t border-white/10 flex items-center justify-between px-1">
+                    <span className="text-[10px] text-white/40 font-medium">
                       {CITIES.length} Metros Available
                     </span>
                     <button
@@ -592,7 +598,7 @@ export default function HeroBanner({
                         setIsCityDropdownOpen(false);
                         if (onOpenCityModal) onOpenCityModal();
                       }}
-                      className="text-[11px] font-bold text-[#AE7419] hover:text-[#D29324] transition-colors cursor-pointer"
+                      className="text-[11px] font-bold text-[#E6B75B] hover:text-[#FFE4A0] transition-colors cursor-pointer"
                     >
                       View All Details &rarr;
                     </button>
@@ -602,14 +608,14 @@ export default function HeroBanner({
             </div>
 
             {/* Vertical Divider */}
-            <div className="hidden sm:block h-7 w-px bg-gray-200 mx-1" />
+            <div className="hidden sm:block h-7 w-px bg-white/15 mx-1" />
 
             {/* Locality, Property, Developer Input */}
             <div
               ref={searchContainerRef}
-              className="relative flex-1 flex items-center bg-gray-50/80 sm:bg-transparent border border-gray-200/80 sm:border-transparent rounded-xl px-2.5 sm:px-0 py-1 sm:py-0"
+              className="relative flex-1 flex items-center bg-white/5 sm:bg-transparent border border-white/10 sm:border-transparent rounded-xl px-2.5 sm:px-0 py-1 sm:py-0"
             >
-              <Search className="w-4 h-4 text-gray-400 ml-1 sm:ml-2 mr-2 shrink-0" />
+              <Search className="w-4 h-4 text-white/50 ml-1 sm:ml-2 mr-2 shrink-0" />
               <input
                 type="text"
                 placeholder="Search a Locality, Property or Developer"
@@ -623,7 +629,7 @@ export default function HeroBanner({
                   setShowSuggestions(true);
                 }}
                 onKeyDown={handleSearchKeyDown}
-                className="w-full bg-transparent text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-hidden py-1.5 font-medium"
+                className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-white/45 focus:outline-hidden py-1.5 font-medium"
               />
 
               {/* Crosshair / Detect Location Icon */}
@@ -633,7 +639,7 @@ export default function HeroBanner({
                   setSearchInput(currentCityObj.name);
                   setShowSuggestions(false);
                 }}
-                className="p-1.5 text-gray-400 hover:text-[#D29324] transition-colors cursor-pointer shrink-0"
+                className="p-1.5 text-white/50 hover:text-[#D29324] transition-colors cursor-pointer shrink-0"
                 title="Detect My Location"
               >
                 <LocateFixed className="w-4 h-4" />
@@ -643,26 +649,26 @@ export default function HeroBanner({
               <button
                 type="button"
                 onClick={onOpenCityModal}
-                className="p-1.5 text-gray-400 hover:text-[#D29324] transition-colors cursor-pointer mr-0.5 sm:mr-1 shrink-0"
+                className="p-1.5 text-white/50 hover:text-[#D29324] transition-colors cursor-pointer mr-0.5 sm:mr-1 shrink-0"
                 title="Filter by City / Budget"
               >
                 <SlidersHorizontal className="w-4 h-4" />
               </button>
 
-              {/* Autocomplete Suggestions Dropdown */}
+              {/* Autocomplete Suggestions Dropdown (Dark Theme) */}
               {showSuggestions && searchInput.trim().length > 0 && (
                 <div
                   role="listbox"
                   aria-label="Search suggestions"
-                  className="absolute top-full left-0 right-0 mt-3 bg-white rounded-2xl shadow-2xl border border-[#E8E3DA] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 ring-1 ring-black/5 max-h-[380px] overflow-y-auto no-scrollbar space-y-1"
+                  className="absolute top-full left-0 right-0 mt-3 bg-[#0c1626] rounded-2xl shadow-2xl border border-[#D29324]/40 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 ring-1 ring-black/40 max-h-[380px] overflow-y-auto no-scrollbar space-y-1"
                 >
-                  <div className="flex items-center justify-between px-3 py-1.5 border-b border-gray-100 mb-1 text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                  <div className="flex items-center justify-between px-3 py-1.5 border-b border-white/10 mb-1 text-[11px] font-bold text-white/50 uppercase tracking-wider">
                     <span>
                       {selectedCity && selectedCity !== "all"
                         ? `Suggestions in ${currentCityObj?.name || selectedCity}`
                         : "Top Pan-India Suggestions"}
                     </span>
-                    <span className="text-[10px] lowercase font-normal text-gray-400">
+                    <span className="text-[10px] lowercase font-normal text-white/40">
                       {suggestions.length} {suggestions.length === 1 ? "match" : "matches"}
                     </span>
                   </div>
@@ -678,19 +684,18 @@ export default function HeroBanner({
                           aria-selected={isHighlighted}
                           onMouseEnter={() => setHighlightedSuggestionIndex(idx)}
                           onClick={() => handleSelectSuggestion(item)}
-                          className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer border ${
-                            isHighlighted
-                              ? "bg-[#FAF8F4] text-gray-900 border-[#D29324]/40 shadow-xs"
-                              : "border-transparent hover:bg-[#FAF8F4] text-gray-800"
-                          }`}
+                          className={`w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-xs transition-colors cursor-pointer border ${isHighlighted
+                            ? "bg-[#1a2d4a] text-white border-[#D29324]/40 shadow-xs"
+                            : "border-transparent hover:bg-[#132035] text-white/90"
+                            }`}
                         >
                           <div className="flex items-center gap-3 min-w-0 flex-1">
-                            <div className="p-1.5 rounded-lg bg-gray-50 border border-gray-100 shrink-0">
+                            <div className="p-1.5 rounded-lg bg-white/5 border border-white/10 shrink-0">
                               {getSuggestionIcon(item.type)}
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-2">
-                                <span className="font-bold text-gray-900 truncate text-[13px]">
+                                <span className="font-bold text-white truncate text-[13px]">
                                   {item.title}
                                 </span>
                                 <span
@@ -701,7 +706,7 @@ export default function HeroBanner({
                                   {item.badge}
                                 </span>
                               </div>
-                              <div className="text-gray-500 text-[11px] truncate mt-0.5 font-normal">
+                              <div className="text-white/60 text-[11px] truncate mt-0.5 font-normal">
                                 {item.subtitle}
                               </div>
                             </div>
@@ -709,7 +714,7 @@ export default function HeroBanner({
 
                           {item.price && (
                             <div className="shrink-0 text-right ml-2">
-                              <span className="font-bold text-[#AE7419] text-xs">
+                              <span className="font-bold text-[#FFE4A0] text-xs">
                                 ₹{item.price}
                               </span>
                             </div>
@@ -719,13 +724,13 @@ export default function HeroBanner({
                     })
                   ) : (
                     <div className="px-4 py-6 text-center">
-                      <div className="text-xs font-semibold text-gray-700">
+                      <div className="text-xs font-semibold text-white/80">
                         No matching properties found
                         {selectedCity && selectedCity !== "all"
                           ? ` in ${currentCityObj?.name || selectedCity}`
                           : ""}
                       </div>
-                      <div className="text-[11px] text-gray-400 mt-1">
+                      <div className="text-[11px] text-white/45 mt-1">
                         Try searching for another locality, developer, project name, or BHK configuration.
                       </div>
                     </div>
@@ -737,7 +742,7 @@ export default function HeroBanner({
             {/* Find Property CTA Button */}
             <button
               type="submit"
-              className="w-full sm:w-auto bg-[#252525] hover:bg-[#D29324] text-white font-bold text-xs sm:text-sm px-6 sm:px-7 py-3 sm:py-2.5 rounded-xl shadow-xs hover:shadow-md transition-all shrink-0 cursor-pointer text-center active:scale-[0.98] btn-tactile"
+              className="w-full sm:w-auto bg-[#121B27] hover:bg-[#D29324] text-white font-bold text-xs sm:text-sm px-6 sm:px-7 py-3 sm:py-2.5 rounded-xl border border-[#D29324]/60 hover:border-[#D29324] shadow-md transition-all shrink-0 cursor-pointer text-center active:scale-[0.98] btn-tactile"
             >
               Find Property
             </button>
@@ -745,23 +750,23 @@ export default function HeroBanner({
 
           {/* Search by Rail Network or Commute Time (rendered ONLY on city destination page banner) */}
           {isCityPage && (
-            <div className="pt-2.5 pb-2 flex items-center justify-center border-t border-gray-100 px-2">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-white text-[11px] sm:text-xs font-semibold text-[#252525] flex-wrap justify-center">
-                <span className="text-[#6B7280]">Search by</span>
+            <div className="pt-2.5 pb-2 flex items-center justify-center border-t border-white/10 px-2">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] sm:text-xs font-semibold text-white/90 flex-wrap justify-center">
+                <span className="text-white/60">Search by</span>
                 <Link
                   href={`/rail-network/${currentCityObj.id || "mumbai"}`}
-                  className="inline-flex items-center gap-1.5 font-bold text-[#AE7419] hover:text-[#D29324] transition-colors group/rail"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#E6B75B] hover:text-[#FFE4A0] transition-colors group/rail"
                 >
                   <Train className="w-3.5 h-3.5 text-[#D29324]" />
                   <span className="underline decoration-[#D29324] decoration-2 underline-offset-2">
                     Rail Network
                   </span>
                 </Link>
-                <span className="text-gray-400">or</span>
+                <span className="text-white/40">or</span>
                 <button
                   type="button"
                   onClick={() => onOpenCommuteModal && onOpenCommuteModal()}
-                  className="inline-flex items-center gap-1.5 font-bold text-[#AE7419] hover:text-[#D29324] transition-colors cursor-pointer group/commute"
+                  className="inline-flex items-center gap-1.5 font-bold text-[#E6B75B] hover:text-[#FFE4A0] transition-colors cursor-pointer group/commute"
                 >
                   <Car className="w-3.5 h-3.5 text-[#D29324]" />
                   <span className="underline decoration-[#D29324] decoration-2 underline-offset-2">
