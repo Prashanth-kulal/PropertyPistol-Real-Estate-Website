@@ -635,10 +635,20 @@ function StickyEnquiryCard({ project, onScheduleVisit }) {
               src={project.developerInfo.logo}
               alt={project.builder}
               className="w-full h-full object-contain"
+              onError={(e) => {
+                e.target.style.display = "none";
+                if (e.target.nextSibling) {
+                  e.target.nextSibling.style.display = "flex";
+                }
+              }}
             />
-          ) : (
-            <Building2 className="w-6 h-6 text-[#D29324]" />
-          )}
+          ) : null}
+          <div
+            className="w-full h-full rounded-xl bg-[#FBF1DF] text-[#AE7419] font-bold text-sm flex items-center justify-center"
+            style={{ display: project.developerInfo?.logo ? "none" : "flex" }}
+          >
+            {project.builder?.charAt(0) || <Building2 className="w-5 h-5 text-[#D29324]" />}
+          </div>
         </div>
         <div className="min-w-0 flex-1">
           <h4 className="text-sm font-extrabold text-[#252525] truncate leading-tight">
@@ -1964,16 +1974,26 @@ function ProjectDetailContent() {
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-2xl bg-[#FAF8F4] border border-[#E8E3DA] p-2 flex items-center justify-center overflow-hidden shrink-0">
+                <div className="w-16 h-16 rounded-2xl bg-[#FAF8F4] border border-[#E8E3DA] p-2 flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
                   {project.developerInfo.logo ? (
                     <img
                       src={project.developerInfo.logo}
                       alt={project.developerInfo.name}
                       className="w-full h-full object-contain"
+                      onError={(e) => {
+                        e.target.style.display = "none";
+                        if (e.target.nextSibling) {
+                          e.target.nextSibling.style.display = "flex";
+                        }
+                      }}
                     />
-                  ) : (
-                    <Building2 className="w-8 h-8 text-[#D29324]" />
-                  )}
+                  ) : null}
+                  <div
+                    className="w-full h-full rounded-xl bg-[#FBF1DF] text-[#AE7419] font-bold text-xl flex items-center justify-center"
+                    style={{ display: project.developerInfo.logo ? "none" : "flex" }}
+                  >
+                    {project.developerInfo.name?.charAt(0) || <Building2 className="w-8 h-8 text-[#D29324]" />}
+                  </div>
                 </div>
                 <div>
                   <span className="text-[10px] font-bold text-[#D29324] uppercase tracking-wider block">

@@ -1015,8 +1015,26 @@ function CityPageContent() {
                 onClick={() => setSearchQuery(dev.name)}
                 className="w-[175px] sm:w-[195px] shrink-0 bg-white rounded-xl p-3.5 sm:p-4 border border-[#E8E3DA] text-center shadow-2xs hover:border-[#D29324] hover:shadow-md transition-all cursor-pointer group"
               >
-                <div className="w-10 h-10 rounded-xl bg-[#FAF8F4] text-[#D29324] flex items-center justify-center font-black mx-auto mb-2 text-xs group-hover:bg-[#FBF1DF] transition-colors">
-                  {dev.name.slice(0, 2).toUpperCase()}
+                <div className="w-12 h-12 rounded-xl bg-white border border-[#E8E3DA] p-1 flex items-center justify-center mx-auto mb-2 group-hover:border-[#D29324] transition-colors overflow-hidden">
+                  {dev.logo ? (
+                    <img
+                      src={dev.logo}
+                      alt={dev.name}
+                      className="w-full h-full object-contain"
+                      onError={(e) => {
+                        e.target.style.display = "none";
+                        if (e.target.nextSibling) {
+                          e.target.nextSibling.style.display = "flex";
+                        }
+                      }}
+                    />
+                  ) : null}
+                  <div
+                    className="w-full h-full rounded-lg bg-[#FBF1DF] text-[#AE7419] font-bold text-xs flex items-center justify-center"
+                    style={{ display: dev.logo ? "none" : "flex" }}
+                  >
+                    {dev.name.slice(0, 2).toUpperCase()}
+                  </div>
                 </div>
                 <h4 className="text-xs font-bold text-[#252525] group-hover:text-[#AE7419] transition-colors truncate">
                   {dev.name}

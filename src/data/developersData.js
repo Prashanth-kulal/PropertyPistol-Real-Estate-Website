@@ -13,6 +13,7 @@ import { CALICUT_REGISTRY_PROJECTS } from "./calicutProjectsRegistry.js";
 import { BANGALORE_REGISTRY_PROJECTS } from "./bangaloreProjectsRegistry.js";
 import { NOIDA_REGISTRY_PROJECTS } from "./noidaProjectsRegistry.js";
 import { PUNE_REGISTRY_PROJECTS } from "./puneProjectsRegistry.js";
+import { HYDERABAD_REGISTRY_PROJECTS } from "./hyderabadProjectsRegistry.js";
 import { CHENNAI_REGISTRY_PROJECTS } from "./chennaiProjectsRegistry.js";
 import { GURUGRAM_REGISTRY_PROJECTS } from "./gurugramProjectsRegistry.js";
 import { KOLKATA_REGISTRY_PROJECTS } from "./kolkataProjectsRegistry.js";
@@ -26,7 +27,7 @@ export const DEVELOPERS_DATA = [
     id: "godrej",
     slug: "godrej-properties",
     name: "Godrej Properties",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/007/medium/godrej.jpg?1578047383",
+    logo: "/images/developers/godrej-properties.jpg",
     tagline: "Sustainable Luxury, Innovation & Contemporary Living",
     experience: "34 Years",
     projectCount: "140+ Projects",
@@ -241,7 +242,7 @@ export const DEVELOPERS_DATA = [
     id: "lodha",
     slug: "lodha-group",
     name: "Lodha Group",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/006/medium/lodha_group_1.png?1707830644",
+    logo: "/images/developers/lodha-group.png",
     tagline: "Building a Better Life Through World-Class Architecture",
     experience: "44 Years",
     projectCount: "210+ Projects",
@@ -377,7 +378,7 @@ export const DEVELOPERS_DATA = [
     id: "lnt",
     slug: "lt-realty",
     name: "L&T Realty",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/014/medium/lnt.jpg?1578047360",
+    logo: "/images/developers/lt-realty.jpg",
     tagline: "Engineering Precision Meets Contemporary Living",
     experience: "22 Years",
     projectCount: "85+ Projects",
@@ -492,7 +493,7 @@ export const DEVELOPERS_DATA = [
     id: "prestige",
     slug: "prestige-group",
     name: "Prestige Group",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/001/443/original/prestige.jpg?1578047506",
+    logo: "/images/developers/prestige-group.jpg",
     tagline: "Add Prestige to Your Life",
     experience: "36 Years",
     projectCount: "250+ Projects",
@@ -631,7 +632,7 @@ export const DEVELOPERS_DATA = [
     id: "hiranandani",
     slug: "hiranandani-group",
     name: "House of Hiranandani",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/013/medium/Hiranandani1.jpg?1707727954",
+    logo: "/images/developers/hiranandani-group.jpg",
     tagline: "Transforming Skylines Through Neo-Classical Mastery",
     experience: "40 Years",
     projectCount: "90+ Projects",
@@ -717,7 +718,7 @@ export const DEVELOPERS_DATA = [
     id: "shapoorji",
     slug: "shapoorji-pallonji",
     name: "Shapoorji Pallonji",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/008/medium/Shapoorji-Pallonji-Logo.jpg?1707728753",
+    logo: "/images/developers/shapoorji-pallonji.jpg",
     tagline: "A 158-Year Legacy of Architectural Landmarks",
     experience: "158 Years",
     projectCount: "120+ Projects",
@@ -775,7 +776,7 @@ export const DEVELOPERS_DATA = [
     id: "sobha",
     slug: "sobha-limited",
     name: "Sobha Limited",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/002/242/medium/logo.jpg?1635151726",
+    logo: "/images/developers/sobha-limited.jpg",
     tagline: "Passion at Work • Backward Integrated Quality",
     experience: "29 Years",
     projectCount: "160+ Projects",
@@ -884,7 +885,7 @@ export const DEVELOPERS_DATA = [
     id: "brigade",
     slug: "brigade-group",
     name: "Brigade Group",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/002/302/medium/bg-logo-hz.png?1636353513",
+    logo: "/images/developers/brigade-group.png",
     tagline: "Creating Positive Experiences Across South India",
     experience: "37 Years",
     projectCount: "180+ Projects",
@@ -942,7 +943,7 @@ export const DEVELOPERS_DATA = [
     id: "runwal",
     slug: "runwal-group",
     name: "Runwal Group",
-    logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/024/medium/runwal.jpg?1543387303",
+    logo: "/images/developers/runwal-group.jpg",
     tagline: "Quality Real Estate Across Mumbai Since 1978",
     experience: "46 Years",
     projectCount: "65+ Projects",
@@ -1000,7 +1001,7 @@ export const DEVELOPERS_DATA = [
     id: "tata",
     slug: "tata-housing",
     name: "Tata Housing",
-    logo: "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80",
+    logo: "/images/developers/tata-housing.png",
     tagline: "Leadership with Trust • Premium Green Living",
     experience: "38 Years",
     projectCount: "95+ Projects",
@@ -1058,7 +1059,7 @@ export const DEVELOPERS_DATA = [
     id: "kalpataru",
     slug: "kalpataru-limited",
     name: "Kalpataru Limited",
-    logo: "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80",
+    logo: "/images/developers/kalpataru-limited.jpg",
     tagline: "Building Landmark Addresses Across Mumbai Since 1969",
     experience: "55+ Years",
     projectCount: "110+ Projects",
@@ -1092,7 +1093,7 @@ export const DEVELOPERS_DATA = [
     id: "sugee",
     slug: "sugee-group",
     name: "Sugee Group",
-    logo: "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80",
+    logo: "/images/developers/sugee-group.png",
     tagline: "Pioneers of Premium Redevelopment in South & Central Mumbai",
     experience: "35+ Years",
     projectCount: "30+ Projects",
@@ -1126,7 +1127,7 @@ export const DEVELOPERS_DATA = [
     id: "rustomjee",
     slug: "rustomjee-builders",
     name: "Rustomjee Builders",
-    logo: "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80",
+    logo: "/images/developers/rustomjee-builders.png",
     tagline: "It's Thoughtful. It's Rustomjee.",
     experience: "28+ Years",
     projectCount: "45+ Projects",
@@ -1160,7 +1161,7 @@ export const DEVELOPERS_DATA = [
     id: "raunak",
     slug: "raunak-group",
     name: "Raunak Group",
-    logo: "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80",
+    logo: "/images/developers/raunak-group.jpg",
     tagline: "Passion for Quality Real Estate Since 1980",
     experience: "44+ Years",
     projectCount: "50+ Projects",
@@ -1192,561 +1193,178 @@ export const DEVELOPERS_DATA = [
   }
 ];
 
-// Helper function to dynamically enrich developers with all matching projects from the Mumbai catalog
+// Helper function to dynamically enrich developers with all matching projects from all city catalogs
+export const ALL_CITY_REGISTRIES = [
+  { citySlug: "mumbai", name: "Mumbai", projects: MUMBAI_REGISTRY_PROJECTS },
+  { citySlug: "pune", name: "Pune", projects: PUNE_REGISTRY_PROJECTS },
+  { citySlug: "bangalore", name: "Bangalore", projects: BANGALORE_REGISTRY_PROJECTS },
+  { citySlug: "delhi", name: "Delhi NCR", projects: DELHI_REGISTRY_PROJECTS },
+  { citySlug: "noida", name: "Noida", projects: NOIDA_REGISTRY_PROJECTS },
+  { citySlug: "gurugram", name: "Gurugram", projects: GURUGRAM_REGISTRY_PROJECTS },
+  { citySlug: "hyderabad", name: "Hyderabad", projects: HYDERABAD_REGISTRY_PROJECTS },
+  { citySlug: "kolkata", name: "Kolkata", projects: KOLKATA_REGISTRY_PROJECTS },
+  { citySlug: "chennai", name: "Chennai", projects: CHENNAI_REGISTRY_PROJECTS },
+  { citySlug: "ahmedabad", name: "Ahmedabad", projects: AHMEDABAD_REGISTRY_PROJECTS },
+  { citySlug: "lucknow", name: "Lucknow", projects: LUCKNOW_REGISTRY_PROJECTS },
+  { citySlug: "goa", name: "Goa", projects: GOA_REGISTRY_PROJECTS },
+  { citySlug: "coimbatore", name: "Coimbatore", projects: COIMBATORE_REGISTRY_PROJECTS },
+  { citySlug: "nagpur", name: "Nagpur", projects: NAGPUR_REGISTRY_PROJECTS },
+  { citySlug: "kochi", name: "Kochi", projects: KOCHI_REGISTRY_PROJECTS },
+  { citySlug: "dubai", name: "Dubai", projects: DUBAI_REGISTRY_PROJECTS },
+  { citySlug: "trivandrum", name: "Trivandrum", projects: TRIVANDRUM_REGISTRY_PROJECTS },
+  { citySlug: "calicut", name: "Calicut", projects: CALICUT_REGISTRY_PROJECTS },
+  { citySlug: "thrissur", name: "Thrissur", projects: THRISSUR_REGISTRY_PROJECTS }
+];
+
+const DEV_CONFIGS = {
+  "godrej-properties": {
+    slugs: ["godrej-properties"],
+    builderNames: ["godrej properties", "godrej"]
+  },
+  "lodha-group": {
+    slugs: ["lodha-group"],
+    builderNames: ["lodha group", "macrotech developers", "macrotech developers limited"]
+  },
+  "lt-realty": {
+    slugs: ["lt-realty", "landt-realty"],
+    builderNames: ["l&t realty", "l & t realty", "larsen & toubro", "l and t realty"]
+  },
+  "prestige-group": {
+    slugs: ["prestige-group"],
+    builderNames: ["prestige group", "prestige estates"]
+  },
+  "hiranandani-group": {
+    slugs: ["hiranandani-group", "house-of-hiranandani", "hiranandani-communities"],
+    builderNames: ["hiranandani group", "house of hiranandani", "hiranandani communities"]
+  },
+  "shapoorji-pallonji": {
+    slugs: ["shapoorji-pallonji"],
+    builderNames: ["shapoorji pallonji", "shapoorji pallonji real estate"]
+  },
+  "sobha-limited": {
+    slugs: ["sobha-limited", "sobha-developers", "sobha-realty"],
+    builderNames: ["sobha limited", "sobha developers", "sobha realty"]
+  },
+  "brigade-group": {
+    slugs: ["brigade-group"],
+    builderNames: ["brigade group", "brigade enterprises"]
+  },
+  "runwal-group": {
+    slugs: ["runwal-group"],
+    builderNames: ["runwal group", "runwal developers"]
+  },
+  "tata-housing": {
+    slugs: ["tata-housing", "tata-realty"],
+    builderNames: ["tata housing", "tata realty", "tata value homes"]
+  },
+  "kalpataru-limited": {
+    slugs: ["kalpataru-limited"],
+    builderNames: ["kalpataru limited", "kalpataru group"]
+  },
+  "sugee-group": {
+    slugs: ["sugee-group", "sugee-developers"],
+    builderNames: ["sugee group", "sugee developers"]
+  },
+  "rustomjee-builders": {
+    slugs: ["rustomjee-builders"],
+    builderNames: ["rustomjee builders", "rustomjee group", "keystone realtors"]
+  },
+  "raunak-group": {
+    slugs: ["raunak-group"],
+    builderNames: ["raunak group", "raunak developers"]
+  }
+};
+
+export function isOngoing(status) {
+  const s = (status || "").toLowerCase().trim();
+  return s === "under construction" || s === "ongoing";
+}
+
+export function isUpcoming(status) {
+  const s = (status || "").toLowerCase().trim();
+  return s === "upcoming" || s === "new launch" || s === "pre-launch" || s === "launch";
+}
+
+export function matchesDeveloper(project, devSlug, devName) {
+  if (!project) return false;
+  const cfg = DEV_CONFIGS[devSlug];
+  if (cfg) {
+    if (project.developerSlug && cfg.slugs.includes(project.developerSlug)) {
+      return true;
+    }
+    if (project.builder) {
+      const b = project.builder.toLowerCase().trim();
+      return cfg.builderNames.some((name) => b === name);
+    }
+    return false;
+  }
+  // Generic matching for any dynamically queried developer
+  const normSlug = (devSlug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const pDevSlug = (project.developerSlug || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  if (pDevSlug && pDevSlug === normSlug) return true;
+
+  if (project.builder && (devName || devSlug)) {
+    const pBuilderNorm = project.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const dNameNorm = (devName || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (dNameNorm && pBuilderNorm === dNameNorm) return true;
+
+    const stripSuffix = (str) =>
+      str.replace(/limited|group|realty|developers|enterprises|builders|estates/g, "");
+    if (stripSuffix(pBuilderNorm) && stripSuffix(pBuilderNorm) === stripSuffix(normSlug))
+      return true;
+    if (dNameNorm && stripSuffix(pBuilderNorm) === stripSuffix(dNameNorm)) return true;
+  }
+  return false;
+}
+
 export function enrichDeveloperWithProjects(dev) {
   if (!dev) return null;
-  const normDevName = dev.name.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const normSlug = dev.slug.toLowerCase().replace(/[^a-z0-9]/g, "");
-  const matches = MUMBAI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
+  const seenIds = new Set();
+  const updatedCities = [];
 
-  const delhiMatches = DELHI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const goaMatches = GOA_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const coimbatoreMatches = COIMBATORE_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const nagpurMatches = NAGPUR_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const thrissurMatches = THRISSUR_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const trivandrumMatches = TRIVANDRUM_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const calicutMatches = CALICUT_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const bangaloreMatches = BANGALORE_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const puneMatches = PUNE_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const gurugramMatches = GURUGRAM_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const kolkataMatches = KOLKATA_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const kochiMatches = KOCHI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const dubaiMatches = DUBAI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === dev.slug) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return (
-      bNorm === normSlug ||
-      bNorm.includes(normSlug) ||
-      normSlug.includes(bNorm) ||
-      bNorm === normDevName ||
-      bNorm.includes(normDevName) ||
-      normDevName.includes(bNorm)
-    );
-  });
-
-  const existingCities = dev.cities || [];
-  const existingMumbaiCity = existingCities.find((c) => c.citySlug === "mumbai") || {
-    name: "Mumbai",
-    citySlug: "mumbai"
-  };
-
-  const finalProjects = matches.length > 0 ? matches : (existingMumbaiCity.projects || []);
-  const ongoingCount = finalProjects.filter(
-    (p) => p.status === "Under Construction" || p.status === "New Launch"
-  ).length;
-  const upcomingCount = finalProjects.filter(
-    (p) => p.status === "Upcoming" || p.status === "New Launch"
-  ).length;
-
-  const updatedCities = existingCities.map((c) => {
-    if (c.citySlug === "mumbai") {
-      return {
-        ...c,
-        ongoingCount: ongoingCount || c.ongoingCount || 1,
-        upcomingCount: upcomingCount || c.upcomingCount || 1,
-        projects: finalProjects
-      };
-    }
-    return c;
-  });
-
-  if (!updatedCities.some((c) => c.citySlug === "mumbai")) {
-    updatedCities.unshift({
-      name: "Mumbai",
-      citySlug: "mumbai",
-      ongoingCount,
-      upcomingCount,
-      projects: finalProjects
+  ALL_CITY_REGISTRIES.forEach((cityInfo) => {
+    const matches = (cityInfo.projects || []).filter((p) => {
+      if (!p || !p.id) return false;
+      if (seenIds.has(p.id)) return false;
+      if (matchesDeveloper(p, dev.slug, dev.name)) {
+        seenIds.add(p.id);
+        return true;
+      }
+      return false;
     });
-  }
 
-  if (delhiMatches.length > 0) {
-    const delhiOngoing = delhiMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const delhiUpcoming = delhiMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-    const existingDelhiIndex = updatedCities.findIndex((c) => c.citySlug === "delhi");
-    if (existingDelhiIndex >= 0) {
-      updatedCities[existingDelhiIndex] = {
-        ...updatedCities[existingDelhiIndex],
-        name: "Delhi NCR",
-        ongoingCount: delhiOngoing || updatedCities[existingDelhiIndex].ongoingCount || 1,
-        upcomingCount: delhiUpcoming || updatedCities[existingDelhiIndex].upcomingCount || 1,
-        projects: delhiMatches
-      };
-    } else {
+    if (matches.length > 0) {
       updatedCities.push({
-        name: "Delhi NCR",
-        citySlug: "delhi",
-        ongoingCount: delhiOngoing,
-        upcomingCount: delhiUpcoming,
-        projects: delhiMatches
+        name: cityInfo.name,
+        citySlug: cityInfo.citySlug,
+        ongoingCount: matches.filter((p) => isOngoing(p.status)).length,
+        upcomingCount: matches.filter((p) => isUpcoming(p.status)).length,
+        projects: matches
       });
     }
-  }
+  });
 
-  if (goaMatches.length > 0) {
-    const goaOngoing = goaMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const goaUpcoming = goaMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-    const existingGoaIndex = updatedCities.findIndex((c) => c.citySlug === "goa");
-    if (existingGoaIndex >= 0) {
-      updatedCities[existingGoaIndex] = {
-        ...updatedCities[existingGoaIndex],
-        name: "Goa",
-        ongoingCount: goaOngoing || updatedCities[existingGoaIndex].ongoingCount || 1,
-        upcomingCount: goaUpcoming || updatedCities[existingGoaIndex].upcomingCount || 1,
-        projects: goaMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Goa",
-        citySlug: "goa",
-        ongoingCount: goaOngoing,
-        upcomingCount: goaUpcoming,
-        projects: goaMatches
-      });
-    }
-  }
+  const finalCities = updatedCities.length > 0 ? updatedCities : dev.cities || [];
+  const totalCount = finalCities.reduce((acc, c) => acc + (c.projects?.length || 0), 0);
 
-  if (coimbatoreMatches.length > 0) {
-    const cbeOngoing = coimbatoreMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const cbeUpcoming = coimbatoreMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-    const existingCbeIndex = updatedCities.findIndex((c) => c.citySlug === "coimbatore");
-    if (existingCbeIndex >= 0) {
-      updatedCities[existingCbeIndex] = {
-        ...updatedCities[existingCbeIndex],
-        name: "Coimbatore",
-        ongoingCount: cbeOngoing || updatedCities[existingCbeIndex].ongoingCount || 1,
-        upcomingCount: cbeUpcoming || updatedCities[existingCbeIndex].upcomingCount || 1,
-        projects: coimbatoreMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Coimbatore",
-        citySlug: "coimbatore",
-        ongoingCount: cbeOngoing,
-        upcomingCount: cbeUpcoming,
-        projects: coimbatoreMatches
-      });
-    }
-  }
+  const featured =
+    finalCities[0]?.projects?.slice(0, 3).map((p) => ({
+      title: p.title || p.name,
+      location: p.location,
+      price:
+        typeof p.price === "string" && p.price.startsWith("₹") ? p.price : `₹${p.price}*`,
+      image: p.images?.[0] || "/images/placeholder-property.jpg",
+      slug: p.slug
+    })) || dev.featuredProjects;
 
-  if (nagpurMatches.length > 0) {
-    const ngpOngoing = nagpurMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const ngpUpcoming = nagpurMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-    const existingNgpIndex = updatedCities.findIndex((c) => c.citySlug === "nagpur");
-    if (existingNgpIndex >= 0) {
-      updatedCities[existingNgpIndex] = {
-        ...updatedCities[existingNgpIndex],
-        name: "Nagpur",
-        ongoingCount: ngpOngoing || updatedCities[existingNgpIndex].ongoingCount || 1,
-        upcomingCount: ngpUpcoming || updatedCities[existingNgpIndex].upcomingCount || 1,
-        projects: nagpurMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Nagpur",
-        citySlug: "nagpur",
-        ongoingCount: ngpOngoing,
-        upcomingCount: ngpUpcoming,
-        projects: nagpurMatches
-      });
-    }
-  }
-
-  if (thrissurMatches.length > 0) {
-    const tsrOngoing = thrissurMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const tsrUpcoming = thrissurMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-    const existingTsrIndex = updatedCities.findIndex((c) => c.citySlug === "thrissur");
-    if (existingTsrIndex >= 0) {
-      updatedCities[existingTsrIndex] = {
-        ...updatedCities[existingTsrIndex],
-        name: "Thrissur",
-        ongoingCount: tsrOngoing || updatedCities[existingTsrIndex].ongoingCount || 1,
-        upcomingCount: tsrUpcoming || updatedCities[existingTsrIndex].upcomingCount || 1,
-        projects: thrissurMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Thrissur",
-        citySlug: "thrissur",
-        ongoingCount: tsrOngoing,
-        upcomingCount: tsrUpcoming,
-        projects: thrissurMatches
-      });
-    }
-  }
-
-  if (trivandrumMatches.length > 0) {
-    const tvmOngoing = trivandrumMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const tvmUpcoming = trivandrumMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const existingTvmIndex = updatedCities.findIndex((c) => c.citySlug === "trivandrum");
-    if (existingTvmIndex >= 0) {
-      updatedCities[existingTvmIndex] = {
-        ...updatedCities[existingTvmIndex],
-        name: "Trivandrum",
-        ongoingCount: tvmOngoing || updatedCities[existingTvmIndex].ongoingCount || 1,
-        upcomingCount: tvmUpcoming || updatedCities[existingTvmIndex].upcomingCount || 1,
-        projects: trivandrumMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Trivandrum",
-        citySlug: "trivandrum",
-        ongoingCount: tvmOngoing,
-        upcomingCount: tvmUpcoming,
-        projects: trivandrumMatches
-      });
-    }
-  }
-
-  if (calicutMatches.length > 0) {
-    const cltOngoing = calicutMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const cltUpcoming = calicutMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const existingCltIndex = updatedCities.findIndex((c) => c.citySlug === "calicut");
-    if (existingCltIndex >= 0) {
-      updatedCities[existingCltIndex] = {
-        ...updatedCities[existingCltIndex],
-        name: "Calicut",
-        ongoingCount: cltOngoing || updatedCities[existingCltIndex].ongoingCount || 1,
-        upcomingCount: cltUpcoming || updatedCities[existingCltIndex].upcomingCount || 1,
-        projects: calicutMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Calicut",
-        citySlug: "calicut",
-        ongoingCount: cltOngoing,
-        upcomingCount: cltUpcoming,
-        projects: calicutMatches
-      });
-    }
-  }
-
-  if (bangaloreMatches.length > 0) {
-    const blrOngoing = bangaloreMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const blrUpcoming = bangaloreMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const existingBlrIndex = updatedCities.findIndex((c) => c.citySlug === "bangalore");
-    if (existingBlrIndex >= 0) {
-      updatedCities[existingBlrIndex] = {
-        ...updatedCities[existingBlrIndex],
-        name: "Bangalore",
-        ongoingCount: blrOngoing || updatedCities[existingBlrIndex].ongoingCount || 1,
-        upcomingCount: blrUpcoming || updatedCities[existingBlrIndex].upcomingCount || 1,
-        projects: bangaloreMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Bangalore",
-        citySlug: "bangalore",
-        ongoingCount: blrOngoing,
-        upcomingCount: blrUpcoming,
-        projects: bangaloreMatches
-      });
-    }
-  }
-
-  if (puneMatches.length > 0) {
-    const puneOngoing = puneMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const puneUpcoming = puneMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const existingPuneIndex = updatedCities.findIndex((c) => c.citySlug === "pune");
-    if (existingPuneIndex >= 0) {
-      updatedCities[existingPuneIndex] = {
-        ...updatedCities[existingPuneIndex],
-        name: "Pune",
-        ongoingCount: puneOngoing || updatedCities[existingPuneIndex].ongoingCount || 1,
-        upcomingCount: puneUpcoming || updatedCities[existingPuneIndex].upcomingCount || 1,
-        projects: puneMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Pune",
-        citySlug: "pune",
-        ongoingCount: puneOngoing,
-        upcomingCount: puneUpcoming,
-        projects: puneMatches
-      });
-    }
-  }
-
-  if (kochiMatches.length > 0) {
-    const kchOngoing = kochiMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const kchUpcoming = kochiMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const existingKchIndex = updatedCities.findIndex((c) => c.citySlug === "kochi");
-    if (existingKchIndex >= 0) {
-      updatedCities[existingKchIndex] = {
-        ...updatedCities[existingKchIndex],
-        name: "Kochi",
-        ongoingCount: kchOngoing || updatedCities[existingKchIndex].ongoingCount || 1,
-        upcomingCount: kchUpcoming || updatedCities[existingKchIndex].upcomingCount || 1,
-        projects: kochiMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Kochi",
-        citySlug: "kochi",
-        ongoingCount: kchOngoing,
-        upcomingCount: kchUpcoming,
-        projects: kochiMatches
-      });
-    }
-  }
-
-  if (dubaiMatches.length > 0) {
-    const dxbOngoing = dubaiMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const dxbUpcoming = dubaiMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const existingDxbIndex = updatedCities.findIndex((c) => c.citySlug === "dubai");
-    if (existingDxbIndex >= 0) {
-      updatedCities[existingDxbIndex] = {
-        ...updatedCities[existingDxbIndex],
-        name: "Dubai",
-        ongoingCount: dxbOngoing || updatedCities[existingDxbIndex].ongoingCount || 1,
-        upcomingCount: dxbUpcoming || updatedCities[existingDxbIndex].upcomingCount || 1,
-        projects: dubaiMatches
-      };
-    } else {
-      updatedCities.push({
-        name: "Dubai",
-        citySlug: "dubai",
-        ongoingCount: dxbOngoing,
-        upcomingCount: dxbUpcoming,
-        projects: dubaiMatches
-      });
-    }
-  }
-
-  // Use top matching projects for featured showcase
-  const featured = matches.length > 0
-    ? matches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      }))
-    : dev.featuredProjects;
-
-  const totalCount = finalProjects.length + delhiMatches.length + goaMatches.length + coimbatoreMatches.length + nagpurMatches.length + thrissurMatches.length + trivandrumMatches.length + calicutMatches.length + bangaloreMatches.length + puneMatches.length + gurugramMatches.length + kolkataMatches.length + kochiMatches.length + dubaiMatches.length;
   return {
     ...dev,
     projectCount: `${totalCount}+ Projects`,
     featuredProjects: featured,
-    cities: updatedCities
+    cities: finalCities
   };
 }
 
-// Helper functions for easy querying
 export function getDeveloperBySlug(slug) {
   if (!slug) return null;
   const normalized = slug.toLowerCase().trim();
@@ -1758,990 +1376,81 @@ export function getDeveloperBySlug(slug) {
       d.slug === normalized ||
       d.id === normalized ||
       d.slug.replace(/-/g, "") === normalized.replace(/-/g, "") ||
-      d.name.toLowerCase().replace(/[^a-z0-9]/g, "") === normalized.replace(/[^a-z0-9]/g, "")
+      d.name.toLowerCase().replace(/[^a-z0-9]/g, "") === normSlug
   );
 
   if (found) {
     return enrichDeveloperWithProjects(found);
   }
 
-  // 2. Synthesize developer profile dynamically from DELHI_REGISTRY_PROJECTS
-  const delhiDevMatches = DELHI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
+  // 2. Synthesize developer dynamically from all city registries
+  const seenIds = new Set();
+  const dynCities = [];
+  let detectedBuilder = "";
+  let detectedLogo = "";
+
+  ALL_CITY_REGISTRIES.forEach((cityInfo) => {
+    const matches = (cityInfo.projects || []).filter((p) => {
+      if (!p || !p.id) return false;
+      if (seenIds.has(p.id)) return false;
+      if (matchesDeveloper(p, normalized, normalized)) {
+        seenIds.add(p.id);
+        if (!detectedBuilder && p.builder) detectedBuilder = p.builder;
+        if (!detectedLogo && p.builderLogo) detectedLogo = p.builderLogo;
+        return true;
+      }
+      return false;
+    });
+
+    if (matches.length > 0) {
+      dynCities.push({
+        name: cityInfo.name,
+        citySlug: cityInfo.citySlug,
+        ongoingCount: matches.filter((p) => isOngoing(p.status)).length,
+        upcomingCount: matches.filter((p) => isUpcoming(p.status)).length,
+        projects: matches
+      });
+    }
   });
 
-  if (delhiDevMatches.length > 0) {
-    const builderName = delhiDevMatches[0].builder;
+  if (dynCities.length > 0) {
+    const builderName =
+      detectedBuilder ||
+      slug
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ");
     const logo =
-      delhiDevMatches[0].builderLogo ||
+      detectedLogo ||
       "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80";
-    const ongoing = delhiDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = delhiDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
+    const totalCount = dynCities.reduce((acc, c) => acc + c.projects.length, 0);
 
     return {
       id: normalized,
-      slug: delhiDevMatches[0].developerSlug || normalized,
+      slug: normalized,
       name: builderName,
       logo: logo,
-      tagline: `Premium Residential Developments Across Delhi NCR`,
+      tagline: `Premium Residential Developments Across India`,
       experience: "20+ Years",
-      projectCount: `${delhiDevMatches.length}+ Projects`,
+      projectCount: `${totalCount}+ Projects`,
       established: "2000",
-      aboutUs: `${builderName} is a premier real estate developer with verified developments across key micro-markets in Delhi NCR.`,
-      description: `${builderName} has delivered iconic residential landmarks in Delhi NCR, known for quality construction, transparent RERA compliance, and contemporary lifestyle amenities.`,
+      aboutUs: `${builderName} is a premier real estate developer with verified residential developments across key micro-markets.`,
+      description: `${builderName} delivers residences with verified RERA compliance, modern amenities, and transparent pricing.`,
       stats: [
-        { label: "Active Projects", value: `${delhiDevMatches.length}+` },
-        { label: "Location", value: "Delhi NCR" },
+        { label: "Active Projects", value: `${totalCount}+` },
+        { label: "Locations", value: `${dynCities.length} Cities` },
         { label: "RERA Compliant", value: "100%" },
         { label: "Brokerage", value: "0%" }
       ],
-      featuredProjects: delhiDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
+      featuredProjects: dynCities[0].projects.slice(0, 3).map((p) => ({
+        title: p.title || p.name,
         location: p.location,
-        price: `${p.price}*`,
+        price:
+          typeof p.price === "string" && p.price.startsWith("₹") ? p.price : `₹${p.price}*`,
         image: p.images?.[0] || "/images/placeholder-property.jpg",
         slug: p.slug
       })),
-      cities: [
-        {
-          name: "Delhi NCR",
-          citySlug: "delhi",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: delhiDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2b. Synthesize developer profile dynamically from GOA_REGISTRY_PROJECTS
-  const goaDevMatches = GOA_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (goaDevMatches.length > 0) {
-    const builderName = goaDevMatches[0].builder;
-    const logo =
-      goaDevMatches[0].builderLogo ||
-      "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80";
-    const ongoing = goaDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = goaDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: goaDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential & Coastal Developments in Goa`,
-      experience: "15+ Years",
-      projectCount: `${goaDevMatches.length}+ Projects`,
-      established: "2008",
-      aboutUs: `${builderName} is a real estate developer with verified residential developments across North and South Goa.`,
-      description: `${builderName} delivers residences and holiday homes in Goa with verified Goa RERA registration and transparent specifications.`,
-      stats: [
-        { label: "Active Projects", value: `${goaDevMatches.length}+` },
-        { label: "Location", value: "Goa" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: goaDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: `${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Goa",
-          citySlug: "goa",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: goaDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2c. Synthesize developer profile dynamically from COIMBATORE_REGISTRY_PROJECTS
-  const coimbatoreDevMatches = COIMBATORE_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (coimbatoreDevMatches.length > 0) {
-    const builderName = coimbatoreDevMatches[0].builder;
-    const logo = coimbatoreDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = coimbatoreDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = coimbatoreDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: coimbatoreDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Coimbatore`,
-      experience: "15+ Years",
-      projectCount: `${coimbatoreDevMatches.length}+ Projects`,
-      established: "2008",
-      aboutUs: coimbatoreDevMatches[0].builderDescription || `${builderName} is a trusted real estate developer with verified residential developments across Coimbatore.`,
-      description: coimbatoreDevMatches[0].builderDescription || `${builderName} delivers verified residential communities across Coimbatore with TNRERA compliance and transparent specifications.`,
-      stats: [
-        { label: "Active Projects", value: `${coimbatoreDevMatches.length}+` },
-        { label: "Location", value: "Coimbatore" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: coimbatoreDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Coimbatore",
-          citySlug: "coimbatore",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: coimbatoreDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2d. Synthesize developer profile dynamically from NAGPUR_REGISTRY_PROJECTS
-  const nagpurDevMatches = NAGPUR_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (nagpurDevMatches.length > 0) {
-    const builderName = nagpurDevMatches[0].builder;
-    const logo = nagpurDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = nagpurDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = nagpurDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: nagpurDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Nagpur`,
-      experience: "15+ Years",
-      projectCount: `${nagpurDevMatches.length}+ Projects`,
-      established: "2008",
-      aboutUs: nagpurDevMatches[0].builderDescription || `${builderName} is a trusted real estate developer with verified residential developments across Nagpur.`,
-      description: nagpurDevMatches[0].builderDescription || `${builderName} delivers verified residential communities across Nagpur with MahaRERA compliance and transparent specifications.`,
-      stats: [
-        { label: "Active Projects", value: `${nagpurDevMatches.length}+` },
-        { label: "Location", value: "Nagpur" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: nagpurDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Nagpur",
-          citySlug: "nagpur",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: nagpurDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2e. Synthesize developer profile dynamically from THRISSUR_REGISTRY_PROJECTS
-  const thrissurDevMatches = THRISSUR_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (thrissurDevMatches.length > 0) {
-    const builderName = thrissurDevMatches[0].builder;
-    const logo = thrissurDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = thrissurDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = thrissurDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: thrissurDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Thrissur`,
-      experience: "15+ Years",
-      projectCount: `${thrissurDevMatches.length}+ Projects`,
-      established: "2008",
-      aboutUs: thrissurDevMatches[0].builderDescription || `${builderName} is a trusted real estate developer with verified residential developments across Thrissur.`,
-      description: thrissurDevMatches[0].builderDescription || `${builderName} delivers verified residential communities across Thrissur with K-RERA compliance and transparent specifications.`,
-      stats: [
-        { label: "Active Projects", value: `${thrissurDevMatches.length}+` },
-        { label: "Location", value: "Thrissur" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: thrissurDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Thrissur",
-          citySlug: "thrissur",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: thrissurDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2f. Synthesize developer profile dynamically from TRIVANDRUM_REGISTRY_PROJECTS
-  const trivandrumDevMatches = TRIVANDRUM_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (trivandrumDevMatches.length > 0) {
-    const builderName = trivandrumDevMatches[0].builder;
-    const logo = trivandrumDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = trivandrumDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const upcoming = trivandrumDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: trivandrumDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Trivandrum`,
-      experience: "15+ Years",
-      projectCount: `${trivandrumDevMatches.length}+ Projects`,
-      established: "2008",
-      aboutUs: trivandrumDevMatches[0].builderDescription || `${builderName} is a trusted real estate developer with verified residential developments across Trivandrum.`,
-      description: trivandrumDevMatches[0].builderDescription || `${builderName} delivers verified residential communities across Trivandrum with K-RERA compliance and transparent specifications.`,
-      stats: [
-        { label: "Active Projects", value: `${trivandrumDevMatches.length}+` },
-        { label: "Location", value: "Trivandrum" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: trivandrumDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Trivandrum",
-          citySlug: "trivandrum",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: trivandrumDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2g. Synthesize developer profile dynamically from CALICUT_REGISTRY_PROJECTS
-  const calicutDevMatches = CALICUT_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (calicutDevMatches.length > 0) {
-    const builderName = calicutDevMatches[0].builder;
-    const logo = calicutDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = calicutDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const upcoming = calicutDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: calicutDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Calicut`,
-      experience: "15+ Years",
-      projectCount: `${calicutDevMatches.length}+ Projects`,
-      established: "2008",
-      aboutUs: calicutDevMatches[0].builderDescription || `${builderName} is a trusted real estate developer with verified residential developments across Calicut.`,
-      description: calicutDevMatches[0].builderDescription || `${builderName} delivers verified residential communities across Calicut with K-RERA compliance and transparent specifications.`,
-      stats: [
-        { label: "Active Projects", value: `${calicutDevMatches.length}+` },
-        { label: "Location", value: "Calicut" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: calicutDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Calicut",
-          citySlug: "calicut",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: calicutDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2h. Synthesize developer profile dynamically from BANGALORE_REGISTRY_PROJECTS
-  const bangaloreDevMatches = BANGALORE_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (bangaloreDevMatches.length > 0) {
-    const builderName = bangaloreDevMatches[0].builder;
-    const logo = bangaloreDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = bangaloreDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-    const upcoming = bangaloreDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch" || p.status === "Pre-Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: bangaloreDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Bangalore`,
-      experience: "15+ Years",
-      projectCount: `${bangaloreDevMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: bangaloreDevMatches[0].builderDescription || `${builderName} is a trusted real estate developer with verified residential developments across Bangalore.`,
-      description: bangaloreDevMatches[0].builderDescription || `${builderName} delivers verified residential communities across Bangalore with K-RERA compliance and transparent specifications.`,
-      stats: [
-        { label: "Active Projects", value: `${bangaloreDevMatches.length}+` },
-        { label: "Location", value: "Bangalore" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: bangaloreDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Bangalore",
-          citySlug: "bangalore",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: bangaloreDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2i. Synthesize developer profile dynamically from NOIDA_REGISTRY_PROJECTS
-  const noidaDevMatches = NOIDA_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (noidaDevMatches.length > 0) {
-    const builderName = noidaDevMatches[0].builder;
-    const logo = noidaDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = noidaDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = noidaDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: noidaDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Noida & Greater Noida`,
-      experience: "15+ Years",
-      projectCount: `${noidaDevMatches.length}+ Projects`,
-      established: "2010",
-      aboutUs: noidaDevMatches[0].builderDescription || `${builderName} is a leading real estate developer with verified residential developments across Noida and Greater Noida.`,
-      description: noidaDevMatches[0].builderDescription || `${builderName} delivers high-grade residential and commercial communities across Noida with UP RERA compliance and modern architectural standards.`,
-      stats: [
-        { label: "Active Projects", value: `${noidaDevMatches.length}+` },
-        { label: "Location", value: "Noida NCR" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: noidaDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Noida",
-          citySlug: "noida",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: noidaDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2j. Synthesize developer profile dynamically from PUNE_REGISTRY_PROJECTS
-  const puneDevMatches = PUNE_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (puneDevMatches.length > 0) {
-    const builderName = puneDevMatches[0].builder;
-    const logo = puneDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = puneDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = puneDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: puneDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Developments Across Pune & PCMC`,
-      experience: "18+ Years",
-      projectCount: `${puneDevMatches.length}+ Projects`,
-      established: "2006",
-      aboutUs: puneDevMatches[0].builderDescription || `${builderName} is a premier real estate developer with verified residential landmarks across Pune and PCMC.`,
-      description: puneDevMatches[0].builderDescription || `${builderName} delivers high-grade residential and integrated township communities across Pune with MahaRERA compliance and sustainable design standards.`,
-      stats: [
-        { label: "Active Projects", value: `${puneDevMatches.length}+` },
-        { label: "Location", value: "Pune Metro" },
-        { label: "MahaRERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: puneDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Pune",
-          citySlug: "pune",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: puneDevMatches
-        }
-      ]
-    };
-  }
-
-  // 2b. Synthesize developer profile dynamically from CHENNAI_REGISTRY_PROJECTS
-  const chennaiDevMatches = CHENNAI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (chennaiDevMatches.length > 0) {
-    const builderName = chennaiDevMatches[0].builder;
-    const logo = chennaiDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = chennaiDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = chennaiDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: chennaiDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Communities Across Chennai`,
-      experience: "20+ Years",
-      projectCount: `${chennaiDevMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: chennaiDevMatches[0].builderDescription || `${builderName} is a leading real estate developer delivering quality homes across Chennai.`,
-      description: chennaiDevMatches[0].builderDescription || `${builderName} develops high-grade residential and commercial communities across Chennai with TNRERA compliance and modern architectural standards.`,
-      stats: [
-        { label: "Active Projects", value: `${chennaiDevMatches.length}+` },
-        { label: "Location", value: "Chennai, Tamil Nadu" },
-        { label: "TNRERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: chennaiDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Chennai",
-          citySlug: "chennai",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: chennaiDevMatches
-        }
-      ]
-    };
-  }
-
-  // Synthesize developer profile dynamically from GURUGRAM_REGISTRY_PROJECTS
-  const gurugramDevMatches = GURUGRAM_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (gurugramDevMatches.length > 0) {
-    const builderName = gurugramDevMatches[0].builder;
-    const logo = gurugramDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = gurugramDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = gurugramDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: gurugramDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Communities Across Gurugram`,
-      experience: "20+ Years",
-      projectCount: `${gurugramDevMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: gurugramDevMatches[0].builderDescription || `${builderName} is a leading real estate developer delivering quality homes across Gurugram.`,
-      description: gurugramDevMatches[0].builderDescription || `${builderName} develops high-grade residential and commercial communities across Gurugram with HARERA compliance and modern architectural standards.`,
-      stats: [
-        { label: "Active Projects", value: `${gurugramDevMatches.length}+` },
-        { label: "Location", value: "Gurugram, Haryana" },
-        { label: "HARERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: gurugramDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : (p.price.includes("₹") ? p.price : `₹${p.price}*`),
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Gurugram",
-          citySlug: "gurugram",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: gurugramDevMatches
-        }
-      ]
-    };
-  }
-
-  // Synthesize developer profile dynamically from KOLKATA_REGISTRY_PROJECTS
-  const kolkataDevMatches = KOLKATA_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (kolkataDevMatches.length > 0) {
-    const builderName = kolkataDevMatches[0].builder;
-    const logo = kolkataDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = kolkataDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = kolkataDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: kolkataDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Communities Across Kolkata`,
-      experience: "20+ Years",
-      projectCount: `${kolkataDevMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: kolkataDevMatches[0].builderDescription || `${builderName} is a leading real estate developer delivering quality homes across Kolkata.`,
-      description: kolkataDevMatches[0].builderDescription || `${builderName} develops high-grade residential and commercial communities across Kolkata with WBRERA compliance and modern architectural standards.`,
-      stats: [
-        { label: "Active Projects", value: `${kolkataDevMatches.length}+` },
-        { label: "Location", value: "Kolkata, West Bengal" },
-        { label: "WBRERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: kolkataDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : (p.price.includes("₹") ? p.price : `₹${p.price}*`),
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Kolkata",
-          citySlug: "kolkata",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: kolkataDevMatches
-        }
-      ]
-    };
-  }
-
-  // Synthesize developer profile dynamically from AHMEDABAD_REGISTRY_PROJECTS
-  const ahmedabadDevMatches = AHMEDABAD_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (ahmedabadDevMatches.length > 0) {
-    const builderName = ahmedabadDevMatches[0].builder;
-    const logo = ahmedabadDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = ahmedabadDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = ahmedabadDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: ahmedabadDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Communities Across Ahmedabad & GIFT City`,
-      experience: "20+ Years",
-      projectCount: `${ahmedabadDevMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: ahmedabadDevMatches[0].builderDescription || `${builderName} is a leading real estate developer delivering quality homes across Ahmedabad.`,
-      description: ahmedabadDevMatches[0].builderDescription || `${builderName} develops high-grade residential and commercial communities across Ahmedabad with GujRERA compliance and modern architectural standards.`,
-      stats: [
-        { label: "Active Projects", value: `${ahmedabadDevMatches.length}+` },
-        { label: "Location", value: "Ahmedabad, Gujarat" },
-        { label: "GujRERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: ahmedabadDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : (p.price.includes("₹") ? p.price : `₹${p.price}*`),
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Ahmedabad",
-          citySlug: "ahmedabad",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: ahmedabadDevMatches
-        }
-      ]
-    };
-  }
-
-  // Synthesize developer profile dynamically from KOCHI_REGISTRY_PROJECTS
-  const kochiDevMatches = KOCHI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (kochiDevMatches.length > 0) {
-    const builderName = kochiDevMatches[0].builder;
-    const logo = kochiDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = kochiDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = kochiDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: kochiDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Communities Across Kochi & Kerala`,
-      experience: "20+ Years",
-      projectCount: `${kochiDevMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: kochiDevMatches[0].builderDescription || `${builderName} is a leading real estate developer with verified residential developments across Kochi and Kerala.`,
-      description: kochiDevMatches[0].builderDescription || `${builderName} delivers high-grade residential and commercial communities across Kochi with K-RERA compliance and modern architectural standards.`,
-      stats: [
-        { label: "Active Projects", value: `${kochiDevMatches.length}+` },
-        { label: "Location", value: "Kochi, Kerala" },
-        { label: "K-RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: kochiDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : (p.price.includes("₹") ? p.price : `₹${p.price}*`),
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Kochi",
-          citySlug: "kochi",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: kochiDevMatches
-        }
-      ]
-    };
-  }
-
-  // Check in DUBAI_REGISTRY_PROJECTS
-  const dubaiMatches = DUBAI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (dubaiMatches.length > 0) {
-    const builderName = dubaiMatches[0].builder;
-    const logo =
-      dubaiMatches[0].builderLogo ||
-      "/images/placeholder-property.jpg";
-    const ongoing = dubaiMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = dubaiMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: dubaiMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Iconic Real Estate Developments Across Dubai & UAE`,
-      experience: "15+ Years",
-      projectCount: `${dubaiMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: `${builderName} is a prestigious developer with verified landmark developments across Dubai, Abu Dhabi, and the UAE.`,
-      description: `${builderName} has delivered iconic architectural residences in Dubai, featuring high rental yields, premier finishes, and world-class luxury amenities.`,
-      stats: [
-        { label: "Active Projects", value: `${dubaiMatches.length}+` },
-        { label: "Location", value: "Dubai & UAE" },
-        { label: "DLD Verified", value: "100%" },
-        { label: "Zero Tax", value: "Yes" }
-      ],
-      featuredProjects: dubaiMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: `AED ${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Dubai",
-          citySlug: "dubai",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: dubaiMatches
-        }
-      ]
-    };
-  }
-
-  // Synthesize developer profile dynamically from LUCKNOW_REGISTRY_PROJECTS
-  const lucknowDevMatches = LUCKNOW_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (lucknowDevMatches.length > 0) {
-    const builderName = lucknowDevMatches[0].builder;
-    const logo = lucknowDevMatches[0].builderLogo || "/images/logo/logo-emblem.png";
-    const ongoing = lucknowDevMatches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = lucknowDevMatches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: lucknowDevMatches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premier Residential Communities Across Lucknow & Uttar Pradesh`,
-      experience: "20+ Years",
-      projectCount: `${lucknowDevMatches.length}+ Projects`,
-      established: "2005",
-      aboutUs: lucknowDevMatches[0].builderDescription || `${builderName} is a leading real estate developer delivering quality homes across Lucknow.`,
-      description: lucknowDevMatches[0].builderDescription || `${builderName} develops high-grade residential communities across Lucknow with UP RERA compliance and modern architectural standards.`,
-      stats: [
-        { label: "Active Projects", value: `${lucknowDevMatches.length}+` },
-        { label: "Location", value: "Lucknow, Uttar Pradesh" },
-        { label: "UP RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: lucknowDevMatches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: p.price === "On Request" ? "On Request" : (p.price.includes("₹") ? p.price : `₹${p.price}*`),
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Lucknow",
-          citySlug: "lucknow",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: lucknowDevMatches
-        }
-      ]
-    };
-  }
-
-  // 3. Synthesize developer profile dynamically from MUMBAI_REGISTRY_PROJECTS
-  const matches = MUMBAI_REGISTRY_PROJECTS.filter((p) => {
-    if (p.developerSlug === normalized) return true;
-    if (!p.builder) return false;
-    const bNorm = p.builder.toLowerCase().replace(/[^a-z0-9]/g, "");
-    return bNorm === normSlug || bNorm.includes(normSlug) || normSlug.includes(bNorm);
-  });
-
-  if (matches.length > 0) {
-    const builderName = matches[0].builder;
-    const logo =
-      matches[0].builderLogo ||
-      "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80";
-    const ongoing = matches.filter(
-      (p) => p.status === "Under Construction" || p.status === "New Launch"
-    ).length;
-    const upcoming = matches.filter(
-      (p) => p.status === "Upcoming" || p.status === "New Launch"
-    ).length;
-
-    return {
-      id: normalized,
-      slug: matches[0].developerSlug || normalized,
-      name: builderName,
-      logo: logo,
-      tagline: `Premium Residential Developments Across Mumbai & MMR`,
-      experience: "20+ Years",
-      projectCount: `${matches.length}+ Projects`,
-      established: "2000",
-      aboutUs: `${builderName} is a premier real estate developer with verified developments across key micro-markets in the Mumbai Metropolitan Region.`,
-      description: `${builderName} has delivered iconic residential landmarks in Mumbai and MMR, known for quality construction, transparent MahaRERA compliance, and contemporary lifestyle amenities.`,
-      stats: [
-        { label: "Active Projects", value: `${matches.length}+` },
-        { label: "Location", value: "Mumbai & MMR" },
-        { label: "RERA Compliant", value: "100%" },
-        { label: "Brokerage", value: "0%" }
-      ],
-      featuredProjects: matches.slice(0, 3).map((p) => ({
-        title: p.name,
-        location: p.location,
-        price: `₹${p.price}*`,
-        image: p.images?.[0] || "/images/placeholder-property.jpg",
-        slug: p.slug
-      })),
-      cities: [
-        {
-          name: "Mumbai",
-          citySlug: "mumbai",
-          ongoingCount: ongoing,
-          upcomingCount: upcoming,
-          projects: matches
-        }
-      ]
+      cities: dynCities
     };
   }
 
@@ -2758,3 +1467,4 @@ export function getRelatedDevelopers(currentSlug, limit = 4) {
     .slice(0, limit)
     .map(enrichDeveloperWithProjects);
 }
+

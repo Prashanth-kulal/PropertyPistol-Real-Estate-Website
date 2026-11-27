@@ -147,12 +147,20 @@ export default function DevelopersDirectoryPage() {
                           src={dev.logo}
                           alt={dev.name}
                           className="w-full h-full object-contain"
+                          onError={(e) => {
+                            e.target.style.display = "none";
+                            if (e.target.nextSibling) {
+                              e.target.nextSibling.style.display = "flex";
+                            }
+                          }}
                         />
-                      ) : (
-                        <div className="w-full h-full rounded-lg bg-[#FBF1DF] text-[#AE7419] font-bold text-lg flex items-center justify-center">
-                          {dev.name.charAt(0)}
-                        </div>
-                      )}
+                      ) : null}
+                      <div
+                        className="w-full h-full rounded-lg bg-[#FBF1DF] text-[#AE7419] font-bold text-lg flex items-center justify-center"
+                        style={{ display: dev.logo ? "none" : "flex" }}
+                      >
+                        {dev.name.charAt(0)}
+                      </div>
                     </div>
 
                     <div className="min-w-0 flex-1">

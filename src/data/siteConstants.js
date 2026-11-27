@@ -15,18 +15,18 @@ export const SEARCH_SHORTCUTS = [
 ];
 
 export const DEVELOPERS = [
-  { id: "godrej", slug: "godrej-properties", name: "Godrej Properties", experience: "34 Years", projects: "140+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/007/medium/godrej.jpg?1578047383" },
-  { id: "lnt", slug: "lt-realty", name: "L&T Realty", experience: "22 Years", projects: "85+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/014/medium/lnt.jpg?1578047360" },
-  { id: "lodha", slug: "lodha-group", name: "Lodha Group", experience: "44 Years", projects: "210+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/006/medium/lodha_group_1.png?1707830644" },
-  { id: "prestige", slug: "prestige-group", name: "Prestige Group", experience: "36 Years", projects: "250+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/001/443/original/prestige.jpg?1578047506" },
-  { id: "tata", slug: "tata-housing", name: "Tata Housing", experience: "38 Years", projects: "95+ Projects", logo: "https://images.unsplash.com/photo-1541888946425-d0fbb186f5f7?auto=format&fit=crop&w=120&h=120&q=80" },
-  { id: "hiranandani", slug: "hiranandani-group", name: "House of Hiranandani", experience: "40 Years", projects: "90+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/013/medium/Hiranandani1.jpg?1707727954" },
-  { id: "shapoorji", slug: "shapoorji-pallonji", name: "Shapoorji Pallonji", experience: "158 Years", projects: "120+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/008/medium/Shapoorji-Pallonji-Logo.jpg?1707728753" },
-  { id: "sobha", slug: "sobha-limited", name: "Sobha Limited", experience: "29 Years", projects: "160+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/002/242/medium/logo.jpg?1635151726" },
-  { id: "brigade", slug: "brigade-group", name: "Brigade Group", experience: "37 Years", projects: "180+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/002/302/medium/bg-logo-hz.png?1636353513" },
-  { id: "runwal", slug: "runwal-group", name: "Runwal Group", experience: "46 Years", projects: "65+ Projects", logo: "https://s3.ap-south-1.amazonaws.com/website-prod-public/builders/logos/000/000/024/medium/runwal.jpg?1543387303" },
-  { id: "dlf", slug: "dlf-limited", name: "DLF Limited", experience: "75 Years", projects: "300+ Projects", logo: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=120&h=120&q=80" },
-  { id: "oberoi", slug: "oberoi-realty", name: "Oberoi Realty", experience: "31 Years", projects: "70+ Projects", logo: "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=120&h=120&q=80" }
+  { id: "godrej", slug: "godrej-properties", name: "Godrej Properties", experience: "34 Years", projects: "140+ Projects", logo: "/images/developers/godrej-properties.jpg" },
+  { id: "lnt", slug: "lt-realty", name: "L&T Realty", experience: "22 Years", projects: "85+ Projects", logo: "/images/developers/lt-realty.jpg" },
+  { id: "lodha", slug: "lodha-group", name: "Lodha Group", experience: "44 Years", projects: "210+ Projects", logo: "/images/developers/lodha-group.png" },
+  { id: "prestige", slug: "prestige-group", name: "Prestige Group", experience: "36 Years", projects: "250+ Projects", logo: "/images/developers/prestige-group.jpg" },
+  { id: "tata", slug: "tata-housing", name: "Tata Housing", experience: "38 Years", projects: "95+ Projects", logo: "/images/developers/tata-housing.png" },
+  { id: "hiranandani", slug: "hiranandani-group", name: "House of Hiranandani", experience: "40 Years", projects: "90+ Projects", logo: "/images/developers/hiranandani-group.jpg" },
+  { id: "shapoorji", slug: "shapoorji-pallonji", name: "Shapoorji Pallonji", experience: "158 Years", projects: "120+ Projects", logo: "/images/developers/shapoorji-pallonji.jpg" },
+  { id: "sobha", slug: "sobha-limited", name: "Sobha Limited", experience: "29 Years", projects: "160+ Projects", logo: "/images/developers/sobha-limited.jpg" },
+  { id: "brigade", slug: "brigade-group", name: "Brigade Group", experience: "37 Years", projects: "180+ Projects", logo: "/images/developers/brigade-group.png" },
+  { id: "runwal", slug: "runwal-group", name: "Runwal Group", experience: "46 Years", projects: "65+ Projects", logo: "/images/developers/runwal-group.jpg" },
+  { id: "dlf", slug: "dlf-limited", name: "DLF Limited", experience: "75 Years", projects: "300+ Projects", logo: "/images/developers/dlf.svg" },
+  { id: "oberoi", slug: "oberoi-realty", name: "Oberoi Realty", experience: "31 Years", projects: "70+ Projects", logo: "/images/developers/oberoi-realty.jpg" }
 ];
 
 export const SHOTS_TOOLS = [
