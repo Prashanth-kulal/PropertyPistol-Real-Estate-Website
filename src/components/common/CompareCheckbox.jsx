@@ -48,7 +48,7 @@ export default function CompareCheckbox({
       role="checkbox"
       className={`relative inline-flex items-center justify-center transition-all cursor-pointer shadow-xs ${sizeClasses} ${
         checked
-          ? "bg-[#EA580C] border-2 border-[#EA580C] text-white shadow-md scale-100"
+          ? "bg-[#D29324] border-2 border-[#D29324] text-white shadow-md scale-100"
           : "bg-black/35 hover:bg-black/55 border-2 border-white/90 text-transparent hover:border-white backdrop-blur-[2px]"
       } ${isAnimating ? "scale-90" : "active:scale-90"} ${className}`}
     >

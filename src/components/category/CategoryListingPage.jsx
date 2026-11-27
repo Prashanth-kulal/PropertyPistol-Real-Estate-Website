@@ -1260,15 +1260,31 @@ export default function CategoryListingPage({
                     <Bookmark className="w-3.5 h-3.5 text-[#D29324]" />
                     <span>Saved Properties</span>
                   </div>
-                  <span className="text-[10px] font-bold text-[#A87518] bg-[#EFE0C3] px-2 py-0.5 rounded-full">
+                  <Link
+                    href="/saved-properties"
+                    className="text-[10px] font-bold text-[#A87518] bg-[#EFE0C3] hover:bg-[#E5D4B7] px-2 py-0.5 rounded-full transition-colors cursor-pointer"
+                  >
                     {savedCount > 0 ? `${savedCount} Saved` : "0 Saved"}
-                  </span>
+                  </Link>
                 </div>
-                <p className="text-[11px] text-[#64748B] leading-snug">
-                  You don&apos;t have any saved properties or projects, click on{" "}
-                  <Heart className="w-3 h-3 inline-block text-rose-500 fill-current" />{" "}
-                  to save
-                </p>
+                {savedCount === 0 ? (
+                  <p className="text-[11px] text-[#64748B] leading-snug">
+                    You don&apos;t have any saved properties or projects, click on{" "}
+                    <Heart className="w-3 h-3 inline-block text-rose-500 fill-current" />{" "}
+                    to save
+                  </p>
+                ) : (
+                  <p className="text-[11px] text-[#64748B] leading-snug">
+                    <Link
+                      href="/saved-properties"
+                      className="hover:text-[#9A6817] hover:underline transition-colors block"
+                    >
+                      {savedCount === 1
+                        ? "You have 1 saved property."
+                        : `You have ${savedCount} saved properties.`}
+                    </Link>
+                  </p>
+                )}
               </div>
 
               {/* Active Filters Section */}
