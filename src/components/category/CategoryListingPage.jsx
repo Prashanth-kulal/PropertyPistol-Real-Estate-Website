@@ -60,6 +60,40 @@ import {
   warmUpSearchIndex,
 } from "@/data/searchIndex";
 
+// Robust locality matching helper handling spacing, hyphens, and transliterations
+export function matchLocality(projectLocality, projectLocation, targetLocality) {
+  if (!targetLocality) return true;
+  const pStr = `${projectLocality || ""} ${projectLocation || ""}`.toLowerCase().trim();
+  const tStr = targetLocality.toLowerCase().trim();
+
+  // 1. Direct substring check
+  if (pStr.includes(tStr)) return true;
+
+  // 2. Compact check (stripping spaces, hyphens, punctuation)
+  const pCompact = pStr.replace(/[^a-z0-9]/g, "");
+  const tCompact = tStr.replace(/[^a-z0-9]/g, "");
+  if (pCompact.includes(tCompact) || (tCompact.length >= 4 && tCompact.includes(pCompact))) return true;
+
+  // 3. Known phonetic & transliteration aliases (e.g. Hinjewadi / Hinjawadi, Whitefield / White Field)
+  const variants = [tStr];
+  if (tStr.includes("hinjewadi")) variants.push("hinjawadi");
+  if (tStr.includes("hinjawadi")) variants.push("hinjewadi");
+  if (tStr.includes("whitefield")) variants.push("white field");
+  if (tStr.includes("white field")) variants.push("whitefield");
+  if (tStr.includes("kanakapura")) variants.push("kanakpura");
+  if (tStr.includes("kanakpura")) variants.push("kanakapura");
+  if (tStr.includes("electronic city")) variants.push("electronics city");
+  if (tStr.includes("electronics city")) variants.push("electronic city");
+  if (tStr.includes("indiranagar")) variants.push("indira nagar");
+  if (tStr.includes("indira nagar")) variants.push("indiranagar");
+  if (tStr.includes("koregaon park")) variants.push("koregaon");
+
+  return variants.some((v) => {
+    const vComp = v.replace(/[^a-z0-9]/g, "");
+    return pStr.includes(v) || (vComp.length >= 4 && pCompact.includes(vComp));
+  });
+}
+
 // Helper for dynamic numbered pagination with ellipses
 function getPageNumbers(current, total) {
   if (total <= 7) {
@@ -160,7 +194,15 @@ export default function CategoryListingPage({
   // View Mode: Grid (2 cards per row) vs List (1 wide card per row)
   const [viewMode, setViewMode] = useState("grid");
 
+  // Locality extracted from category slug (e.g. projects-in-bavdhan)
+  const categoryLocality =
+    categoryConfig?.localityName ||
+    (typeof categoryConfig?.localityFilter === "string" ? categoryConfig.localityFilter : "");
+
   // Search & Filters State
+  const [activeLocality, setActiveLocality] = useState(
+    () => searchParams?.get("locality") || categoryLocality || ""
+  );
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedBhk, setSelectedBhk] = useState("all");
   const [selectedBudget, setSelectedBudget] = useState("all");
@@ -168,6 +210,30 @@ export default function CategoryListingPage({
   const [selectedPossession, setSelectedPossession] = useState("all");
   const [sortBy, setSortBy] = useState("relevance");
   const [showMobileFilterDrawer, setShowMobileFilterDrawer] = useState(false);
+
+  // Remove locality filter preserving other active filters and city
+  const handleRemoveLocality = (e) => {
+    if (e && e.stopPropagation) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+    setActiveLocality("");
+    const params = new URLSearchParams(searchParams ? searchParams.toString() : "");
+    params.delete("locality");
+
+    const isLocalitySlug =
+      categorySlug &&
+      (categorySlug.startsWith("projects-in-") ||
+        categorySlug.startsWith("real-estate-projects-in-") ||
+        categorySlug.includes("-in-"));
+    const targetSlug = isLocalitySlug ? "projects" : categorySlug || "projects";
+    const qs = params.toString();
+    const nextUrl = qs
+      ? `/${matchedCity.id}/buy/${targetSlug}?${qs}`
+      : `/${matchedCity.id}/buy/${targetSlug}`;
+
+    window.location.href = nextUrl;
+  };
 
   // Autocomplete Suggestions State for Sub-Search Bar
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -212,10 +278,16 @@ export default function CategoryListingPage({
       else if (bClean.startsWith("4")) setSelectedBhk("4 BHK");
     }
 
-    // 2. Locality Filter from URL: ?locality=Baner
+    // 2. Locality Filter from URL: ?locality=Baner or from categorySlug route (projects-in-bavdhan)
     const rawLocality = searchParams.get("locality");
     if (rawLocality) {
-      setSearchQuery(rawLocality);
+      setActiveLocality(rawLocality);
+      setSearchQuery("");
+    } else if (categoryLocality) {
+      setActiveLocality(categoryLocality);
+      setSearchQuery("");
+    } else {
+      setActiveLocality("");
     }
 
     // 3. Developer Filter from URL: ?developer=Godrej
@@ -248,7 +320,7 @@ export default function CategoryListingPage({
     if (rawBudget) {
       setSelectedBudget(rawBudget);
     }
-  }, [searchParams]);
+  }, [searchParams, categorySlug, categoryLocality]);
 
   // Suggestions for Sub-Search Bar
   const suggestions = useMemo(() => {
@@ -273,9 +345,12 @@ export default function CategoryListingPage({
         router.push(`/${item.city}?bhk=${item.bhk}`);
       }
     } else if (item.type === "locality") {
-      setSearchQuery(item.title);
+      setActiveLocality(item.title);
+      setSearchQuery("");
       if (item.city && item.city !== matchedCity.id) {
         router.push(`/${item.city}?locality=${encodeURIComponent(item.title)}`);
+      } else {
+        router.push(`/${matchedCity.id}?locality=${encodeURIComponent(item.title)}`);
       }
     } else if (item.type === "developer") {
       if (item.destination && item.destination.startsWith("/developers/")) {
@@ -486,9 +561,11 @@ export default function CategoryListingPage({
     setSelectedBudget("all");
     setSelectedAmenity("all");
     setSelectedPossession("all");
+    setActiveLocality("");
     setSearchQuery("");
     setSortBy("relevance");
     setCurrentPage(1);
+    handleRemoveLocality();
   };
 
   // Automatically reset to page 1 whenever any filter, search or sort changes
@@ -499,6 +576,7 @@ export default function CategoryListingPage({
     selectedBudget,
     selectedAmenity,
     selectedPossession,
+    activeLocality,
     searchQuery,
     sortBy,
     activeQuickFilter,
@@ -510,21 +588,63 @@ export default function CategoryListingPage({
   const filteredProperties = useMemo(() => {
     let list = [...rawProperties];
 
+    // Locality Filter (from activeLocality state)
+    if (activeLocality && activeLocality.trim()) {
+      list = list.filter((p) =>
+        matchLocality(p.locality, p.location, activeLocality)
+      );
+    }
+
     // Category preset filters
     if (categoryConfig.developerFilter) {
-      list = list.filter((p) =>
-        categoryConfig.developerFilter((p.builder || "").toLowerCase())
-      );
+      const devFn =
+        typeof categoryConfig.developerFilter === "function"
+          ? categoryConfig.developerFilter
+          : (b) => (b || "").toLowerCase().includes(String(categoryConfig.developerFilter).toLowerCase());
+      list = list.filter((p) => devFn((p.builder || "").toLowerCase()));
     }
     if (categoryConfig.regionFilter) {
-      list = list.filter((p) =>
-        categoryConfig.regionFilter((p.location || "").toLowerCase())
-      );
+      const regFn =
+        typeof categoryConfig.regionFilter === "function"
+          ? categoryConfig.regionFilter
+          : (loc) => (loc || "").toLowerCase().includes(String(categoryConfig.regionFilter).toLowerCase());
+      list = list.filter((p) => regFn((p.location || "").toLowerCase()));
     }
-    if (categoryConfig.localityFilter) {
-      list = list.filter((p) =>
-        categoryConfig.localityFilter((p.locality || p.location || "").toLowerCase())
-      );
+
+    // Featured Projects filter (from categorySlug featured-projects or ?filter=featured)
+    const isFeaturedCategory =
+      categoryConfig?.id === "featured-projects" ||
+      searchParams?.get("filter") === "featured";
+    if (isFeaturedCategory) {
+      const gradeABuilders = [
+        "godrej",
+        "l&t",
+        "lodha",
+        "prestige",
+        "tata",
+        "hiranandani",
+        "shapoorji",
+        "sobha",
+        "brigade",
+        "runwal",
+        "dlf",
+        "oberoi",
+        "kolte",
+        "vtp",
+        "vilas javdekar",
+        "puravankara",
+        "kalpataru",
+      ];
+      const featuredList = list.filter((p) => {
+        if (p.featured || p.exclusive || p.isFeatured || p.tag === "Featured") return true;
+        const b = (p.builder || p.developer || "").toLowerCase();
+        return gradeABuilders.some((g) => b.includes(g));
+      });
+      if (featuredList.length > 0) {
+        list = featuredList;
+      } else {
+        list = list.slice(0, 16);
+      }
     }
 
     // Quick filter chips
@@ -696,6 +816,7 @@ export default function CategoryListingPage({
     selectedBudget,
     selectedAmenity,
     selectedPossession,
+    activeLocality,
     searchQuery,
     sortBy,
   ]);
@@ -770,9 +891,31 @@ export default function CategoryListingPage({
             <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
           </button>
 
-          {/* Search Input */}
-          <div ref={searchContainerRef} className="relative flex-1 max-w-xl">
-            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 z-10" />
+          {/* Search Input Container with Removable Locality Chip */}
+          <div
+            ref={searchContainerRef}
+            className="relative flex-1 max-w-xl flex items-center gap-2 px-3 py-1.5 rounded-xl border border-gray-200 bg-white focus-within:border-[#D29324] shadow-2xs transition-colors"
+          >
+            <Search className="w-4 h-4 text-gray-400 shrink-0" />
+
+            {/* Removable Locality Search Chip matching Screenshot 2 */}
+            {activeLocality && (
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-[#EA580C] bg-[#FFF7ED] text-[#101828] text-xs font-semibold shrink-0 shadow-2xs animate-in fade-in duration-200">
+                <span className="max-w-[110px] sm:max-w-[160px] truncate" title={activeLocality}>
+                  {activeLocality}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleRemoveLocality}
+                  className="w-3.5 h-3.5 rounded-full bg-[#FFEDD5] hover:bg-[#FED7AA] text-[#EA580C] flex items-center justify-center transition-colors cursor-pointer"
+                  title="Remove locality filter"
+                  aria-label="Remove locality filter"
+                >
+                  <X className="w-2.5 h-2.5" />
+                </button>
+              </div>
+            )}
+
             <input
               type="text"
               value={searchQuery}
@@ -786,7 +929,7 @@ export default function CategoryListingPage({
               }}
               onKeyDown={handleSubSearchKeyDown}
               placeholder="Enter Locality, Property or Developer"
-              className="w-full pl-10 pr-8 py-2 rounded-xl border border-gray-200 bg-white text-xs text-[#101828] placeholder-gray-400 focus:outline-hidden focus:border-[#D29324] transition-colors shadow-2xs"
+              className="flex-1 min-w-[120px] bg-transparent text-xs text-[#101828] placeholder-gray-400 focus:outline-hidden py-1"
             />
             {searchQuery && (
               <button
@@ -795,7 +938,7 @@ export default function CategoryListingPage({
                   setSearchQuery("");
                   setShowSuggestions(false);
                 }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-sm cursor-pointer z-10"
+                className="text-gray-400 hover:text-gray-600 text-sm cursor-pointer shrink-0"
               >
                 &times;
               </button>
@@ -917,23 +1060,26 @@ export default function CategoryListingPage({
         <CityListingBanner
           city={cityData || matchedCity}
           categoryConfig={categoryConfig}
+          locality={activeLocality}
         />
 
         {/* Results Toolbar: Dynamic Project Count + Quick Filters + View Mode & Sort Dropdown */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 pt-1 pb-1">
           {/* Mobile/Tablet Row 1 & Desktop Left Wrapper: Result Count */}
           <div className="flex items-center justify-between gap-3 w-full lg:w-auto">
-            <div className="text-xs sm:text-sm font-semibold text-[#64748B] shrink-0">
-              Showing{" "}
-              <span className="font-bold text-[#101828]">
-                {filteredProperties.length > 0 ? startIndex + 1 : 0}–
-                {Math.min(startIndex + PAGE_SIZE, filteredProperties.length)}
-              </span>{" "}
-              of{" "}
-              <span className="font-bold text-[#101828]">
-                {filteredProperties.length}
-              </span>{" "}
-              properties
+            <div className="text-xs sm:text-sm font-semibold text-[#64748B] shrink-0 flex items-center flex-wrap gap-2">
+              <span>
+                Showing{" "}
+                <span className="font-bold text-[#101828]">
+                  {filteredProperties.length > 0 ? startIndex + 1 : 0}–
+                  {Math.min(startIndex + PAGE_SIZE, filteredProperties.length)}
+                </span>{" "}
+                of{" "}
+                <span className="font-bold text-[#101828]">
+                  {filteredProperties.length}
+                </span>{" "}
+                properties{activeLocality ? ` in ${activeLocality}` : ""}
+              </span>
             </div>
 
             {/* View Mode & Sort Controls on Mobile (< lg) */}

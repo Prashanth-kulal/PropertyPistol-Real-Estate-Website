@@ -6,6 +6,7 @@ import Link from "next/link";
 export default function CityListingBanner({
   city,
   categoryConfig,
+  locality = "",
 }) {
   const cityName = city?.name || "Mumbai";
   const cityId = city?.id || "mumbai";
@@ -118,22 +119,46 @@ export default function CityListingBanner({
               {cityName}
             </Link>
             <span className="text-white/40">/</span>
-            <span className="text-white/95 font-semibold">
-              Real Estate {cityName}
-            </span>
+            {locality ? (
+              <>
+                <Link
+                  href={`/${cityId}`}
+                  className="hover:text-[#FFE4A0] transition-colors"
+                >
+                  Real Estate {cityName}
+                </Link>
+                <span className="text-white/40">/</span>
+                <span className="text-white/95 font-semibold">
+                  {locality}
+                </span>
+              </>
+            ) : (
+              <span className="text-white/95 font-semibold">
+                Real Estate {cityName}
+              </span>
+            )}
           </nav>
 
-          {/* Dynamic Heading with Highlighted City Name */}
+          {/* Dynamic Heading with Highlighted City / Locality Name */}
           <h1 className="text-base sm:text-lg md:text-[20px] font-black tracking-tight text-white leading-tight">
-            Real Estate {cityName} — Property to buy in{" "}
-            <span className="text-[#D29324] font-black">{cityName}</span>
+            {locality ? (
+              <>
+                Real Estate in {locality}, {cityName} — Property to buy in{" "}
+                <span className="text-[#D29324] font-black">{locality}</span>
+              </>
+            ) : (
+              <>
+                Real Estate {cityName} — Property to buy in{" "}
+                <span className="text-[#D29324] font-black">{cityName}</span>
+              </>
+            )}
           </h1>
 
-          {/* City Description */}
+          {/* City / Locality Description */}
           <p className="text-[11px] sm:text-[11.5px] text-white/80 leading-snug font-normal line-clamp-1 sm:line-clamp-2 max-w-xl">
-            Choose from our comprehensive list of luxury residential properties
-            available for sale. Have an enriching home buying experience with
-            PropertyPistol!
+            {locality
+              ? `Discover handpicked, verified luxury residential properties and modern apartments for sale in ${locality}, ${cityName}. Zero brokerage guaranteed!`
+              : `Choose from our comprehensive list of luxury residential properties available for sale. Have an enriching home buying experience with PropertyPistol!`}
           </p>
         </div>
       </div>

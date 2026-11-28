@@ -35,6 +35,34 @@ export const CATEGORIES_CONFIG = {
       }
     ]
   },
+  "featured-projects": {
+    id: "featured-projects",
+    slugKey: "featured-projects",
+    getCitySlug: (city) => `featured-projects`,
+    label: "Featured Projects",
+    titleTemplate: (city) => `Featured Real Estate Projects in ${city} – AuraLiving`,
+    h1Template: (city) => `Featured Projects in ${city} — Top Gated Residential Communities`,
+    metaDesc: (city) => `Explore verified featured residential properties, luxury towers and top-rated gated communities in ${city} with direct builder pricing.`,
+    breadcrumbLabel: (city) => `Featured Projects in ${city}`,
+    statusFilterDefault: "all",
+    pills: [
+      { id: "all", label: "All Featured" },
+      { id: "new-projects", label: "New Launches" },
+      { id: "ready-to-move", label: "Ready to Move" },
+      { id: "under-construction", label: "Under Construction" }
+    ],
+    overviewTitle: (city) => `Overview of Featured Projects in ${city}`,
+    overviewContent: (city) => [
+      `Discover top-rated featured residential developments and luxury gated towers in ${city} selected for premier construction quality, architectural distinction, and high livability benchmarks.`,
+      `Every featured project complies strictly with state RERA certifications and offers authentic direct developer pricing.`
+    ],
+    faqs: (city) => [
+      {
+        q: `What makes a project 'Featured' in ${city}?`,
+        a: `Featured developments are handpicked for superior developer track records, prime location connectivity, luxury lifestyle amenities, and strong capital appreciation potential.`
+      }
+    ]
+  },
   "new-projects": {
     id: "new-projects",
     slugKey: "new-projects",
@@ -231,6 +259,11 @@ export function resolveCategory(rawSlug) {
   if (!rawSlug) return CATEGORIES_CONFIG["new-projects"];
   const s = rawSlug.toLowerCase();
 
+  // Check for featured projects category
+  if (s === "featured-projects" || s === "featured" || s.startsWith("featured-projects-in-")) {
+    return CATEGORIES_CONFIG["featured-projects"];
+  }
+
   // 1. Check for specific developer slug (e.g. projects-by-godrej-properties)
   if (s.includes("projects-by-")) {
     const devSlug = s.replace(/^.*projects-by-/, "");
@@ -242,7 +275,8 @@ export function resolveCategory(rawSlug) {
     return {
       id: `developer-${devSlug}`,
       slugKey: rawSlug,
-      developerFilter: devName,
+      developerFilter: (b) => (b || "").toLowerCase().includes(devName.toLowerCase()),
+      developerName: devName,
       getCitySlug: (city) => `projects-by-${devSlug}`,
       label: `${devName} Projects`,
       titleTemplate: (city) => `Projects by ${devName} in ${city} – AuraLiving`,
@@ -293,7 +327,8 @@ export function resolveCategory(rawSlug) {
     return {
       id: `region-${regSlug}`,
       slugKey: rawSlug,
-      regionFilter: regName,
+      regionFilter: (loc) => (loc || "").toLowerCase().includes(regName.toLowerCase()),
+      regionName: regName,
       getCitySlug: (city) => `flats-in-region-${regSlug}`,
       label: `Flats in ${regName}`,
       titleTemplate: (city) => `Flats for Sale in ${regName}, ${city} – PropertyPistol`,
@@ -345,7 +380,8 @@ export function resolveCategory(rawSlug) {
     return {
       id: `locality-${locSlug}`,
       slugKey: rawSlug,
-      localityFilter: locName,
+      localityFilter: (loc) => (loc || "").toLowerCase().includes(locName.toLowerCase()),
+      localityName: locName,
       getCitySlug: (city) => `real-estate-projects-in-${locSlug}`,
       label: `${locName} Projects`,
       titleTemplate: (city) => `Real Estate Projects in ${locName}, ${city} – AuraLiving`,
