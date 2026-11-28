@@ -15,9 +15,12 @@ function createApp() {
 
   app.use(helmet());
   app.use(cors({
-    origin(origin, cb) { // allow same-origin tools (curl, server-to-server) and whitelisted frontends
-      if (!origin || env.corsOrigins.includes(origin)) return cb(null, true);
-      cb(null, false);
+    origin(origin, cb) {
+      if (!origin) return cb(null, true);
+      const isAllowed = env.corsOrigins.includes(origin) ||
+        (!env.isProd && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin));
+      if (isAllowed) return cb(null, true);
+      cb(new Error(`Not allowed by CORS: ${origin}`));
     },
     credentials: true // needed for the httpOnly refresh-token cookie
   }));

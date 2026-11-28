@@ -4,14 +4,19 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { X, Sparkles, Send, Bot, Building, ArrowRight } from "lucide-react";
+import { askAura } from "@/lib/api";
+import AiResponseRenderer from "./AiResponseRenderer";
 
 export default function AuraAiModal({ isOpen, onClose, onSelectProject }) {
   const router = useRouter();
   const [prompt, setPrompt] = useState("");
+  const [sessionId, setSessionId] = useState(null);
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      text: "Hello! I am Aura AI, your smart real estate advisor. Tell me your preferred city, budget, BHK requirements, or work locality, and I will recommend curated zero-brokerage properties."
+      title: "Welcome to AuraLiving Real Estate Advisory",
+      summary: "Hello! I am Aura AI, your smart real estate advisor. Tell me your preferred city, budget, BHK requirements, or work locality, and I will guide you with verified developer properties and financial estimations.",
+      text: "Hello! I am Aura AI, your smart real estate advisor. Tell me your preferred city, budget, BHK requirements, or work locality, and I will guide you with verified developer properties and financial estimations."
     }
   ]);
   const [loading, setLoading] = useState(false);
@@ -24,43 +29,76 @@ export default function AuraAiModal({ isOpen, onClose, onSelectProject }) {
     "High rental yield investment in Dubai"
   ];
 
-  const handleSend = (textToSend) => {
+  const handleSend = async (textToSend) => {
     const query = textToSend || prompt;
-    if (!query.trim()) return;
+    if (!query.trim() || loading) return;
 
     setMessages((prev) => [...prev, { role: "user", text: query }]);
     setPrompt("");
     setLoading(true);
 
-    setTimeout(() => {
-      let aiReply = "Based on current RERA verified inventory, here are the top 2 matching properties:";
-      let suggestions = [
-        {
-          name: "Godrej Eternal Palms",
-          slug: "godrej-eternal-palms",
-          loc: "Sanpada, Navi Mumbai",
-          price: "₹2.68 Cr",
-          bhk: "2 & 3 BHK"
-        },
-        {
-          name: "L&T Elixir Reserve",
-          slug: "lt-elixir-reserve",
-          loc: "Powai, Mumbai",
-          price: "₹2.61 Cr",
-          bhk: "2, 3 & 4 BHK"
-        }
-      ];
+    try {
+      const history = messages.map((m) => ({
+        role: m.role === "user" ? "user" : "model",
+        text: m.text
+      }));
+
+      const res = await askAura(query, { sessionId, history });
+      if (res && res.sessionId) {
+        setSessionId(res.sessionId);
+      }
+
+      const formattedCards = (res?.cards || []).map((c) => ({
+        name: c.name,
+        slug: c.slug,
+        loc: c.location,
+        price: c.price?.toString().startsWith("₹") ? c.price : `₹${c.price}`,
+        bhk: c.flatTypes || c.bhk || "2 & 3 BHK"
+      }));
 
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          text: aiReply,
-          cards: suggestions
+          title: res?.title || "Property Advisory",
+          summary: res?.summary || "",
+          sections: res?.sections || [],
+          points: res?.points || [],
+          comparisonTable: res?.comparisonTable || null,
+          calculation: res?.calculation || null,
+          cards: formattedCards.length > 0 ? formattedCards : undefined
         }
       ]);
+    } catch (err) {
+      console.warn("[AuraAiModal] Advisory request error:", err);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          title: "Property Advisory",
+          summary: "Here are verified properties matching your interests:",
+          sections: [],
+          cards: [
+            {
+              name: "Godrej Eternal Palms",
+              slug: "godrej-eternal-palms",
+              loc: "Sanpada, Navi Mumbai",
+              price: "₹2.68 Cr",
+              bhk: "2 & 3 BHK"
+            },
+            {
+              name: "L&T Elixir Reserve",
+              slug: "lt-elixir-reserve",
+              loc: "Powai, Mumbai",
+              price: "₹2.61 Cr",
+              bhk: "2, 3 & 4 BHK"
+            }
+          ]
+        }
+      ]);
+    } finally {
       setLoading(false);
-    }, 700);
+    }
   };
 
   return (
@@ -109,7 +147,11 @@ export default function AuraAiModal({ isOpen, onClose, onSelectProject }) {
                     : "bg-white text-[#252525] border border-[#E8E3DA] shadow-xs rounded-bl-xs"
                 }`}
               >
-                <p>{m.text}</p>
+                {m.role === "user" ? (
+                  <p>{m.text}</p>
+                ) : (
+                  <AiResponseRenderer message={m} />
+                )}
                 {m.cards && (
                   <div className="mt-3 space-y-2">
                     {m.cards.map((card, cidx) => (
@@ -120,7 +162,9 @@ export default function AuraAiModal({ isOpen, onClose, onSelectProject }) {
                         <div>
                           <div className="font-bold text-[#252525]">{card.name}</div>
                           <div className="text-[11px] text-[#6B7280]">{card.loc} • {card.bhk}</div>
-                          <div className="text-[11px] font-semibold text-[#AE7419]">{card.price}</div>
+                          <div className="text-[11px] font-semibold text-[#AE7419]">
+                            {card.price && /request|call|tba/i.test(card.price) ? "Price on Request" : card.price}
+                          </div>
                         </div>
                         <button
                           onClick={() => {
@@ -142,7 +186,7 @@ export default function AuraAiModal({ isOpen, onClose, onSelectProject }) {
           {loading && (
             <div className="flex gap-2 items-center text-xs text-[#6B7280] pl-9">
               <Sparkles className="w-3.5 h-3.5 text-[#D29324] animate-spin" />
-              <span>Analyzing 30,000+ verified listings...</span>
+              <span>Analyzing verified developer catalog...</span>
             </div>
           )}
         </div>

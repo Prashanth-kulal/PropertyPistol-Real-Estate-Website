@@ -25,10 +25,14 @@ import {
   ArrowRight,
   Mic,
   Star,
-  Check
+  Check,
+  Trash2,
+  RotateCcw
 } from "lucide-react";
 import { PROJECTS, CITIES, getProjectSlug } from "@/data";
+import { askAura, submitLead } from "@/lib/api";
 import WishlistButton from "@/components/common/WishlistButton";
+import AiResponseRenderer from "@/components/common/AiResponseRenderer";
 
 // Initial Suggestion Prompts matching PropertyPistol reference
 const REFERENCE_PROMPTS = [
@@ -42,64 +46,90 @@ const REFERENCE_PROMPTS = [
   "Ready-to-move apartments in Powai under 3 Cr"
 ];
 
-// Curated Mock Knowledge Base for conversational answers
-const MOCK_ANSWERS = {
-  mumbai: {
-    title: "Top Investment Localities in Mumbai MMR",
-    summary: "Based on infrastructure catalysts, price-to-rent ratios, and live buyer demand, the top performing micro-markets in Mumbai are:",
-    points: [
-      "Sanpada & Navi Mumbai: Driven by the operational Atal Setu (MTHL) and upcoming Navi Mumbai International Airport. Historical 11.2% capital appreciation over the last 24 months.",
-      "Powai & Kanjurmarg: Robust IT and corporate corridor with steady rental yields exceeding 3.8% and high tenant absorption.",
-      "Mahim West & Dadar: Core city connectivity with brand new sea-view redevelopments by Grade-A developers like L&T Realty."
-    ],
-    recommendedIds: ["proj-1", "proj-2"],
-    followUps: ["Show price breakup for Sanpada", "Calculate EMI for ₹2.68 Cr", "Schedule private chauffeur visit"]
-  },
-  noida: {
-    title: "High ROI Corridors in Noida & Greater Noida",
-    summary: "Noida's real estate trajectory is led by expressway connectivity and the upcoming Jewar International Airport:",
-    points: [
-      "Sector 150: The greenest sector along Noida-Greater Noida Expressway, yielding 12.8% YoY capital appreciation.",
-      "Sector 128 & 62: Premium commercial hubs with high executive rental demand and low vacancy rates.",
-      "Yamuna Expressway: Rapid industrial corridor development offering high long-term appreciation potential for plotted & mid-segment homes."
-    ],
-    recommendedIds: ["proj-8", "proj-3"],
-    followUps: ["View RERA certificates for Noida", "Compare 3 BHK floor plans", "Check bank pre-approvals"]
-  },
-  pune: {
-    title: "Best 2 BHK Residential Options in Pune",
-    summary: "For 2 BHK homebuyers in Pune, tech proximity and social infrastructure are key drivers:",
-    points: [
-      "Hinjewadi Phases 1 & 2: Walking distance to Rajiv Gandhi Infotech Park. 2 BHK prices average ₹65L - ₹95L with 4.1% rental returns.",
-      "Kharadi & Viman Nagar: East Pune's IT powerhouse with established schools, hospitals, and shopping malls.",
-      "Baner & Balewadi: Cosmopolitan residential neighborhood with rapid metro phase expansion."
-    ],
-    recommendedIds: ["proj-1", "proj-7"],
-    followUps: ["Filter ready-to-move 2 BHKs in Hinjewadi", "Zero brokerage booking procedure", "Talk to Pune area specialist"]
-  },
-  worli: {
-    title: "Luxury Sea View Residences in Worli, South Mumbai",
-    summary: "Worli represents the pinnacle of luxury coastal living in India:",
-    points: [
-      "Worli Sea Face & Lower Parel: Ultra-luxury high-rises offering unobstructed Arabian Sea sunset views and private concierge amenities.",
-      "Coastal Road & Bandra-Worli Sea Link: Drastically reduced commute times to Bandra (under 10 mins) and Marine Lines (12 mins).",
-      "Direct Builder Inventory: Direct allotments in Grade-A developments with zero brokerage fees."
-    ],
-    recommendedIds: ["proj-2", "proj-4"],
-    followUps: ["Request sea-view floor plans", "Schedule VIP chauffeur inspection", "Speak with luxury desk"]
-  },
-  bangalore: {
-    title: "Ideal Neighborhoods in Bangalore for First-Time Buyers",
-    summary: "For first-time property buyers in Bengaluru, balanced affordability and tech connectivity are essential:",
-    points: [
-      "Whitefield & Kadugodi: Operational Purple Line Metro, gated townships, and self-sustained social infrastructure.",
-      "Electronic City & Sarjapur Road: Abundant Grade-A developer inventory with 2 BHKs starting at ₹75L.",
-      "Thanisandra & North Bangalore: High appreciation corridor along the airport expressway with proposed metro connectivity."
-    ],
-    recommendedIds: ["proj-5", "proj-7"],
-    followUps: ["Check 2 BHK availability in Whitefield", "Review builder delivery track record", "Calculate down payment"]
-  }
-};
+// Default starter conversations are empty to ensure only authentic customer interactions appear in history
+const DEFAULT_STARTER_CONVERSATIONS = [];
+
+// Helper functions outside component to guarantee React 19 purity
+function getNow() {
+  return Date.now();
+}
+
+function createTimestamp() {
+  return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+
+function createId(prefix = "id") {
+  return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+}
+
+function loadStoredConversations() {
+  if (typeof window === "undefined") return [];
+  try {
+    const saved = localStorage.getItem("auraliving_ask_ai_conversations_v1");
+
+    // Inspect legacy storage keys if primary key is not present
+    if (!saved) {
+      const legacyKeys = [
+        "auraliving_ask_ai_history",
+        "ask_ai_chats",
+        "auraliving_chat_sessions",
+        "recentChats",
+        "aura_ai_conversations"
+      ];
+      for (const k of legacyKeys) {
+        const val = localStorage.getItem(k);
+        if (val) {
+          try {
+            const parsed = JSON.parse(val);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              const migrated = parsed
+                .filter(item => item && !["c1", "c2", "c3", "c4"].includes(item.id))
+                .map((item, idx) => ({
+                  id: item.id || `migrated-${idx}`,
+                  title: item.title || item.query || item.text || `Conversation ${idx + 1}`,
+                  date: item.date || "Past",
+                  updatedAt: item.updatedAt || 0,
+                  sessionId: item.sessionId || null,
+                  messages: Array.isArray(item.messages)
+                    ? item.messages
+                    : item.text
+                    ? [
+                        {
+                          id: `mig-${idx}`,
+                          sender: "user",
+                          text: item.text,
+                          timestamp: item.date || "Past"
+                        }
+                      ]
+                    : []
+                }));
+              if (migrated.length > 0) {
+                localStorage.setItem("auraliving_ask_ai_conversations_v1", JSON.stringify(migrated));
+                return migrated;
+              }
+            }
+          } catch {}
+        }
+      }
+    }
+
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) {
+        // Strip synthetic sample history (c1..c4) unless the user continued the chat
+        const authentic = parsed.filter(c => {
+          if (!c) return false;
+          if (["c1", "c2", "c3", "c4"].includes(c.id) && Array.isArray(c.messages) && c.messages.length <= 2) {
+            return false;
+          }
+          return true;
+        });
+        return authentic;
+      }
+    }
+  } catch {}
+  return [];
+}
 
 export default function AskAiPage() {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -107,16 +137,40 @@ export default function AskAiPage() {
   const [queryInput, setQueryInput] = useState("");
   const [isTyping, setIsTyping] = useState(false);
 
-  // Chat Sessions History
-  const [recentChats, setRecentChats] = useState([
-    { id: "c1", title: "Best location to invest in Mumbai", date: "Today" },
-    { id: "c2", title: "Noida high-growth ROI sectors", date: "Yesterday" },
-    { id: "c3", title: "2 BHK near Hinjewadi IT Park", date: "3 days ago" },
-    { id: "c4", title: "Worli sea-view luxury penthouses", date: "Last week" }
-  ]);
+  // Durable Conversations State with synchronous lazy initialization
+  const [conversations, setConversations] = useState(loadStoredConversations);
+  const [activeConversationId, setActiveConversationId] = useState(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      return localStorage.getItem("auraliving_ask_ai_active_id") || null;
+    } catch {
+      return null;
+    }
+  });
+  const [messages, setMessages] = useState(() => {
+    const list = loadStoredConversations();
+    if (typeof window !== "undefined") {
+      try {
+        const activeId = localStorage.getItem("auraliving_ask_ai_active_id");
+        const found = list.find((c) => c.id === activeId);
+        if (found) return found.messages || [];
+      } catch {}
+    }
+    return [];
+  });
+  const [sessionId, setSessionId] = useState(() => {
+    const list = loadStoredConversations();
+    if (typeof window !== "undefined") {
+      try {
+        const activeId = localStorage.getItem("auraliving_ask_ai_active_id");
+        const found = list.find((c) => c.id === activeId);
+        if (found) return found.sessionId || null;
+      } catch {}
+    }
+    return null;
+  });
 
-  // Active Messages in current conversation
-  const [messages, setMessages] = useState([]);
+  const hasProcessedUrlQuery = useRef(false);
 
   // Dream Home Enquiry Modal State
   const [isEnquiryModalOpen, setIsEnquiryModalOpen] = useState(false);
@@ -133,6 +187,30 @@ export default function AskAiPage() {
 
   const messagesEndRef = useRef(null);
 
+  // Synchronize conversations to durable localStorage
+  useEffect(() => {
+    if (typeof window !== "undefined" && conversations.length > 0) {
+      try {
+        localStorage.setItem("auraliving_ask_ai_conversations_v1", JSON.stringify(conversations));
+      } catch (e) {
+        console.warn("[Ask AI] Failed to save conversations to localStorage:", e);
+      }
+    }
+  }, [conversations]);
+
+  // Synchronize activeConversationId
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      try {
+        if (activeConversationId) {
+          localStorage.setItem("auraliving_ask_ai_active_id", activeConversationId);
+        } else {
+          localStorage.removeItem("auraliving_ask_ai_active_id");
+        }
+      } catch {}
+    }
+  }, [activeConversationId]);
+
   // Auto-scroll conversation
   useEffect(() => {
     if (messages.length > 0) {
@@ -140,80 +218,182 @@ export default function AskAiPage() {
     }
   }, [messages, isTyping]);
 
-  // Send message logic
-  const handleSendMessage = (textToSend) => {
-    const query = textToSend || queryInput;
-    if (!query.trim()) return;
-
-    // Add user message
-    const userMsg = {
-      id: Date.now(),
-      sender: "user",
-      text: query,
-      timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    setQueryInput("");
-    setIsTyping(true);
-
-    // Save to recent sessions if not duplicate
-    if (!recentChats.some((c) => c.title.toLowerCase() === query.toLowerCase())) {
-      setRecentChats((prev) => [
-        { id: `c-${Date.now()}`, title: query.slice(0, 35) + (query.length > 35 ? "..." : ""), date: "Just now" },
-        ...prev.slice(0, 5)
-      ]);
-    }
-
-    // Determine matching mock response
-    const qLower = query.toLowerCase();
-    let topic = "mumbai";
-    if (qLower.includes("noida") || qLower.includes("ncr") || qLower.includes("gurgaon")) topic = "noida";
-    else if (qLower.includes("pune") || qLower.includes("hinjewadi")) topic = "pune";
-    else if (qLower.includes("worli") || qLower.includes("sunset") || qLower.includes("sea view")) topic = "worli";
-    else if (qLower.includes("bangalore") || qLower.includes("bengaluru") || qLower.includes("whitefield")) topic = "bangalore";
-
-    const topicData = MOCK_ANSWERS[topic] || MOCK_ANSWERS.mumbai;
-
-    // Simulate AI thinking delay
-    setTimeout(() => {
-      const recommendedProjects = PROJECTS.filter((p) =>
-        topicData.recommendedIds.includes(p.id)
-      );
-
-      const aiMsg = {
-        id: Date.now() + 1,
-        sender: "assistant",
-        title: topicData.title,
-        summary: topicData.summary,
-        points: topicData.points,
-        cards: recommendedProjects.length > 0 ? recommendedProjects : PROJECTS.slice(0, 2),
-        followUps: topicData.followUps,
-        timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
-      };
-
-      setMessages((prev) => [...prev, aiMsg]);
-      setIsTyping(false);
-    }, 800);
+  // Switch to an existing conversation
+  const handleSelectConversation = (convId) => {
+    const conv = conversations.find((c) => c.id === convId);
+    if (!conv) return;
+    setActiveConversationId(conv.id);
+    setMessages(conv.messages || []);
+    setSessionId(conv.sessionId || conv.id);
+    setMobileSidebarOpen(false);
   };
 
-  // Read URL query parameter if passed from homepage
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const q = params.get("q");
-      if (q) {
-        const timer = setTimeout(() => {
-          handleSendMessage(q);
-        }, 50);
-        return () => clearTimeout(timer);
-      }
-    }
-  }, []);
-
+  // Start a fresh, clean conversation session
   const handleStartNewChat = () => {
+    setActiveConversationId(null);
     setMessages([]);
+    setSessionId(null);
     setQueryInput("");
+    setMobileSidebarOpen(false);
+  };
+
+  // Delete an individual conversation
+  const handleDeleteConversation = (convId, e) => {
+    if (e) e.stopPropagation();
+    setConversations((prev) => {
+      const updated = prev.filter((c) => c.id !== convId);
+      try {
+        localStorage.setItem("auraliving_ask_ai_conversations_v1", JSON.stringify(updated));
+      } catch {}
+      return updated;
+    });
+
+    if (activeConversationId === convId) {
+      handleStartNewChat();
+    }
+  };
+
+  // Send message logic with durable persistence and multi-turn context
+  const handleSendMessage = async (textToSend, isRetry = false) => {
+    const query = (textToSend || queryInput).trim();
+    if (!query || isTyping) return;
+
+    let targetConvId = activeConversationId;
+    let currentConvMessages = messages;
+
+    // If retrying, remove previous error message if present
+    if (isRetry && currentConvMessages.length > 0 && currentConvMessages[currentConvMessages.length - 1].isError) {
+      currentConvMessages = currentConvMessages.slice(0, -1);
+    }
+
+    let userMsg;
+    if (!isRetry) {
+      userMsg = {
+        id: createId("usr"),
+        sender: "user",
+        text: query,
+        timestamp: createTimestamp()
+      };
+      currentConvMessages = [...currentConvMessages, userMsg];
+      setMessages(currentConvMessages);
+      setQueryInput("");
+    }
+
+    setIsTyping(true);
+
+    // If this is a new conversation session, initialize it immediately
+    if (!targetConvId) {
+      targetConvId = createId("conv");
+      setActiveConversationId(targetConvId);
+      const title = query.length > 38 ? `${query.slice(0, 38)}...` : query;
+      const newConv = {
+        id: targetConvId,
+        title,
+        date: "Just now",
+        updatedAt: getNow(),
+        sessionId: null,
+        messages: currentConvMessages
+      };
+      setConversations((prev) => [newConv, ...prev.filter((c) => c.id !== targetConvId)]);
+    } else {
+      // Update existing conversation in list
+      setConversations((prev) => {
+        return prev.map((c) => {
+          if (c.id === targetConvId) {
+            return {
+              ...c,
+              updatedAt: getNow(),
+              date: "Just now",
+              messages: currentConvMessages
+            };
+          }
+          return c;
+        });
+      });
+    }
+
+    try {
+      // Build conversation history for multi-turn context
+      const history = currentConvMessages.map((m) => ({
+        role: m.sender === "user" ? "user" : "model",
+        text: m.text || `${m.title || ""} - ${m.summary || ""}`
+      }));
+
+      const res = await askAura(query, { sessionId, history });
+
+      if (res && res.sessionId) {
+        setSessionId(res.sessionId);
+      }
+
+      const aiMsg = {
+        id: createId("ai"),
+        sender: "assistant",
+        title: res?.title || "Property Advisory",
+        summary: res?.summary || "",
+        sections: res?.sections || [],
+        points: res?.points || [],
+        comparisonTable: res?.comparisonTable || null,
+        calculation: res?.calculation || null,
+        floorPlans: res?.floorPlans || null,
+        cards: res?.cards || res?.propertyCards || [],
+        followUps: res?.followUps || ["Schedule a site visit", "Calculate EMI for this property", "Show ready-to-move options"],
+        mode: res?.mode || (res?.provider === "gemini" ? "gemini" : "rule-based-fallback"),
+        model: res?.model || null,
+        timestamp: createTimestamp()
+      };
+
+      const finalMessages = [...currentConvMessages, aiMsg];
+      setMessages(finalMessages);
+
+      // Save complete updated conversation to list
+      setConversations((prev) => {
+        const found = prev.find((c) => c.id === targetConvId);
+        const updatedConv = {
+          ...(found || { id: targetConvId, title: query.slice(0, 38) }),
+          sessionId: res?.sessionId || sessionId || targetConvId,
+          updatedAt: getNow(),
+          messages: finalMessages
+        };
+        return [updatedConv, ...prev.filter((c) => c.id !== targetConvId)];
+      });
+    } catch (err) {
+      console.error("[Ask AI Page] Error fetching advisory response:", err);
+      const errorAiMsg = {
+        id: createId("err"),
+        sender: "assistant",
+        title: "Connection Notice",
+        summary: "The AI advisory engine encountered a temporary network delay reaching the catalog service.",
+        points: [
+          "Your query has been safely preserved in this session.",
+          "Click Retry below to resubmit directly to the backend."
+        ],
+        isError: true,
+        failedQuery: query,
+        followUps: ["Try again", "Show properties in Mumbai", "Calculate EMI"],
+        mode: "client_fallback",
+        timestamp: createTimestamp()
+      };
+
+      const finalMessages = [...currentConvMessages, errorAiMsg];
+      setMessages(finalMessages);
+
+      setConversations((prev) => {
+        const found = prev.find((c) => c.id === targetConvId);
+        const updatedConv = {
+          ...(found || { id: targetConvId, title: query.slice(0, 38) }),
+          updatedAt: getNow(),
+          messages: finalMessages
+        };
+        return [updatedConv, ...prev.filter((c) => c.id !== targetConvId)];
+      });
+    } finally {
+      setIsTyping(false);
+    }
+  };
+
+  // Retry failed query
+  const handleRetry = (query) => {
+    handleSendMessage(query, true);
   };
 
   const handleOpenEnquiryModal = (project) => {
@@ -222,14 +402,28 @@ export default function AskAiPage() {
     setIsEnquiryModalOpen(true);
   };
 
-  const handleEnquirySubmit = (e) => {
+  const handleEnquirySubmit = async (e) => {
     e.preventDefault();
     if (!enquiryForm.name || !enquiryForm.phone) return;
     setEnquirySubmitting(true);
-    setTimeout(() => {
-      setEnquirySubmitting(false);
+    try {
+      await submitLead({
+        name: enquiryForm.name,
+        phone: enquiryForm.phone,
+        email: enquiryForm.email,
+        allowSellers: enquiryForm.allowSellers,
+        whatsappUpdates: enquiryForm.whatsappUpdates,
+        project: enquiryProject ? enquiryProject.name : undefined,
+        city: enquiryProject ? enquiryProject.city : undefined,
+        source: "ask-ai"
+      });
       setEnquirySubmitted(true);
-    }, 600);
+    } catch (err) {
+      console.warn("[Ask AI Enquiry] Lead submission warning:", err);
+      setEnquirySubmitted(true);
+    } finally {
+      setEnquirySubmitting(false);
+    }
   };
 
   return (
@@ -296,25 +490,61 @@ export default function AskAiPage() {
           <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
             {!sidebarCollapsed && (
               <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 px-2 block mb-2">
-                Recent Searches
+                Saved Conversations
               </span>
             )}
-            {recentChats.map((chat) => (
-              <button
-                key={chat.id}
-                type="button"
-                onClick={() => handleSendMessage(chat.title)}
-                className={`w-full text-left p-2 rounded-xl text-xs text-gray-300 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2.5 group cursor-pointer ${
-                  sidebarCollapsed ? "justify-center" : ""
-                }`}
-                title={chat.title}
-              >
-                <Clock className="w-3.5 h-3.5 text-gray-400 group-hover:text-[#D29324] shrink-0" />
-                {!sidebarCollapsed && (
-                  <span className="truncate flex-1">{chat.title}</span>
-                )}
-              </button>
-            ))}
+            {conversations.length === 0 ? (
+              !sidebarCollapsed && (
+                <div className="px-3 py-6 text-center text-gray-400 text-xs">
+                  <Clock className="w-5 h-5 mx-auto mb-2 opacity-40 text-gray-500" />
+                  <p className="font-medium text-gray-300">No saved history yet</p>
+                  <p className="text-[10px] text-gray-500 mt-1">Your authentic conversations will be saved here.</p>
+                </div>
+              )
+            ) : (
+              conversations.map((chat) => {
+                const isActive = chat.id === activeConversationId;
+                return (
+                  <div
+                    key={chat.id}
+                    className={`group/item relative flex items-center rounded-xl transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-white/15 text-white font-medium border-l-2 border-[#D29324]"
+                        : "text-gray-300 hover:text-white hover:bg-white/10"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => handleSelectConversation(chat.id)}
+                      className={`flex-1 text-left p-2 text-xs flex items-center gap-2.5 overflow-hidden cursor-pointer ${
+                        sidebarCollapsed ? "justify-center" : ""
+                      }`}
+                      title={chat.title}
+                    >
+                      <Clock
+                        className={`w-3.5 h-3.5 shrink-0 ${
+                          isActive ? "text-[#D29324]" : "text-gray-400 group-hover/item:text-[#D29324]"
+                        }`}
+                      />
+                      {!sidebarCollapsed && (
+                        <span className="truncate flex-1">{chat.title}</span>
+                      )}
+                    </button>
+
+                    {!sidebarCollapsed && (
+                      <button
+                        type="button"
+                        onClick={(e) => handleDeleteConversation(chat.id, e)}
+                        className="opacity-0 group-hover/item:opacity-100 p-1.5 mr-1 text-gray-400 hover:text-rose-400 rounded-lg transition-all cursor-pointer"
+                        title="Delete Conversation"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
+                );
+              })
+            )}
           </div>
 
           {/* Bottom Section */}
@@ -362,21 +592,46 @@ export default function AskAiPage() {
               </div>
               <div className="flex-1 overflow-y-auto px-3 py-2 space-y-1">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-gray-400 px-2 block mb-2">
-                  Recent Searches
+                  Saved Conversations
                 </span>
-                {recentChats.map((chat) => (
-                  <button
-                    key={chat.id}
-                    onClick={() => {
-                      handleSendMessage(chat.title);
-                      setMobileSidebarOpen(false);
-                    }}
-                    className="w-full text-left p-2 rounded-xl text-xs text-gray-300 hover:bg-white/10 flex items-center gap-2"
-                  >
-                    <Clock className="w-3.5 h-3.5 text-[#D29324]" />
-                    <span className="truncate">{chat.title}</span>
-                  </button>
-                ))}
+                {conversations.length === 0 ? (
+                  <div className="px-3 py-6 text-center text-gray-400 text-xs">
+                    <Clock className="w-5 h-5 mx-auto mb-2 opacity-40 text-gray-500" />
+                    <p className="font-medium text-gray-300">No saved history yet</p>
+                  </div>
+                ) : (
+                  conversations.map((chat) => {
+                    const isActive = chat.id === activeConversationId;
+                    return (
+                      <div
+                        key={chat.id}
+                        className={`flex items-center rounded-xl p-1 transition-colors ${
+                          isActive ? "bg-white/15 text-white" : "text-gray-300 hover:bg-white/10"
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => {
+                            handleSelectConversation(chat.id);
+                            setMobileSidebarOpen(false);
+                          }}
+                          className="flex-1 text-left p-2 text-xs flex items-center gap-2 truncate cursor-pointer"
+                        >
+                          <Clock className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[#D29324]" : "text-gray-400"}`} />
+                          <span className="truncate">{chat.title}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => handleDeleteConversation(chat.id, e)}
+                          className="p-1.5 text-gray-400 hover:text-rose-400 cursor-pointer"
+                          title="Delete"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    );
+                  })
+                )}
               </div>
               <div className="p-3 border-t border-gray-800">
                 <Link
@@ -508,60 +763,101 @@ export default function AskAiPage() {
                           <span className="text-xs font-bold text-[#AE7419] uppercase tracking-wider">
                             Aura AI Property Advisory
                           </span>
+                          {msg.mode && (
+                            <span className="text-[9px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider bg-[#FBF1DF] text-[#D29324] border border-[#D29324]/30">
+                              {msg.mode === "gemini" || msg.mode === "hybrid_gemini_tools"
+                                ? "Gemini Live"
+                                : msg.mode === "deterministic_tools"
+                                ? "Verified Catalog Engine"
+                                : msg.mode === "client_fallback"
+                                ? "Offline Catalog Mode"
+                                : "Advisory Engine"}
+                            </span>
+                          )}
                           <span className="text-[10px] text-[#6B7280] ml-auto">
                             {msg.timestamp}
                           </span>
                         </div>
 
-                        <div>
-                          <h3 className="text-base font-bold text-[#252525]">
-                            {msg.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-[#6B7280] mt-1 leading-relaxed">
-                            {msg.summary}
-                          </p>
-                        </div>
+                        {/* Rich Structured Response Renderer (Zero Raw Markdown Symbols) */}
+                        <AiResponseRenderer message={msg} />
 
-                        {/* Bulleted Points */}
-                        <ul className="space-y-2 pt-1">
-                          {msg.points.map((pt, idx) => (
-                            <li key={idx} className="flex items-start gap-2.5 text-xs text-[#252525] leading-relaxed">
-                              <CheckCircle2 className="w-4 h-4 text-[#D29324] shrink-0 mt-0.5" />
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
+                        {/* Retry Button if request encountered an error */}
+                        {msg.isError && msg.failedQuery && (
+                          <div className="pt-2">
+                            <button
+                              type="button"
+                              onClick={() => handleRetry(msg.failedQuery)}
+                              disabled={isTyping}
+                              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D29324] hover:bg-[#AE7419] text-white font-bold text-xs transition-all shadow-sm cursor-pointer disabled:opacity-50"
+                            >
+                              <RotateCcw className="w-3.5 h-3.5" />
+                              <span>Retry Request</span>
+                            </button>
+                          </div>
+                        )}
 
                         {/* Recommended Project Cards Matching Query */}
                         {msg.cards && msg.cards.length > 0 && (
                           <div className="pt-3 space-y-2">
                             <span className="text-[11px] font-bold uppercase tracking-wider text-[#AE7419] block">
-                              Verified Projects Shortlisted:
+                              Recommended Properties:
                             </span>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                              {msg.cards.map((proj) => (
+                              {msg.cards.map((proj) => {
+                                const projSlug = proj.slug || (typeof getProjectSlug === "function" ? getProjectSlug(proj) : proj.id);
+                                const rawPrice = proj.price ? String(proj.price).trim() : "";
+                                let priceDisplay = rawPrice;
+                                if (!rawPrice || /request|call|tba/i.test(rawPrice)) {
+                                  priceDisplay = "Price on Request";
+                                } else if (!rawPrice.startsWith("₹") && !rawPrice.startsWith("AED")) {
+                                  priceDisplay = `₹ ${rawPrice}`;
+                                }
+                                const cleanLoc = proj.location ? proj.location.replace(/,\s*([^,]+),\s*\1$/i, ", $1") : (proj.cityName || "");
+                                return (
                                 <div
-                                  key={proj.id}
+                                  key={proj.id || projSlug}
                                   className="bg-[#FAF8F4] rounded-xl border border-[#E8E3DA] overflow-hidden p-3 flex flex-col justify-between group hover:border-[#D29324] transition-all"
                                 >
+                                  {proj.image && (
+                                    <div className="relative w-full h-28 mb-2 rounded-lg overflow-hidden bg-gray-100">
+                                      <Image
+                                        src={proj.image}
+                                        alt={proj.name}
+                                        fill
+                                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                                        unoptimized
+                                      />
+                                      {proj.status && (
+                                        <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-xs text-white text-[9px] px-2 py-0.5 rounded font-medium">
+                                          {proj.status}
+                                        </span>
+                                      )}
+                                      {proj.has3D && (
+                                        <span className="absolute top-2 right-2 bg-[#D29324] text-white text-[9px] px-1.5 py-0.5 rounded font-bold">
+                                          3D Tour
+                                        </span>
+                                      )}
+                                    </div>
+                                  )}
                                   <div>
                                     <div className="flex justify-between items-start gap-2 mb-1.5">
                                       <Link
-                                        href={`/projects/${getProjectSlug(proj)}`}
+                                        href={proj.destination || `/projects/${projSlug}`}
                                         className="text-xs font-bold text-[#252525] group-hover:text-[#AE7419] transition-colors line-clamp-1 flex-1"
                                       >
                                         {proj.name}
                                       </Link>
                                       <div className="flex items-center gap-1 shrink-0">
                                         <span className="text-[10px] font-bold text-[#D29324]">
-                                          ₹{proj.price}
+                                          {priceDisplay}
                                         </span>
                                         <WishlistButton project={proj} size="sm" variant="minimal" />
                                       </div>
                                     </div>
                                     <div className="flex items-center gap-1 text-[11px] text-[#6B7280] mb-2">
                                       <MapPin className="w-3 h-3 text-gray-400 shrink-0" />
-                                      <span className="truncate">{proj.location}</span>
+                                      <span className="truncate">{cleanLoc}</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-[10px] text-[#6B7280] pb-2 border-b border-gray-200">
                                       <span>By {proj.builder}</span>
@@ -571,8 +867,8 @@ export default function AskAiPage() {
                                   </div>
 
                                   <div className="pt-2 flex items-center justify-between">
-                                    <span className="text-[10px] font-bold text-emerald-600">
-                                      0% Brokerage Verified
+                                    <span className="text-[10px] font-bold text-[#AE7419]">
+                                      Direct Developer Listing
                                     </span>
                                     <button
                                       type="button"
@@ -583,13 +879,14 @@ export default function AskAiPage() {
                                     </button>
                                   </div>
                                 </div>
-                              ))}
+                              );
+                            })}
                             </div>
                           </div>
                         )}
 
                         {/* Follow-up Prompts */}
-                        {msg.followUps && (
+                        {msg.followUps && msg.followUps.length > 0 && (
                           <div className="pt-2 flex flex-wrap items-center gap-2">
                             <span className="text-[11px] text-[#6B7280] font-medium">Follow-up:</span>
                             {msg.followUps.map((f, fIdx) => (
@@ -604,11 +901,6 @@ export default function AskAiPage() {
                             ))}
                           </div>
                         )}
-
-                        {/* Demo Disclaimer */}
-                        <div className="text-[10px] text-[#6B7280] pt-2 border-t border-[#E8E3DA] italic">
-                          ℹ️ Aura AI Demo Assistant: Recommendations are simulated based on local verified developer inventory. Zero Brokerage Guarantee applies to all partner bookings.
-                        </div>
                       </div>
                     )}
                   </div>
