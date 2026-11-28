@@ -177,13 +177,6 @@ export default function ConfigurationsSection({ project, onOpenEnquiry, onSchedu
   const has2D = Boolean(activeVariant?.plan2D || activeVariant?.twoDOriginalUrl);
   const has3D = Boolean(activeVariant?.plan3D || activeVariant?.threeDOriginalUrl);
 
-  // Fallback to 2D if 3D is selected but not available
-  useEffect(() => {
-    if (viewMode === "3D" && !has3D && has2D) {
-      setViewMode("2D");
-    }
-  }, [activeVariant, has2D, has3D, viewMode]);
-
   // Active displayed image for unit plan
   const unitPlanImage = useMemo(() => {
     if (!activeVariant) return null;
@@ -193,7 +186,7 @@ export default function ConfigurationsSection({ project, onOpenEnquiry, onSchedu
     if (viewMode === "3D") {
       return activeVariant.plan3D || activeVariant.threeDOriginalUrl || null;
     }
-    return activeVariant.plan2D || activeVariant.twoDOriginalUrl || null;
+    return null;
   }, [activeVariant, viewMode]);
 
   // Navigation handlers for next/prev variant in unit plans
@@ -298,7 +291,11 @@ export default function ConfigurationsSection({ project, onOpenEnquiry, onSchedu
                 <div className="inline-flex items-center rounded-full border border-[#D29324]/30 bg-white p-0.5 shadow-2xs">
                   <button
                     type="button"
-                    onClick={() => setViewMode("2D")}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setViewMode("2D");
+                    }}
+                    title="View 2D Floor Plan"
                     className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
                       viewMode === "2D"
                         ? "bg-[#D29324] text-white shadow-2xs"
@@ -309,14 +306,11 @@ export default function ConfigurationsSection({ project, onOpenEnquiry, onSchedu
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (has3D) {
-                        setViewMode("3D");
-                      } else {
-                        onOpenEnquiry && onOpenEnquiry();
-                      }
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setViewMode("3D");
                     }}
-                    title={has3D ? "View 3D Plan" : "Request 3D Layout"}
+                    title="View 3D Floor Plan"
                     className={`px-3 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
                       viewMode === "3D"
                         ? "bg-[#D29324] text-white shadow-2xs"
