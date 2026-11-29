@@ -3,6 +3,8 @@ const nextConfig = {
   /* config options here */
   experimental: {
     agentUpgrade: "security",
+    cpus: 2,
+    workerThreads: false,
   },
   cacheComponents: true,
   partialPrefetching: true,
